@@ -1,0 +1,822 @@
+{
+ "schema": "oio-s4-ds-components/1",
+ "library": {
+  "id": "6acd9df2cc2903e7c2304916",
+  "name": "Jura Design System V2.0",
+  "snapshot": "~/.mgmcp/resources/library/6acd9df2cc2903e7c2304916/Jura-Design-System-V2.0"
+ },
+ "extractedAt": "2026-11-27T14:32:57+08:00",
+ "counts": {
+  "components": 31,
+  "icons": 410,
+  "total": 441
+ },
+ "rule": [
+  "本层只收录 DS 库中发布的组件；样式只允许引用 Color/Type/Radius/Effect/Space 变量，禁止字面量。",
+  "产品组件不得复制本层实现，只能实例化并传 props。",
+  "DS 快照只有 name/size/props/slots/cover，没有样式与变量绑定；视觉参数以页面实测为准并回写本文件 evidence。",
+  "图标暂无矢量导出（DS 未导出 SVG），现为 32×32 PNG（2x）；页面内联 SVG 属手写近似，状态记为 temp。"
+ ],
+ "components": [
+  {
+   "id": "341:08166",
+   "name": "Steps",
+   "size": [
+    450,
+    44
+   ],
+   "props": {
+    "状态": {
+     "type": "VARIANT",
+     "values": [
+      "默认",
+      "end",
+      "当前"
+     ]
+    },
+    "类型": {
+     "type": "VARIANT",
+     "values": [
+      "左"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "341:23871",
+   "name": "Table Item/ Head Item",
+   "size": [
+    324,
+    40
+   ],
+   "props": {
+    "Size": {
+     "type": "VARIANT",
+     "values": [
+      "Medium",
+      "Small",
+      "Large"
+     ]
+    },
+    "type": {
+     "type": "VARIANT",
+     "values": [
+      "left",
+      "Radio",
+      "Checkbox",
+      "action-right"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "341:25170",
+   "name": "Modal",
+   "size": [
+    1920,
+    1080
+   ],
+   "props": {
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "Large",
+      "Medium",
+      "Small"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "container"
+  },
+  {
+   "id": "341:12013",
+   "name": "Tabs",
+   "size": [
+    640,
+    46
+   ],
+   "props": {
+    "属性 1": {
+     "type": "VARIANT",
+     "values": [
+      "Card",
+      "Horizontal",
+      "Vertical"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "297:03136",
+   "name": "Input",
+   "size": [
+    218,
+    92
+   ],
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Disabled",
+      "Error",
+      "Filled",
+      "Focused"
+     ]
+    },
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "small",
+      "large",
+      "medium"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "input"
+  },
+  {
+   "id": "112:01612",
+   "name": "Tab Active",
+   "size": [
+    216,
+    36
+   ],
+   "props": {},
+   "slots": [],
+   "description": "",
+   "group": "other"
+  },
+  {
+   "id": "341:23868",
+   "name": "Table/row",
+   "size": [
+    1036,
+    40
+   ],
+   "props": {
+    "属性 1": {
+     "type": "VARIANT",
+     "values": [
+      "head",
+      "content"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "313:03268",
+   "name": "Tabs Item/Card",
+   "size": [
+    80,
+    40
+   ],
+   "props": {
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Large"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled",
+      "add"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "341:06366",
+   "name": "Button",
+   "size": [
+    60,
+    40
+   ],
+   "props": {
+    "Danger": {
+     "type": "VARIANT",
+     "values": [
+      "是",
+      "否"
+     ]
+    },
+    "Ghost": {
+     "type": "VARIANT",
+     "values": [
+      "是",
+      "否"
+     ]
+    },
+    "Shape": {
+     "type": "VARIANT",
+     "values": [
+      "Defult",
+      "Round"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "values": [
+      "Small",
+      "Medium",
+      "Large"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Disabled",
+      "hover"
+     ]
+    },
+    "Type": {
+     "type": "VARIANT",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Outline",
+      "Text",
+      "Icon"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "action"
+  },
+  {
+   "id": "308:11795",
+   "name": "Tabs Item/Basic",
+   "size": [
+    56,
+    38
+   ],
+   "props": {
+    "Position": {
+     "type": "VARIANT",
+     "values": [
+      "bottom",
+      "left",
+      "right",
+      "Top"
+     ]
+    },
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Small",
+      "Large"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "249:08259",
+   "name": "Product / JuraWorkSpace / Shell / Workspace Information Header",
+   "size": [
+    1848,
+    64
+   ],
+   "props": {
+    "Module": {
+     "type": "VARIANT",
+     "values": [
+      "Smart Report",
+      "Report Audit",
+      "Document QA",
+      "Smart Visualization"
+     ]
+    },
+    "Surface": {
+     "type": "VARIANT",
+     "values": [
+      "White",
+      "Gray"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "shell"
+  },
+  {
+   "id": "412:12698",
+   "name": "Search-Box",
+   "size": [
+    218,
+    32
+   ],
+   "props": {
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "medium",
+      "sm",
+      "lager"
+     ]
+    },
+    "type": {
+     "type": "VARIANT",
+     "values": [
+      "default",
+      "filled"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "input"
+  },
+  {
+   "id": "341:30181",
+   "name": "List Item",
+   "size": [
+    256,
+    52
+   ],
+   "props": {
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "large",
+      "small",
+      "meidum",
+      "Suggestion"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "values": [
+      "Select-AI",
+      "default",
+      "Select-default"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "297:06977",
+   "name": "Select",
+   "size": [
+    218,
+    93
+   ],
+   "props": {
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "Medium",
+      "Small",
+      "Large"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Hover",
+      "Focused",
+      "Open",
+      "Selected",
+      "Error",
+      "Disabled"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "input"
+  },
+  {
+   "id": "341:24040",
+   "name": "Table Item/ Row Item/left/Medium/default",
+   "size": [
+    324,
+    40
+   ],
+   "props": {
+    "Icon": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "label": {
+     "type": "TEXT",
+     "value": "Cell Text"
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "297:07159",
+   "name": "Dropdown Panel",
+   "size": [
+    106,
+    136
+   ],
+   "props": {},
+   "slots": [],
+   "description": "",
+   "group": "container"
+  },
+  {
+   "id": "308:04515",
+   "name": "Tag",
+   "size": [
+    42,
+    24
+   ],
+   "props": {
+    "Status": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Success",
+      "Info",
+      "Warning",
+      "Error"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "container"
+  },
+  {
+   "id": "308:03857",
+   "name": "Switch",
+   "size": [
+    44,
+    22
+   ],
+   "props": {
+    "active": {
+     "type": "VARIANT",
+     "values": [
+      "Off",
+      "On"
+     ]
+    },
+    "disabled": {
+     "type": "VARIANT",
+     "values": [
+      "Normal",
+      "Disabled"
+     ]
+    },
+    "size": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Small"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "input"
+  },
+  {
+   "id": "64:16475",
+   "name": "AI Assistant ",
+   "size": [
+    390,
+    980
+   ],
+   "props": {
+    "属性 1": {
+     "type": "VARIANT",
+     "values": [
+      "default",
+      "对话",
+      "other"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "shell"
+  },
+  {
+   "id": "64:19060",
+   "name": "Management Shell",
+   "size": [
+    1658,
+    1080
+   ],
+   "props": {},
+   "slots": [],
+   "description": "",
+   "group": "shell"
+  },
+  {
+   "id": "64:17418",
+   "name": "Suggestion 1",
+   "size": [
+    341,
+    75
+   ],
+   "props": {},
+   "slots": [],
+   "description": "",
+   "group": "container"
+  },
+  {
+   "id": "64:16474",
+   "name": "Resource Panel",
+   "size": [
+    276,
+    980
+   ],
+   "props": {
+    "属性 1": {
+     "type": "VARIANT",
+     "values": [
+      "智能问数",
+      "展开已选"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "shell"
+  },
+  {
+   "id": "341:24000",
+   "name": "Table Item/ Row Item/action-right/Medium/default",
+   "size": [
+    324,
+    40
+   ],
+   "props": {
+    "Icon": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "label": {
+     "type": "TEXT",
+     "value": "Cell Text"
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "297:07133",
+   "name": "Option",
+   "size": [
+    80,
+    32
+   ],
+   "props": {
+    "state": {
+     "type": "VARIANT",
+     "values": [
+      "Default",
+      "Disabled",
+      "Hover",
+      "Selected"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "action"
+  },
+  {
+   "id": "412:13200",
+   "name": "Textarea",
+   "size": [
+    784,
+    100
+   ],
+   "props": {},
+   "slots": [],
+   "description": "",
+   "group": "input"
+  },
+  {
+   "id": "341:23872",
+   "name": "Table Item/ Row Item",
+   "size": [
+    324,
+    32
+   ],
+   "props": {
+    "Size": {
+     "type": "VARIANT",
+     "values": [
+      "Medium",
+      "Small",
+      "Large"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "values": [
+      "default",
+      "Hover",
+      "Select"
+     ]
+    },
+    "type": {
+     "type": "VARIANT",
+     "values": [
+      "left",
+      "action-right",
+      "Radio",
+      "Checkbox",
+      "expand",
+      "collapse",
+      "status",
+      "tags"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "data"
+  },
+  {
+   "id": "117:03803",
+   "name": "tag",
+   "size": [
+    56,
+    24
+   ],
+   "props": {
+    "status": {
+     "type": "VARIANT",
+     "values": [
+      "success",
+      "wrong",
+      "default",
+      "ing",
+      "warning"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "container"
+  },
+  {
+   "id": "112:01643",
+   "name": "Tab Default",
+   "size": [
+    216,
+    36
+   ],
+   "props": {},
+   "slots": [],
+   "description": "",
+   "group": "other"
+  },
+  {
+   "id": "117:04771",
+   "name": "Card",
+   "size": [
+    544,
+    184
+   ],
+   "props": {
+    "statue": {
+     "type": "VARIANT",
+     "values": [
+      "默认",
+      "default",
+      "hover"
+     ]
+    },
+    "type": {
+     "type": "VARIANT",
+     "values": [
+      "推荐",
+      "最近更新",
+      "全部",
+      "最近更新-2",
+      "我的空间"
+     ]
+    },
+    "所属页面": {
+     "type": "VARIANT",
+     "values": [
+      "Agent Card",
+      "Workspace Card"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "container"
+  },
+  {
+   "id": "368:07712",
+   "name": "Label",
+   "size": [
+    218,
+    24
+   ],
+   "props": {
+    "Counter": {
+     "type": "BOOLEAN",
+     "value": true
+    },
+    "Icon": {
+     "type": "BOOLEAN",
+     "value": false
+    },
+    "Label": {
+     "type": "TEXT",
+     "value": "字段名称"
+    },
+    "必填项": {
+     "type": "BOOLEAN",
+     "value": false
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "input"
+  },
+  {
+   "id": "64:16473",
+   "name": "Product Sidebar",
+   "size": [
+    264,
+    1080
+   ],
+   "props": {
+    "State": {
+     "type": "VARIANT",
+     "values": [
+      "Expanded",
+      "Collapsed"
+     ]
+    }
+   },
+   "slots": [],
+   "description": "",
+   "group": "shell"
+  }
+ ],
+ "icons": {
+  "count": 410,
+  "index": "assets/tokens/icons/manifest.json",
+  "dir": "assets/tokens/icons/",
+  "size": "32×32 PNG (2x of 16×16)",
+  "note": "需要 currentColor 变色时用内联 SVG 置换，见 knownGaps"
+ },
+ "supersededBy": {
+  "note": "旧的远端快照（6acd9df2…，441 条）已不是真值来源。当前 DS 文件已作为本地库接入，权威索引见 contracts/_index.json，逐组件契约见 contracts/*.md。",
+  "libraryId": "local-205411329175163",
+  "libraryName": "Jura Design System V2.0",
+  "components": 2512,
+  "snapshot": 782,
+  "readBy": "get_selection_node(targetNodeId) 直接读，无需画布选中"
+ }
+}

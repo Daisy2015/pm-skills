@@ -1,0 +1,4859 @@
+{
+ "schema": "jura-public-icons/1",
+ "source": "公共图标.zip",
+ "count": 538,
+ "icons": [
+  {
+   "name": "send_outline",
+   "file": "send_outline.svg",
+   "slug": "send",
+   "style": "outline",
+   "category": "Generating State",
+   "sourcePath": "Generating State/send_描边.svg",
+   "class": ".jura-ico--pub-send-outline"
+  },
+  {
+   "name": "send_solid",
+   "file": "send_solid.svg",
+   "slug": "send",
+   "style": "solid",
+   "category": "Generating State",
+   "sourcePath": "Generating State/send_填充.svg",
+   "class": ".jura-ico--pub-send-solid"
+  },
+  {
+   "name": "barchart_outline",
+   "file": "barchart_outline.svg",
+   "slug": "barchart",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/barchart.svg",
+   "class": ".jura-ico--pub-barchart-outline"
+  },
+  {
+   "name": "boxplot_outline",
+   "file": "boxplot_outline.svg",
+   "slug": "boxplot",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/boxplot/描边.svg",
+   "class": ".jura-ico--pub-boxplot-outline"
+  },
+  {
+   "name": "boxplot_solid",
+   "file": "boxplot_solid.svg",
+   "slug": "boxplot",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/boxplot/填充.svg",
+   "class": ".jura-ico--pub-boxplot-solid"
+  },
+  {
+   "name": "database_outline",
+   "file": "database_outline.svg",
+   "slug": "database",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/database/描边.svg",
+   "class": ".jura-ico--pub-database-outline"
+  },
+  {
+   "name": "database_solid",
+   "file": "database_solid.svg",
+   "slug": "database",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/database/填充.svg",
+   "class": ".jura-ico--pub-database-solid"
+  },
+  {
+   "name": "datas_outline",
+   "file": "datas_outline.svg",
+   "slug": "datas",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/datas/描边.svg",
+   "class": ".jura-ico--pub-datas-outline"
+  },
+  {
+   "name": "datas_solid",
+   "file": "datas_solid.svg",
+   "slug": "datas",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/datas/填充.svg",
+   "class": ".jura-ico--pub-datas-solid"
+  },
+  {
+   "name": "fall_outline",
+   "file": "fall_outline.svg",
+   "slug": "fall",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/fall.svg",
+   "class": ".jura-ico--pub-fall-outline"
+  },
+  {
+   "name": "fund_outline",
+   "file": "fund_outline.svg",
+   "slug": "fund",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/fund/描边.svg",
+   "class": ".jura-ico--pub-fund-outline"
+  },
+  {
+   "name": "fund_solid",
+   "file": "fund_solid.svg",
+   "slug": "fund",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/fund/填充.svg",
+   "class": ".jura-ico--pub-fund-solid"
+  },
+  {
+   "name": "funnelplot_outline",
+   "file": "funnelplot_outline.svg",
+   "slug": "funnelplot",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/funnelplot/描边.svg",
+   "class": ".jura-ico--pub-funnelplot-outline"
+  },
+  {
+   "name": "funnelplot_solid",
+   "file": "funnelplot_solid.svg",
+   "slug": "funnelplot",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/funnelplot/填充.svg",
+   "class": ".jura-ico--pub-funnelplot-solid"
+  },
+  {
+   "name": "heatmap_outline",
+   "file": "heatmap_outline.svg",
+   "slug": "heatmap",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/heatmap.svg",
+   "class": ".jura-ico--pub-heatmap-outline"
+  },
+  {
+   "name": "linechart_outline",
+   "file": "linechart_outline.svg",
+   "slug": "linechart",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/linechart/描边.svg",
+   "class": ".jura-ico--pub-linechart-outline"
+  },
+  {
+   "name": "linechart_solid",
+   "file": "linechart_solid.svg",
+   "slug": "linechart",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/linechart/填充.svg",
+   "class": ".jura-ico--pub-linechart-solid"
+  },
+  {
+   "name": "piechart_outline",
+   "file": "piechart_outline.svg",
+   "slug": "piechart",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/piechart/描边.svg",
+   "class": ".jura-ico--pub-piechart-outline"
+  },
+  {
+   "name": "piechart_solid",
+   "file": "piechart_solid.svg",
+   "slug": "piechart",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/piechart/填充.svg",
+   "class": ".jura-ico--pub-piechart-solid"
+  },
+  {
+   "name": "radarchart_outline",
+   "file": "radarchart_outline.svg",
+   "slug": "radarchart",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/radarchart.svg",
+   "class": ".jura-ico--pub-radarchart-outline"
+  },
+  {
+   "name": "rise_outline",
+   "file": "rise_outline.svg",
+   "slug": "rise",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/rise.svg",
+   "class": ".jura-ico--pub-rise-outline"
+  },
+  {
+   "name": "signal_solid",
+   "file": "signal_solid.svg",
+   "slug": "signal",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/signal.svg",
+   "class": ".jura-ico--pub-signal-solid"
+  },
+  {
+   "name": "sliders_outline",
+   "file": "sliders_outline.svg",
+   "slug": "sliders",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/sliders/描边.svg",
+   "class": ".jura-ico--pub-sliders-outline"
+  },
+  {
+   "name": "sliders_solid",
+   "file": "sliders_solid.svg",
+   "slug": "sliders",
+   "style": "solid",
+   "category": "data",
+   "sourcePath": "data/sliders/填充.svg",
+   "class": ".jura-ico--pub-sliders-solid"
+  },
+  {
+   "name": "stock_outline",
+   "file": "stock_outline.svg",
+   "slug": "stock",
+   "style": "outline",
+   "category": "data",
+   "sourcePath": "data/stock.svg",
+   "class": ".jura-ico--pub-stock-outline"
+  },
+  {
+   "name": "app-ad_outline",
+   "file": "app-ad_outline.svg",
+   "slug": "app-ad",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/app-ad.svg",
+   "class": ".jura-ico--pub-app-ad-outline"
+  },
+  {
+   "name": "app-de_outline",
+   "file": "app-de_outline.svg",
+   "slug": "app-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/app-de.svg",
+   "class": ".jura-ico--pub-app-de-outline"
+  },
+  {
+   "name": "catalog-add_outline",
+   "file": "catalog-add_outline.svg",
+   "slug": "catalog-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/catalog-add.svg",
+   "class": ".jura-ico--pub-catalog-add-outline"
+  },
+  {
+   "name": "childlevel-add_outline",
+   "file": "childlevel-add_outline.svg",
+   "slug": "childlevel-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/childlevel-add.svg",
+   "class": ".jura-ico--pub-childlevel-add-outline"
+  },
+  {
+   "name": "file-ad_outline",
+   "file": "file-ad_outline.svg",
+   "slug": "file-ad",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/file-ad.svg",
+   "class": ".jura-ico--pub-file-ad-outline"
+  },
+  {
+   "name": "file-de_outline",
+   "file": "file-de_outline.svg",
+   "slug": "file-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/file-de.svg",
+   "class": ".jura-ico--pub-file-de-outline"
+  },
+  {
+   "name": "folder-ad_outline",
+   "file": "folder-ad_outline.svg",
+   "slug": "folder-ad",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/folder-ad.svg",
+   "class": ".jura-ico--pub-folder-ad-outline"
+  },
+  {
+   "name": "form-add_outline",
+   "file": "form-add_outline.svg",
+   "slug": "form-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/form-add.svg",
+   "class": ".jura-ico--pub-form-add-outline"
+  },
+  {
+   "name": "form-de_outline",
+   "file": "form-de_outline.svg",
+   "slug": "form-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/form-de.svg",
+   "class": ".jura-ico--pub-form-de-outline"
+  },
+  {
+   "name": "graph-add_outline",
+   "file": "graph-add_outline.svg",
+   "slug": "graph-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/graph-add.svg",
+   "class": ".jura-ico--pub-graph-add-outline"
+  },
+  {
+   "name": "img-add_outline",
+   "file": "img-add_outline.svg",
+   "slug": "img-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/img-add.svg",
+   "class": ".jura-ico--pub-img-add-outline"
+  },
+  {
+   "name": "layer-add_outline",
+   "file": "layer-add_outline.svg",
+   "slug": "layer-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/layer-add.svg",
+   "class": ".jura-ico--pub-layer-add-outline"
+  },
+  {
+   "name": "level-add_outline",
+   "file": "level-add_outline.svg",
+   "slug": "level-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/level-add.svg",
+   "class": ".jura-ico--pub-level-add-outline"
+  },
+  {
+   "name": "list-add_outline",
+   "file": "list-add_outline.svg",
+   "slug": "list-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/list-add.svg",
+   "class": ".jura-ico--pub-list-add-outline"
+  },
+  {
+   "name": "minus_outline",
+   "file": "minus_outline.svg",
+   "slug": "minus",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/minus.svg",
+   "class": ".jura-ico--pub-minus-outline"
+  },
+  {
+   "name": "nodes-add_outline",
+   "file": "nodes-add_outline.svg",
+   "slug": "nodes-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/nodes-add.svg",
+   "class": ".jura-ico--pub-nodes-add-outline"
+  },
+  {
+   "name": "older-de_outline",
+   "file": "older-de_outline.svg",
+   "slug": "older-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/older-de.svg",
+   "class": ".jura-ico--pub-older-de-outline"
+  },
+  {
+   "name": "organization-de_outline",
+   "file": "organization-de_outline.svg",
+   "slug": "organization-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/organization-de.svg",
+   "class": ".jura-ico--pub-organization-de-outline"
+  },
+  {
+   "name": "plus_outline",
+   "file": "plus_outline.svg",
+   "slug": "plus",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/plus.svg",
+   "class": ".jura-ico--pub-plus-outline"
+  },
+  {
+   "name": "project-add_outline",
+   "file": "project-add_outline.svg",
+   "slug": "project-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/project-add.svg",
+   "class": ".jura-ico--pub-project-add-outline"
+  },
+  {
+   "name": "task-add_outline",
+   "file": "task-add_outline.svg",
+   "slug": "task-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/task-add.svg",
+   "class": ".jura-ico--pub-task-add-outline"
+  },
+  {
+   "name": "task-de_outline",
+   "file": "task-de_outline.svg",
+   "slug": "task-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/task-de.svg",
+   "class": ".jura-ico--pub-task-de-outline"
+  },
+  {
+   "name": "team-add_outline",
+   "file": "team-add_outline.svg",
+   "slug": "team-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/team-add.svg",
+   "class": ".jura-ico--pub-team-add-outline"
+  },
+  {
+   "name": "team-de_outline",
+   "file": "team-de_outline.svg",
+   "slug": "team-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/team-de.svg",
+   "class": ".jura-ico--pub-team-de-outline"
+  },
+  {
+   "name": "template-add_outline",
+   "file": "template-add_outline.svg",
+   "slug": "template-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/template-add.svg",
+   "class": ".jura-ico--pub-template-add-outline"
+  },
+  {
+   "name": "tool-add_outline",
+   "file": "tool-add_outline.svg",
+   "slug": "tool-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/tool-add.svg",
+   "class": ".jura-ico--pub-tool-add-outline"
+  },
+  {
+   "name": "tools-add_outline",
+   "file": "tools-add_outline.svg",
+   "slug": "tools-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/tools-add.svg",
+   "class": ".jura-ico--pub-tools-add-outline"
+  },
+  {
+   "name": "user-add_outline",
+   "file": "user-add_outline.svg",
+   "slug": "user-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/user-add.svg",
+   "class": ".jura-ico--pub-user-add-outline"
+  },
+  {
+   "name": "user-de_outline",
+   "file": "user-de_outline.svg",
+   "slug": "user-de",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/user-de.svg",
+   "class": ".jura-ico--pub-user-de-outline"
+  },
+  {
+   "name": "video-add_outline",
+   "file": "video-add_outline.svg",
+   "slug": "video-add",
+   "style": "outline",
+   "category": "op-add-de",
+   "sourcePath": "op-add-de/video-add.svg",
+   "class": ".jura-ico--pub-video-add-outline"
+  },
+  {
+   "name": "areaboundary_outline",
+   "file": "areaboundary_outline.svg",
+   "slug": "areaboundary",
+   "style": "outline",
+   "category": "op-choice",
+   "sourcePath": "op-choice/areaboundary.svg",
+   "class": ".jura-ico--pub-areaboundary-outline"
+  },
+  {
+   "name": "calculationmethod_outline",
+   "file": "calculationmethod_outline.svg",
+   "slug": "calculationmethod",
+   "style": "outline",
+   "category": "op-choice",
+   "sourcePath": "op-choice/calculationmethod.svg",
+   "class": ".jura-ico--pub-calculationmethod-outline"
+  },
+  {
+   "name": "select_outline",
+   "file": "select_outline.svg",
+   "slug": "select",
+   "style": "outline",
+   "category": "op-choice",
+   "sourcePath": "op-choice/select.svg",
+   "class": ".jura-ico--pub-select-outline"
+  },
+  {
+   "name": "well_outline",
+   "file": "well_outline.svg",
+   "slug": "well",
+   "style": "outline",
+   "category": "op-choice",
+   "sourcePath": "op-choice/well.svg",
+   "class": ".jura-ico--pub-well-outline"
+  },
+  {
+   "name": "align-center_outline",
+   "file": "align-center_outline.svg",
+   "slug": "align-center",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/align-center.svg",
+   "class": ".jura-ico--pub-align-center-outline"
+  },
+  {
+   "name": "align-left_outline",
+   "file": "align-left_outline.svg",
+   "slug": "align-left",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/align-left.svg",
+   "class": ".jura-ico--pub-align-left-outline"
+  },
+  {
+   "name": "align-right_outline",
+   "file": "align-right_outline.svg",
+   "slug": "align-right",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/align-right.svg",
+   "class": ".jura-ico--pub-align-right-outline"
+  },
+  {
+   "name": "bg-colors_solid",
+   "file": "bg-colors_solid.svg",
+   "slug": "bg-colors",
+   "style": "solid",
+   "category": "op-editor",
+   "sourcePath": "op-editor/bg-colors.svg",
+   "class": ".jura-ico--pub-bg-colors-solid"
+  },
+  {
+   "name": "bold_solid",
+   "file": "bold_solid.svg",
+   "slug": "bold",
+   "style": "solid",
+   "category": "op-editor",
+   "sourcePath": "op-editor/bold.svg",
+   "class": ".jura-ico--pub-bold-solid"
+  },
+  {
+   "name": "colum-height_outline",
+   "file": "colum-height_outline.svg",
+   "slug": "colum-height",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/colum-height.svg",
+   "class": ".jura-ico--pub-colum-height-outline"
+  },
+  {
+   "name": "deleterow_outline",
+   "file": "deleterow_outline.svg",
+   "slug": "deleterow",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/deleterow.svg",
+   "class": ".jura-ico--pub-deleterow-outline"
+  },
+  {
+   "name": "diff_outline",
+   "file": "diff_outline.svg",
+   "slug": "diff",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/diff.svg",
+   "class": ".jura-ico--pub-diff-outline"
+  },
+  {
+   "name": "drag_outline",
+   "file": "drag_outline.svg",
+   "slug": "drag",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/drag.svg",
+   "class": ".jura-ico--pub-drag-outline"
+  },
+  {
+   "name": "eletecolumn_outline",
+   "file": "eletecolumn_outline.svg",
+   "slug": "eletecolumn",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/eletecolumn.svg",
+   "class": ".jura-ico--pub-eletecolumn-outline"
+  },
+  {
+   "name": "field-binary_outline",
+   "file": "field-binary_outline.svg",
+   "slug": "field-binary",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/field-binary.svg",
+   "class": ".jura-ico--pub-field-binary-outline"
+  },
+  {
+   "name": "field-number_outline",
+   "file": "field-number_outline.svg",
+   "slug": "field-number",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/field-number.svg",
+   "class": ".jura-ico--pub-field-number-outline"
+  },
+  {
+   "name": "font-colors_outline",
+   "file": "font-colors_outline.svg",
+   "slug": "font-colors",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/font-colors.svg",
+   "class": ".jura-ico--pub-font-colors-outline"
+  },
+  {
+   "name": "font-size_outline",
+   "file": "font-size_outline.svg",
+   "slug": "font-size",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/font-size.svg",
+   "class": ".jura-ico--pub-font-size-outline"
+  },
+  {
+   "name": "from-word_outline",
+   "file": "from-word_outline.svg",
+   "slug": "from-word",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/from-word.svg",
+   "class": ".jura-ico--pub-from-word-outline"
+  },
+  {
+   "name": "insert-ai_outline",
+   "file": "insert-ai_outline.svg",
+   "slug": "insert-ai",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/insert-ai.svg",
+   "class": ".jura-ico--pub-insert-ai-outline"
+  },
+  {
+   "name": "insert-loop_outline",
+   "file": "insert-loop_outline.svg",
+   "slug": "insert-loop",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/insert-loop.svg",
+   "class": ".jura-ico--pub-insert-loop-outline"
+  },
+  {
+   "name": "insert-quote_outline",
+   "file": "insert-quote_outline.svg",
+   "slug": "insert-quote",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/insert-quote.svg",
+   "class": ".jura-ico--pub-insert-quote-outline"
+  },
+  {
+   "name": "italic_outline",
+   "file": "italic_outline.svg",
+   "slug": "italic",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/italic.svg",
+   "class": ".jura-ico--pub-italic-outline"
+  },
+  {
+   "name": "line-height_outline",
+   "file": "line-height_outline.svg",
+   "slug": "line-height",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/line-height.svg",
+   "class": ".jura-ico--pub-line-height-outline"
+  },
+  {
+   "name": "number_outline",
+   "file": "number_outline.svg",
+   "slug": "number",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/number.svg",
+   "class": ".jura-ico--pub-number-outline"
+  },
+  {
+   "name": "orderedlist_outline",
+   "file": "orderedlist_outline.svg",
+   "slug": "orderedlist",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/orderedlist.svg",
+   "class": ".jura-ico--pub-orderedlist-outline"
+  },
+  {
+   "name": "percentage_outline",
+   "file": "percentage_outline.svg",
+   "slug": "percentage",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/percentage.svg",
+   "class": ".jura-ico--pub-percentage-outline"
+  },
+  {
+   "name": "pic-center_outline",
+   "file": "pic-center_outline.svg",
+   "slug": "pic-center",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/pic-center.svg",
+   "class": ".jura-ico--pub-pic-center-outline"
+  },
+  {
+   "name": "pic-left_outline",
+   "file": "pic-left_outline.svg",
+   "slug": "pic-left",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/pic-left.svg",
+   "class": ".jura-ico--pub-pic-left-outline"
+  },
+  {
+   "name": "pic-right_outline",
+   "file": "pic-right_outline.svg",
+   "slug": "pic-right",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/pic-right.svg",
+   "class": ".jura-ico--pub-pic-right-outline"
+  },
+  {
+   "name": "redo_outline",
+   "file": "redo_outline.svg",
+   "slug": "redo",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/redo.svg",
+   "class": ".jura-ico--pub-redo-outline"
+  },
+  {
+   "name": "scissor_outline",
+   "file": "scissor_outline.svg",
+   "slug": "scissor",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/scissor.svg",
+   "class": ".jura-ico--pub-scissor-outline"
+  },
+  {
+   "name": "sort-ascending_outline",
+   "file": "sort-ascending_outline.svg",
+   "slug": "sort-ascending",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/sort-ascending.svg",
+   "class": ".jura-ico--pub-sort-ascending-outline"
+  },
+  {
+   "name": "sort-descending_outline",
+   "file": "sort-descending_outline.svg",
+   "slug": "sort-descending",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/sort-descending.svg",
+   "class": ".jura-ico--pub-sort-descending-outline"
+  },
+  {
+   "name": "strikethrough_outline",
+   "file": "strikethrough_outline.svg",
+   "slug": "strikethrough",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/strikethrough.svg",
+   "class": ".jura-ico--pub-strikethrough-outline"
+  },
+  {
+   "name": "underline_outline",
+   "file": "underline_outline.svg",
+   "slug": "underline",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/underline.svg",
+   "class": ".jura-ico--pub-underline-outline"
+  },
+  {
+   "name": "undo_outline",
+   "file": "undo_outline.svg",
+   "slug": "undo",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/undo.svg",
+   "class": ".jura-ico--pub-undo-outline"
+  },
+  {
+   "name": "unorderedlist_outline",
+   "file": "unorderedlist_outline.svg",
+   "slug": "unorderedlist",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/unorderedlist.svg",
+   "class": ".jura-ico--pub-unorderedlist-outline"
+  },
+  {
+   "name": "vertical-align-midl_outline",
+   "file": "vertical-align-midl_outline.svg",
+   "slug": "vertical-align-midl",
+   "style": "outline",
+   "category": "op-editor",
+   "sourcePath": "op-editor/vertical-align-midl.svg",
+   "class": ".jura-ico--pub-vertical-align-midl-outline"
+  },
+  {
+   "name": "basicdata-export_outline",
+   "file": "basicdata-export_outline.svg",
+   "slug": "basicdata-export",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/basicdata-export.svg",
+   "class": ".jura-ico--pub-basicdata-export-outline"
+  },
+  {
+   "name": "batch-export_outline",
+   "file": "batch-export_outline.svg",
+   "slug": "batch-export",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/batch-export.svg",
+   "class": ".jura-ico--pub-batch-export-outline"
+  },
+  {
+   "name": "batch-import_outline",
+   "file": "batch-import_outline.svg",
+   "slug": "batch-import",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/batch-import.svg",
+   "class": ".jura-ico--pub-batch-import-outline"
+  },
+  {
+   "name": "data-export_outline",
+   "file": "data-export_outline.svg",
+   "slug": "data-export",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/data-export.svg",
+   "class": ".jura-ico--pub-data-export-outline"
+  },
+  {
+   "name": "data-import_outline",
+   "file": "data-import_outline.svg",
+   "slug": "data-import",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/data-import.svg",
+   "class": ".jura-ico--pub-data-import-outline"
+  },
+  {
+   "name": "engineering-export_outline",
+   "file": "engineering-export_outline.svg",
+   "slug": "engineering-export",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/engineering-export.svg",
+   "class": ".jura-ico--pub-engineering-export-outline"
+  },
+  {
+   "name": "engineering-import_outline",
+   "file": "engineering-import_outline.svg",
+   "slug": "engineering-import",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/engineering-import.svg",
+   "class": ".jura-ico--pub-engineering-import-outline"
+  },
+  {
+   "name": "export_outline",
+   "file": "export_outline.svg",
+   "slug": "export",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/export.svg",
+   "class": ".jura-ico--pub-export-outline"
+  },
+  {
+   "name": "forms-export_outline",
+   "file": "forms-export_outline.svg",
+   "slug": "forms-export",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/forms-export.svg",
+   "class": ".jura-ico--pub-forms-export-outline"
+  },
+  {
+   "name": "forms-import_outline",
+   "file": "forms-import_outline.svg",
+   "slug": "forms-import",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/forms-import.svg",
+   "class": ".jura-ico--pub-forms-import-outline"
+  },
+  {
+   "name": "mport_outline",
+   "file": "mport_outline.svg",
+   "slug": "mport",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/mport.svg",
+   "class": ".jura-ico--pub-mport-outline"
+  },
+  {
+   "name": "project-export_outline",
+   "file": "project-export_outline.svg",
+   "slug": "project-export",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/project-export.svg",
+   "class": ".jura-ico--pub-project-export-outline"
+  },
+  {
+   "name": "project-import_outline",
+   "file": "project-import_outline.svg",
+   "slug": "project-import",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/project-import.svg",
+   "class": ".jura-ico--pub-project-import-outline"
+  },
+  {
+   "name": "well-import_outline",
+   "file": "well-import_outline.svg",
+   "slug": "well-import",
+   "style": "outline",
+   "category": "op-imex",
+   "sourcePath": "op-imex/well-import.svg",
+   "class": ".jura-ico--pub-well-import-outline"
+  },
+  {
+   "name": "audit_outline",
+   "file": "audit_outline.svg",
+   "slug": "audit",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/audit.svg",
+   "class": ".jura-ico--pub-audit-outline"
+  },
+  {
+   "name": "batchfolding_outline",
+   "file": "batchfolding_outline.svg",
+   "slug": "batchfolding",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/batchfolding/描边.svg",
+   "class": ".jura-ico--pub-batchfolding-outline"
+  },
+  {
+   "name": "batchfolding_solid",
+   "file": "batchfolding_solid.svg",
+   "slug": "batchfolding",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/batchfolding/填充.svg",
+   "class": ".jura-ico--pub-batchfolding-solid"
+  },
+  {
+   "name": "cloud-server_outline",
+   "file": "cloud-server_outline.svg",
+   "slug": "cloud-server",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/cloud-server.svg",
+   "class": ".jura-ico--pub-cloud-server-outline"
+  },
+  {
+   "name": "cloud-sync_outline",
+   "file": "cloud-sync_outline.svg",
+   "slug": "cloud-sync",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/cloud-sync.svg",
+   "class": ".jura-ico--pub-cloud-sync-outline"
+  },
+  {
+   "name": "cloud_outline",
+   "file": "cloud_outline.svg",
+   "slug": "cloud",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/cloud/描边.svg",
+   "class": ".jura-ico--pub-cloud-outline"
+  },
+  {
+   "name": "cloud_solid",
+   "file": "cloud_solid.svg",
+   "slug": "cloud",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/cloud/填充.svg",
+   "class": ".jura-ico--pub-cloud-solid"
+  },
+  {
+   "name": "collapse_outline",
+   "file": "collapse_outline.svg",
+   "slug": "collapse",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/collapse.svg",
+   "class": ".jura-ico--pub-collapse-outline"
+  },
+  {
+   "name": "compress_outline",
+   "file": "compress_outline.svg",
+   "slug": "compress",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/compress.svg",
+   "class": ".jura-ico--pub-compress-outline"
+  },
+  {
+   "name": "control_outline",
+   "file": "control_outline.svg",
+   "slug": "control",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/control/描边.svg",
+   "class": ".jura-ico--pub-control-outline"
+  },
+  {
+   "name": "control_solid",
+   "file": "control_solid.svg",
+   "slug": "control",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/control/填充.svg",
+   "class": ".jura-ico--pub-control-solid"
+  },
+  {
+   "name": "delete_outline",
+   "file": "delete_outline.svg",
+   "slug": "delete",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/delete/描边.svg",
+   "class": ".jura-ico--pub-delete-outline"
+  },
+  {
+   "name": "delete_solid",
+   "file": "delete_solid.svg",
+   "slug": "delete",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/delete/填充.svg",
+   "class": ".jura-ico--pub-delete-solid"
+  },
+  {
+   "name": "disconnect_outline",
+   "file": "disconnect_outline.svg",
+   "slug": "disconnect",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/disconnect.svg",
+   "class": ".jura-ico--pub-disconnect-outline"
+  },
+  {
+   "name": "edit-square_outline",
+   "file": "edit-square_outline.svg",
+   "slug": "edit-square",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/edit-square.svg",
+   "class": ".jura-ico--pub-edit-square-outline"
+  },
+  {
+   "name": "edit_outline",
+   "file": "edit_outline.svg",
+   "slug": "edit",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/edit/描边.svg",
+   "class": ".jura-ico--pub-edit-outline"
+  },
+  {
+   "name": "edit_solid",
+   "file": "edit_solid.svg",
+   "slug": "edit",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/edit/填充.svg",
+   "class": ".jura-ico--pub-edit-solid"
+  },
+  {
+   "name": "expand_outline",
+   "file": "expand_outline.svg",
+   "slug": "expand",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/expand.svg",
+   "class": ".jura-ico--pub-expand-outline"
+  },
+  {
+   "name": "expend_outline",
+   "file": "expend_outline.svg",
+   "slug": "expend",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/expend.svg",
+   "class": ".jura-ico--pub-expend-outline"
+  },
+  {
+   "name": "eye-close_outline",
+   "file": "eye-close_outline.svg",
+   "slug": "eye-close",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/eye-close/描边.svg",
+   "class": ".jura-ico--pub-eye-close-outline"
+  },
+  {
+   "name": "eye-close_solid",
+   "file": "eye-close_solid.svg",
+   "slug": "eye-close",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/eye-close/填充.svg",
+   "class": ".jura-ico--pub-eye-close-solid"
+  },
+  {
+   "name": "eye_outline",
+   "file": "eye_outline.svg",
+   "slug": "eye",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/eye/描边.svg",
+   "class": ".jura-ico--pub-eye-outline"
+  },
+  {
+   "name": "eye_solid",
+   "file": "eye_solid.svg",
+   "slug": "eye",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/eye/填充.svg",
+   "class": ".jura-ico--pub-eye-solid"
+  },
+  {
+   "name": "file-copy_outline",
+   "file": "file-copy_outline.svg",
+   "slug": "file-copy",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/file-copy.svg",
+   "class": ".jura-ico--pub-file-copy-outline"
+  },
+  {
+   "name": "filter_outline",
+   "file": "filter_outline.svg",
+   "slug": "filter",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/filter/描边.svg",
+   "class": ".jura-ico--pub-filter-outline"
+  },
+  {
+   "name": "filter_solid",
+   "file": "filter_solid.svg",
+   "slug": "filter",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/filter/填充.svg",
+   "class": ".jura-ico--pub-filter-solid"
+  },
+  {
+   "name": "link_outline",
+   "file": "link_outline.svg",
+   "slug": "link",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/link.svg",
+   "class": ".jura-ico--pub-link-outline"
+  },
+  {
+   "name": "oomin_outline",
+   "file": "oomin_outline.svg",
+   "slug": "oomin",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/oomin.svg",
+   "class": ".jura-ico--pub-oomin-outline"
+  },
+  {
+   "name": "poweroff_outline",
+   "file": "poweroff_outline.svg",
+   "slug": "poweroff",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/poweroff.svg",
+   "class": ".jura-ico--pub-poweroff-outline"
+  },
+  {
+   "name": "printer_outline",
+   "file": "printer_outline.svg",
+   "slug": "printer",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/printer/描边.svg",
+   "class": ".jura-ico--pub-printer-outline"
+  },
+  {
+   "name": "printer_solid",
+   "file": "printer_solid.svg",
+   "slug": "printer",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/printer/填充.svg",
+   "class": ".jura-ico--pub-printer-solid"
+  },
+  {
+   "name": "refresh_outline",
+   "file": "refresh_outline.svg",
+   "slug": "refresh",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/refresh.svg",
+   "class": ".jura-ico--pub-refresh-outline"
+  },
+  {
+   "name": "reload_outline",
+   "file": "reload_outline.svg",
+   "slug": "reload",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/reload.svg",
+   "class": ".jura-ico--pub-reload-outline"
+  },
+  {
+   "name": "save_outline",
+   "file": "save_outline.svg",
+   "slug": "save",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/save/描边.svg",
+   "class": ".jura-ico--pub-save-outline"
+  },
+  {
+   "name": "save_solid",
+   "file": "save_solid.svg",
+   "slug": "save",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/save/填充.svg",
+   "class": ".jura-ico--pub-save-solid"
+  },
+  {
+   "name": "scan_outline",
+   "file": "scan_outline.svg",
+   "slug": "scan",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/scan.svg",
+   "class": ".jura-ico--pub-scan-outline"
+  },
+  {
+   "name": "securityscan_outline",
+   "file": "securityscan_outline.svg",
+   "slug": "securityscan",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/securityscan/描边.svg",
+   "class": ".jura-ico--pub-securityscan-outline"
+  },
+  {
+   "name": "securityscan_solid",
+   "file": "securityscan_solid.svg",
+   "slug": "securityscan",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/securityscan/填充.svg",
+   "class": ".jura-ico--pub-securityscan-solid"
+  },
+  {
+   "name": "send_outline-2",
+   "file": "send_outline-2.svg",
+   "slug": "send-outline-2",
+   "style": "other",
+   "category": "op-regular",
+   "sourcePath": "op-regular/send.svg",
+   "class": ".jura-ico--pub-send-outline-2"
+  },
+  {
+   "name": "setting_outline",
+   "file": "setting_outline.svg",
+   "slug": "setting",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/setting/描边.svg",
+   "class": ".jura-ico--pub-setting-outline"
+  },
+  {
+   "name": "setting_solid",
+   "file": "setting_solid.svg",
+   "slug": "setting",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/setting/填充.svg",
+   "class": ".jura-ico--pub-setting-solid"
+  },
+  {
+   "name": "share_outline",
+   "file": "share_outline.svg",
+   "slug": "share",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/share.svg",
+   "class": ".jura-ico--pub-share-outline"
+  },
+  {
+   "name": "snippets_outline",
+   "file": "snippets_outline.svg",
+   "slug": "snippets",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/snippets/描边.svg",
+   "class": ".jura-ico--pub-snippets-outline"
+  },
+  {
+   "name": "snippets_solid",
+   "file": "snippets_solid.svg",
+   "slug": "snippets",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/snippets/填充.svg",
+   "class": ".jura-ico--pub-snippets-solid"
+  },
+  {
+   "name": "stop_outline",
+   "file": "stop_outline.svg",
+   "slug": "stop",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/stop/描边.svg",
+   "class": ".jura-ico--pub-stop-outline"
+  },
+  {
+   "name": "stop_solid",
+   "file": "stop_solid.svg",
+   "slug": "stop",
+   "style": "solid",
+   "category": "op-regular",
+   "sourcePath": "op-regular/stop/填充.svg",
+   "class": ".jura-ico--pub-stop-solid"
+  },
+  {
+   "name": "switchuser_outline",
+   "file": "switchuser_outline.svg",
+   "slug": "switchuser",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/switchuser.svg",
+   "class": ".jura-ico--pub-switchuser-outline"
+  },
+  {
+   "name": "view_outline",
+   "file": "view_outline.svg",
+   "slug": "view",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/view.svg",
+   "class": ".jura-ico--pub-view-outline"
+  },
+  {
+   "name": "wrench_outline",
+   "file": "wrench_outline.svg",
+   "slug": "wrench",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/wrench.svg",
+   "class": ".jura-ico--pub-wrench-outline"
+  },
+  {
+   "name": "zoomout_outline",
+   "file": "zoomout_outline.svg",
+   "slug": "zoomout",
+   "style": "outline",
+   "category": "op-regular",
+   "sourcePath": "op-regular/zoomout.svg",
+   "class": ".jura-ico--pub-zoomout-outline"
+  },
+  {
+   "name": "3gx-saveas_outline",
+   "file": "3gx-saveas_outline.svg",
+   "slug": "3gx-saveas",
+   "style": "outline",
+   "category": "op-saveas",
+   "sourcePath": "op-saveas/3gx-saveas.svg",
+   "class": ".jura-ico--pub-3gx-saveas-outline"
+  },
+  {
+   "name": "graph-saveas_outline",
+   "file": "graph-saveas_outline.svg",
+   "slug": "graph-saveas",
+   "style": "outline",
+   "category": "op-saveas",
+   "sourcePath": "op-saveas/graph-saveas.svg",
+   "class": ".jura-ico--pub-graph-saveas-outline"
+  },
+  {
+   "name": "logging-saveas_outline",
+   "file": "logging-saveas_outline.svg",
+   "slug": "logging-saveas",
+   "style": "outline",
+   "category": "op-saveas",
+   "sourcePath": "op-saveas/logging-saveas.svg",
+   "class": ".jura-ico--pub-logging-saveas-outline"
+  },
+  {
+   "name": "saveas_outline",
+   "file": "saveas_outline.svg",
+   "slug": "saveas",
+   "style": "outline",
+   "category": "op-saveas",
+   "sourcePath": "op-saveas/saveas.svg",
+   "class": ".jura-ico--pub-saveas-outline"
+  },
+  {
+   "name": "shapetool-saveas_outline",
+   "file": "shapetool-saveas_outline.svg",
+   "slug": "shapetool-saveas",
+   "style": "outline",
+   "category": "op-saveas",
+   "sourcePath": "op-saveas/shapetool-saveas.svg",
+   "class": ".jura-ico--pub-shapetool-saveas-outline"
+  },
+  {
+   "name": "style-saveas_outline",
+   "file": "style-saveas_outline.svg",
+   "slug": "style-saveas",
+   "style": "outline",
+   "category": "op-saveas",
+   "sourcePath": "op-saveas/style-saveas.svg",
+   "class": ".jura-ico--pub-style-saveas-outline"
+  },
+  {
+   "name": "template-saveas_outline",
+   "file": "template-saveas_outline.svg",
+   "slug": "template-saveas",
+   "style": "outline",
+   "category": "op-saveas",
+   "sourcePath": "op-saveas/template-saveas.svg",
+   "class": ".jura-ico--pub-template-saveas-outline"
+  },
+  {
+   "name": "border-bottom_outline",
+   "file": "border-bottom_outline.svg",
+   "slug": "border-bottom",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-bottom.svg",
+   "class": ".jura-ico--pub-border-bottom-outline"
+  },
+  {
+   "name": "border-horizontal_outline",
+   "file": "border-horizontal_outline.svg",
+   "slug": "border-horizontal",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-horizontal.svg",
+   "class": ".jura-ico--pub-border-horizontal-outline"
+  },
+  {
+   "name": "border-inner_outline",
+   "file": "border-inner_outline.svg",
+   "slug": "border-inner",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-inner.svg",
+   "class": ".jura-ico--pub-border-inner-outline"
+  },
+  {
+   "name": "border-left_outline",
+   "file": "border-left_outline.svg",
+   "slug": "border-left",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-left.svg",
+   "class": ".jura-ico--pub-border-left-outline"
+  },
+  {
+   "name": "border-outer_outline",
+   "file": "border-outer_outline.svg",
+   "slug": "border-outer",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-outer.svg",
+   "class": ".jura-ico--pub-border-outer-outline"
+  },
+  {
+   "name": "border-right_outline",
+   "file": "border-right_outline.svg",
+   "slug": "border-right",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-right.svg",
+   "class": ".jura-ico--pub-border-right-outline"
+  },
+  {
+   "name": "border-top_outline",
+   "file": "border-top_outline.svg",
+   "slug": "border-top",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-top.svg",
+   "class": ".jura-ico--pub-border-top-outline"
+  },
+  {
+   "name": "border-verticle_outline",
+   "file": "border-verticle_outline.svg",
+   "slug": "border-verticle",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/border-verticle.svg",
+   "class": ".jura-ico--pub-border-verticle-outline"
+  },
+  {
+   "name": "group_solid",
+   "file": "group_solid.svg",
+   "slug": "group",
+   "style": "solid",
+   "category": "op-table",
+   "sourcePath": "op-table/group.svg",
+   "class": ".jura-ico--pub-group-solid"
+  },
+  {
+   "name": "insertrowabove_solid",
+   "file": "insertrowabove_solid.svg",
+   "slug": "insertrowabove",
+   "style": "solid",
+   "category": "op-table",
+   "sourcePath": "op-table/insertrowabove.svg",
+   "class": ".jura-ico--pub-insertrowabove-solid"
+  },
+  {
+   "name": "insertrowbelow_solid",
+   "file": "insertrowbelow_solid.svg",
+   "slug": "insertrowbelow",
+   "style": "solid",
+   "category": "op-table",
+   "sourcePath": "op-table/insertrowbelow.svg",
+   "class": ".jura-ico--pub-insertrowbelow-solid"
+  },
+  {
+   "name": "insertrowleft_solid",
+   "file": "insertrowleft_solid.svg",
+   "slug": "insertrowleft",
+   "style": "solid",
+   "category": "op-table",
+   "sourcePath": "op-table/insertrowleft.svg",
+   "class": ".jura-ico--pub-insertrowleft-solid"
+  },
+  {
+   "name": "insertrowright_solid",
+   "file": "insertrowright_solid.svg",
+   "slug": "insertrowright",
+   "style": "solid",
+   "category": "op-table",
+   "sourcePath": "op-table/insertrowright.svg",
+   "class": ".jura-ico--pub-insertrowright-solid"
+  },
+  {
+   "name": "merge-cells_outline",
+   "file": "merge-cells_outline.svg",
+   "slug": "merge-cells",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/merge-cells.svg",
+   "class": ".jura-ico--pub-merge-cells-outline"
+  },
+  {
+   "name": "solit-cells_outline",
+   "file": "solit-cells_outline.svg",
+   "slug": "solit-cells",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/solit-cells.svg",
+   "class": ".jura-ico--pub-solit-cells-outline"
+  },
+  {
+   "name": "table-copy_outline",
+   "file": "table-copy_outline.svg",
+   "slug": "table-copy",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/table-copy.svg",
+   "class": ".jura-ico--pub-table-copy-outline"
+  },
+  {
+   "name": "table_outline",
+   "file": "table_outline.svg",
+   "slug": "table",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/table.svg",
+   "class": ".jura-ico--pub-table-outline"
+  },
+  {
+   "name": "ungroup_outline",
+   "file": "ungroup_outline.svg",
+   "slug": "ungroup",
+   "style": "outline",
+   "category": "op-table",
+   "sourcePath": "op-table/ungroup.svg",
+   "class": ".jura-ico--pub-ungroup-outline"
+  },
+  {
+   "name": "batch-download_outline",
+   "file": "batch-download_outline.svg",
+   "slug": "batch-download",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/batch-download.svg",
+   "class": ".jura-ico--pub-batch-download-outline"
+  },
+  {
+   "name": "batch-upload_outline",
+   "file": "batch-upload_outline.svg",
+   "slug": "batch-upload",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/batch-upload.svg",
+   "class": ".jura-ico--pub-batch-upload-outline"
+  },
+  {
+   "name": "cloud-download_outline",
+   "file": "cloud-download_outline.svg",
+   "slug": "cloud-download",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/cloud-download.svg",
+   "class": ".jura-ico--pub-cloud-download-outline"
+  },
+  {
+   "name": "cloud-upload_outline",
+   "file": "cloud-upload_outline.svg",
+   "slug": "cloud-upload",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/cloud-upload.svg",
+   "class": ".jura-ico--pub-cloud-upload-outline"
+  },
+  {
+   "name": "data-download_outline",
+   "file": "data-download_outline.svg",
+   "slug": "data-download",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/data-download.svg",
+   "class": ".jura-ico--pub-data-download-outline"
+  },
+  {
+   "name": "data-upload_outline",
+   "file": "data-upload_outline.svg",
+   "slug": "data-upload",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/data-upload.svg",
+   "class": ".jura-ico--pub-data-upload-outline"
+  },
+  {
+   "name": "download_outline",
+   "file": "download_outline.svg",
+   "slug": "download",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/download.svg",
+   "class": ".jura-ico--pub-download-outline"
+  },
+  {
+   "name": "filetext-download_outline",
+   "file": "filetext-download_outline.svg",
+   "slug": "filetext-download",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/filetext-download.svg",
+   "class": ".jura-ico--pub-filetext-download-outline"
+  },
+  {
+   "name": "filetext-upload_outline",
+   "file": "filetext-upload_outline.svg",
+   "slug": "filetext-upload",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/filetext-upload.svg",
+   "class": ".jura-ico--pub-filetext-upload-outline"
+  },
+  {
+   "name": "img-download_outline",
+   "file": "img-download_outline.svg",
+   "slug": "img-download",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/img-download.svg",
+   "class": ".jura-ico--pub-img-download-outline"
+  },
+  {
+   "name": "img-upload_outline",
+   "file": "img-upload_outline.svg",
+   "slug": "img-upload",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/img-upload.svg",
+   "class": ".jura-ico--pub-img-upload-outline"
+  },
+  {
+   "name": "template-download_outline",
+   "file": "template-download_outline.svg",
+   "slug": "template-download",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/template-download.svg",
+   "class": ".jura-ico--pub-template-download-outline"
+  },
+  {
+   "name": "template-upload_outline",
+   "file": "template-upload_outline.svg",
+   "slug": "template-upload",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/template-upload.svg",
+   "class": ".jura-ico--pub-template-upload-outline"
+  },
+  {
+   "name": "upload_outline",
+   "file": "upload_outline.svg",
+   "slug": "upload",
+   "style": "outline",
+   "category": "op-updown",
+   "sourcePath": "op-updown/upload.svg",
+   "class": ".jura-ico--pub-upload-outline"
+  },
+  {
+   "name": "arrawsalt_outline",
+   "file": "arrawsalt_outline.svg",
+   "slug": "arrawsalt",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/arrawsalt.svg",
+   "class": ".jura-ico--pub-arrawsalt-outline"
+  },
+  {
+   "name": "arrowdown_outline",
+   "file": "arrowdown_outline.svg",
+   "slug": "arrowdown",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/arrowdown.svg",
+   "class": ".jura-ico--pub-arrowdown-outline"
+  },
+  {
+   "name": "arrowleft_outline",
+   "file": "arrowleft_outline.svg",
+   "slug": "arrowleft",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/arrowleft.svg",
+   "class": ".jura-ico--pub-arrowleft-outline"
+  },
+  {
+   "name": "arrowright_outline",
+   "file": "arrowright_outline.svg",
+   "slug": "arrowright",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/arrowright.svg",
+   "class": ".jura-ico--pub-arrowright-outline"
+  },
+  {
+   "name": "arrowup_outline",
+   "file": "arrowup_outline.svg",
+   "slug": "arrowup",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/arrowup.svg",
+   "class": ".jura-ico--pub-arrowup-outline"
+  },
+  {
+   "name": "backward_solid",
+   "file": "backward_solid.svg",
+   "slug": "backward",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/backward.svg",
+   "class": ".jura-ico--pub-backward-solid"
+  },
+  {
+   "name": "caret-down_solid",
+   "file": "caret-down_solid.svg",
+   "slug": "caret-down",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/caret-down.svg",
+   "class": ".jura-ico--pub-caret-down-solid"
+  },
+  {
+   "name": "caret-left_solid",
+   "file": "caret-left_solid.svg",
+   "slug": "caret-left",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/caret-left.svg",
+   "class": ".jura-ico--pub-caret-left-solid"
+  },
+  {
+   "name": "caret-right_solid",
+   "file": "caret-right_solid.svg",
+   "slug": "caret-right",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/caret-right.svg",
+   "class": ".jura-ico--pub-caret-right-solid"
+  },
+  {
+   "name": "caret-up_solid",
+   "file": "caret-up_solid.svg",
+   "slug": "caret-up",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/caret-up.svg",
+   "class": ".jura-ico--pub-caret-up-solid"
+  },
+  {
+   "name": "doubledown_outline",
+   "file": "doubledown_outline.svg",
+   "slug": "doubledown",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/doubledown.svg",
+   "class": ".jura-ico--pub-doubledown-outline"
+  },
+  {
+   "name": "doubleleft_outline",
+   "file": "doubleleft_outline.svg",
+   "slug": "doubleleft",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/doubleleft.svg",
+   "class": ".jura-ico--pub-doubleleft-outline"
+  },
+  {
+   "name": "doubleright_outline",
+   "file": "doubleright_outline.svg",
+   "slug": "doubleright",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/doubleright.svg",
+   "class": ".jura-ico--pub-doubleright-outline"
+  },
+  {
+   "name": "doubleup_outline",
+   "file": "doubleup_outline.svg",
+   "slug": "doubleup",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/doubleup.svg",
+   "class": ".jura-ico--pub-doubleup-outline"
+  },
+  {
+   "name": "down-circle_outline",
+   "file": "down-circle_outline.svg",
+   "slug": "down-circle",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/down-circle/描边.svg",
+   "class": ".jura-ico--pub-down-circle-outline"
+  },
+  {
+   "name": "down-circle_solid",
+   "file": "down-circle_solid.svg",
+   "slug": "down-circle",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/down-circle/填充.svg",
+   "class": ".jura-ico--pub-down-circle-solid"
+  },
+  {
+   "name": "down-square_outline",
+   "file": "down-square_outline.svg",
+   "slug": "down-square",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/down-square/描边.svg",
+   "class": ".jura-ico--pub-down-square-outline"
+  },
+  {
+   "name": "down-square_solid",
+   "file": "down-square_solid.svg",
+   "slug": "down-square",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/down-square/填充.svg",
+   "class": ".jura-ico--pub-down-square-solid"
+  },
+  {
+   "name": "down_outline",
+   "file": "down_outline.svg",
+   "slug": "down",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/down.svg",
+   "class": ".jura-ico--pub-down-outline"
+  },
+  {
+   "name": "enter_outline",
+   "file": "enter_outline.svg",
+   "slug": "enter",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/enter.svg",
+   "class": ".jura-ico--pub-enter-outline"
+  },
+  {
+   "name": "fast-backward_solid",
+   "file": "fast-backward_solid.svg",
+   "slug": "fast-backward",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/fast-backward.svg",
+   "class": ".jura-ico--pub-fast-backward-solid"
+  },
+  {
+   "name": "fast-forward_solid",
+   "file": "fast-forward_solid.svg",
+   "slug": "fast-forward",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/fast-forward.svg",
+   "class": ".jura-ico--pub-fast-forward-solid"
+  },
+  {
+   "name": "forward_solid",
+   "file": "forward_solid.svg",
+   "slug": "forward",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/forward.svg",
+   "class": ".jura-ico--pub-forward-solid"
+  },
+  {
+   "name": "fullscreen-exit_outline-2",
+   "file": "fullscreen-exit_outline-2.svg",
+   "slug": "fullscreen-exit-outline-2",
+   "style": "other",
+   "category": "snwe",
+   "sourcePath": "snwe/fullscreen-exit.svg",
+   "class": ".jura-ico--pub-fullscreen-exit-outline-2"
+  },
+  {
+   "name": "fullscreen_outline-2",
+   "file": "fullscreen_outline-2.svg",
+   "slug": "fullscreen-outline-2",
+   "style": "other",
+   "category": "snwe",
+   "sourcePath": "snwe/fullscreen.svg",
+   "class": ".jura-ico--pub-fullscreen-outline-2"
+  },
+  {
+   "name": "indent_outline",
+   "file": "indent_outline.svg",
+   "slug": "indent",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/indent.svg",
+   "class": ".jura-ico--pub-indent-outline"
+  },
+  {
+   "name": "left-circle_outline",
+   "file": "left-circle_outline.svg",
+   "slug": "left-circle",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/left-circle/描边.svg",
+   "class": ".jura-ico--pub-left-circle-outline"
+  },
+  {
+   "name": "left-circle_solid",
+   "file": "left-circle_solid.svg",
+   "slug": "left-circle",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/left-circle/填充.svg",
+   "class": ".jura-ico--pub-left-circle-solid"
+  },
+  {
+   "name": "left-square_outline",
+   "file": "left-square_outline.svg",
+   "slug": "left-square",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/left-square/left-square.svg",
+   "class": ".jura-ico--pub-left-square-outline"
+  },
+  {
+   "name": "left-square_solid",
+   "file": "left-square_solid.svg",
+   "slug": "left-square",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/left-square/状态2.svg",
+   "class": ".jura-ico--pub-left-square-solid"
+  },
+  {
+   "name": "left_outline",
+   "file": "left_outline.svg",
+   "slug": "left",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/left.svg",
+   "class": ".jura-ico--pub-left-outline"
+  },
+  {
+   "name": "login_outline",
+   "file": "login_outline.svg",
+   "slug": "login",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/login.svg",
+   "class": ".jura-ico--pub-login-outline"
+  },
+  {
+   "name": "logout_outline",
+   "file": "logout_outline.svg",
+   "slug": "logout",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/logout.svg",
+   "class": ".jura-ico--pub-logout-outline"
+  },
+  {
+   "name": "outdent_outline",
+   "file": "outdent_outline.svg",
+   "slug": "outdent",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/outdent.svg",
+   "class": ".jura-ico--pub-outdent-outline"
+  },
+  {
+   "name": "panel-down_outline",
+   "file": "panel-down_outline.svg",
+   "slug": "panel-down",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/panel-down.svg",
+   "class": ".jura-ico--pub-panel-down-outline"
+  },
+  {
+   "name": "panel-left_outline",
+   "file": "panel-left_outline.svg",
+   "slug": "panel-left",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/panel-left.svg",
+   "class": ".jura-ico--pub-panel-left-outline"
+  },
+  {
+   "name": "panel-right_outline",
+   "file": "panel-right_outline.svg",
+   "slug": "panel-right",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/panel-right.svg",
+   "class": ".jura-ico--pub-panel-right-outline"
+  },
+  {
+   "name": "panel-up_outline",
+   "file": "panel-up_outline.svg",
+   "slug": "panel-up",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/panel-up.svg",
+   "class": ".jura-ico--pub-panel-up-outline"
+  },
+  {
+   "name": "play-circle_outline",
+   "file": "play-circle_outline.svg",
+   "slug": "play-circle",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/play-circle/描边.svg",
+   "class": ".jura-ico--pub-play-circle-outline"
+  },
+  {
+   "name": "play-circle_solid",
+   "file": "play-circle_solid.svg",
+   "slug": "play-circle",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/play-circle/填充.svg",
+   "class": ".jura-ico--pub-play-circle-solid"
+  },
+  {
+   "name": "right-circle_outline",
+   "file": "right-circle_outline.svg",
+   "slug": "right-circle",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/right-circle/描边.svg",
+   "class": ".jura-ico--pub-right-circle-outline"
+  },
+  {
+   "name": "right-circle_solid",
+   "file": "right-circle_solid.svg",
+   "slug": "right-circle",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/right-circle/填充.svg",
+   "class": ".jura-ico--pub-right-circle-solid"
+  },
+  {
+   "name": "right-square_outline",
+   "file": "right-square_outline.svg",
+   "slug": "right-square",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/right-square/描边.svg",
+   "class": ".jura-ico--pub-right-square-outline"
+  },
+  {
+   "name": "right-square_solid",
+   "file": "right-square_solid.svg",
+   "slug": "right-square",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/right-square/填充.svg",
+   "class": ".jura-ico--pub-right-square-solid"
+  },
+  {
+   "name": "right_outline",
+   "file": "right_outline.svg",
+   "slug": "right",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/right.svg",
+   "class": ".jura-ico--pub-right-outline"
+  },
+  {
+   "name": "rollback_outline",
+   "file": "rollback_outline.svg",
+   "slug": "rollback",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/rollback.svg",
+   "class": ".jura-ico--pub-rollback-outline"
+  },
+  {
+   "name": "shrink_outline",
+   "file": "shrink_outline.svg",
+   "slug": "shrink",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/shrink.svg",
+   "class": ".jura-ico--pub-shrink-outline"
+  },
+  {
+   "name": "step-backward_solid",
+   "file": "step-backward_solid.svg",
+   "slug": "step-backward",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/step-backward.svg",
+   "class": ".jura-ico--pub-step-backward-solid"
+  },
+  {
+   "name": "step-forward_solid",
+   "file": "step-forward_solid.svg",
+   "slug": "step-forward",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/step-forward.svg",
+   "class": ".jura-ico--pub-step-forward-solid"
+  },
+  {
+   "name": "swap-left_outline",
+   "file": "swap-left_outline.svg",
+   "slug": "swap-left",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/swap-left.svg",
+   "class": ".jura-ico--pub-swap-left-outline"
+  },
+  {
+   "name": "swap-right_outline",
+   "file": "swap-right_outline.svg",
+   "slug": "swap-right",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/swap-right.svg",
+   "class": ".jura-ico--pub-swap-right-outline"
+  },
+  {
+   "name": "swap_outline",
+   "file": "swap_outline.svg",
+   "slug": "swap",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/swap.svg",
+   "class": ".jura-ico--pub-swap-outline"
+  },
+  {
+   "name": "tobottom_outline",
+   "file": "tobottom_outline.svg",
+   "slug": "tobottom",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/tobottom.svg",
+   "class": ".jura-ico--pub-tobottom-outline"
+  },
+  {
+   "name": "totop_outline",
+   "file": "totop_outline.svg",
+   "slug": "totop",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/totop.svg",
+   "class": ".jura-ico--pub-totop-outline"
+  },
+  {
+   "name": "up-circle_outline",
+   "file": "up-circle_outline.svg",
+   "slug": "up-circle",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/up-circle/描边.svg",
+   "class": ".jura-ico--pub-up-circle-outline"
+  },
+  {
+   "name": "up-circle_solid",
+   "file": "up-circle_solid.svg",
+   "slug": "up-circle",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/up-circle/填充.svg",
+   "class": ".jura-ico--pub-up-circle-solid"
+  },
+  {
+   "name": "up-square_outline",
+   "file": "up-square_outline.svg",
+   "slug": "up-square",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/up-square/描边.svg",
+   "class": ".jura-ico--pub-up-square-outline"
+  },
+  {
+   "name": "up-square_solid",
+   "file": "up-square_solid.svg",
+   "slug": "up-square",
+   "style": "solid",
+   "category": "snwe",
+   "sourcePath": "snwe/up-square/填充.svg",
+   "class": ".jura-ico--pub-up-square-solid"
+  },
+  {
+   "name": "up_outline",
+   "file": "up_outline.svg",
+   "slug": "up",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/up.svg",
+   "class": ".jura-ico--pub-up-outline"
+  },
+  {
+   "name": "verticaldown_outline",
+   "file": "verticaldown_outline.svg",
+   "slug": "verticaldown",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/verticaldown.svg",
+   "class": ".jura-ico--pub-verticaldown-outline"
+  },
+  {
+   "name": "verticalleft_outline",
+   "file": "verticalleft_outline.svg",
+   "slug": "verticalleft",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/verticalleft.svg",
+   "class": ".jura-ico--pub-verticalleft-outline"
+  },
+  {
+   "name": "verticalright_outline",
+   "file": "verticalright_outline.svg",
+   "slug": "verticalright",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/verticalright.svg",
+   "class": ".jura-ico--pub-verticalright-outline"
+  },
+  {
+   "name": "verticalrup_outline",
+   "file": "verticalrup_outline.svg",
+   "slug": "verticalrup",
+   "style": "outline",
+   "category": "snwe",
+   "sourcePath": "snwe/verticalrup.svg",
+   "class": ".jura-ico--pub-verticalrup-outline"
+  },
+  {
+   "name": "check-circle_outline",
+   "file": "check-circle_outline.svg",
+   "slug": "check-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/check-circle/描边.svg",
+   "class": ".jura-ico--pub-check-circle-outline"
+  },
+  {
+   "name": "check-circle_solid",
+   "file": "check-circle_solid.svg",
+   "slug": "check-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/check-circle/填充.svg",
+   "class": ".jura-ico--pub-check-circle-solid"
+  },
+  {
+   "name": "check-square_outline",
+   "file": "check-square_outline.svg",
+   "slug": "check-square",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/check-square/描边.svg",
+   "class": ".jura-ico--pub-check-square-outline"
+  },
+  {
+   "name": "check-square_solid",
+   "file": "check-square_solid.svg",
+   "slug": "check-square",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/check-square/填充.svg",
+   "class": ".jura-ico--pub-check-square-solid"
+  },
+  {
+   "name": "check_outline",
+   "file": "check_outline.svg",
+   "slug": "check",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/check.svg",
+   "class": ".jura-ico--pub-check-outline"
+  },
+  {
+   "name": "close-circle_outline",
+   "file": "close-circle_outline.svg",
+   "slug": "close-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/close-circle/描边.svg",
+   "class": ".jura-ico--pub-close-circle-outline"
+  },
+  {
+   "name": "close-circle_solid",
+   "file": "close-circle_solid.svg",
+   "slug": "close-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/close-circle/填充.svg",
+   "class": ".jura-ico--pub-close-circle-solid"
+  },
+  {
+   "name": "close_outline",
+   "file": "close_outline.svg",
+   "slug": "close",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/close.svg",
+   "class": ".jura-ico--pub-close-outline"
+  },
+  {
+   "name": "completed_outline",
+   "file": "completed_outline.svg",
+   "slug": "completed",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/completed/描边.svg",
+   "class": ".jura-ico--pub-completed-outline"
+  },
+  {
+   "name": "completed_solid",
+   "file": "completed_solid.svg",
+   "slug": "completed",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/completed/填充.svg",
+   "class": ".jura-ico--pub-completed-solid"
+  },
+  {
+   "name": "error_outline",
+   "file": "error_outline.svg",
+   "slug": "error",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/error/描边.svg",
+   "class": ".jura-ico--pub-error-outline"
+  },
+  {
+   "name": "error_solid",
+   "file": "error_solid.svg",
+   "slug": "error",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/error/填充.svg",
+   "class": ".jura-ico--pub-error-solid"
+  },
+  {
+   "name": "exclaimination_outline",
+   "file": "exclaimination_outline.svg",
+   "slug": "exclaimination",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/exclaimination.svg",
+   "class": ".jura-ico--pub-exclaimination-outline"
+  },
+  {
+   "name": "hourglassent_outline",
+   "file": "hourglassent_outline.svg",
+   "slug": "hourglassent",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/hourglassent.svg",
+   "class": ".jura-ico--pub-hourglassent-outline"
+  },
+  {
+   "name": "hourglassstart_outline",
+   "file": "hourglassstart_outline.svg",
+   "slug": "hourglassstart",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/hourglassstart.svg",
+   "class": ".jura-ico--pub-hourglassstart-outline"
+  },
+  {
+   "name": "incomplete_outline",
+   "file": "incomplete_outline.svg",
+   "slug": "incomplete",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/incomplete/描边.svg",
+   "class": ".jura-ico--pub-incomplete-outline"
+  },
+  {
+   "name": "incomplete_solid",
+   "file": "incomplete_solid.svg",
+   "slug": "incomplete",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/incomplete/填充.svg",
+   "class": ".jura-ico--pub-incomplete-solid"
+  },
+  {
+   "name": "info-circle_outline",
+   "file": "info-circle_outline.svg",
+   "slug": "info-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/info-circle/描边.svg",
+   "class": ".jura-ico--pub-info-circle-outline"
+  },
+  {
+   "name": "info-circle_solid",
+   "file": "info-circle_solid.svg",
+   "slug": "info-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/info-circle/填充.svg",
+   "class": ".jura-ico--pub-info-circle-solid"
+  },
+  {
+   "name": "infomation_outline",
+   "file": "infomation_outline.svg",
+   "slug": "infomation",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/infomation.svg",
+   "class": ".jura-ico--pub-infomation-outline"
+  },
+  {
+   "name": "ing_outline",
+   "file": "ing_outline.svg",
+   "slug": "ing",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/ing.svg",
+   "class": ".jura-ico--pub-ing-outline"
+  },
+  {
+   "name": "issuesclose_outline",
+   "file": "issuesclose_outline.svg",
+   "slug": "issuesclose",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/issuesclose.svg",
+   "class": ".jura-ico--pub-issuesclose-outline"
+  },
+  {
+   "name": "minus-circle_outline",
+   "file": "minus-circle_outline.svg",
+   "slug": "minus-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/minus-circle/描边.svg",
+   "class": ".jura-ico--pub-minus-circle-outline"
+  },
+  {
+   "name": "minus-circle_solid",
+   "file": "minus-circle_solid.svg",
+   "slug": "minus-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/minus-circle/填充.svg",
+   "class": ".jura-ico--pub-minus-circle-solid"
+  },
+  {
+   "name": "minus-square_outline",
+   "file": "minus-square_outline.svg",
+   "slug": "minus-square",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/minus-square/描边.svg",
+   "class": ".jura-ico--pub-minus-square-outline"
+  },
+  {
+   "name": "minus-square_solid",
+   "file": "minus-square_solid.svg",
+   "slug": "minus-square",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/minus-square/填充.svg",
+   "class": ".jura-ico--pub-minus-square-solid"
+  },
+  {
+   "name": "pause_outline",
+   "file": "pause_outline.svg",
+   "slug": "pause",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/pause.svg",
+   "class": ".jura-ico--pub-pause-outline"
+  },
+  {
+   "name": "plus-circle_outline",
+   "file": "plus-circle_outline.svg",
+   "slug": "plus-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/plus-circle/描边.svg",
+   "class": ".jura-ico--pub-plus-circle-outline"
+  },
+  {
+   "name": "plus-circle_solid",
+   "file": "plus-circle_solid.svg",
+   "slug": "plus-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/plus-circle/填充.svg",
+   "class": ".jura-ico--pub-plus-circle-solid"
+  },
+  {
+   "name": "plus-square_outline",
+   "file": "plus-square_outline.svg",
+   "slug": "plus-square",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/plus-square/描边.svg",
+   "class": ".jura-ico--pub-plus-square-outline"
+  },
+  {
+   "name": "plus-square_solid",
+   "file": "plus-square_solid.svg",
+   "slug": "plus-square",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/plus-square/填充.svg",
+   "class": ".jura-ico--pub-plus-square-solid"
+  },
+  {
+   "name": "question-circle_outline",
+   "file": "question-circle_outline.svg",
+   "slug": "question-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/question-circle/描边.svg",
+   "class": ".jura-ico--pub-question-circle-outline"
+  },
+  {
+   "name": "question-circle_solid",
+   "file": "question-circle_solid.svg",
+   "slug": "question-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/question-circle/填充.svg",
+   "class": ".jura-ico--pub-question-circle-solid"
+  },
+  {
+   "name": "question_outline",
+   "file": "question_outline.svg",
+   "slug": "question",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/question.svg",
+   "class": ".jura-ico--pub-question-outline"
+  },
+  {
+   "name": "stop_outline-2",
+   "file": "stop_outline-2.svg",
+   "slug": "stop-outline-2",
+   "style": "other",
+   "category": "tip-state",
+   "sourcePath": "tip-state/stop/描边.svg",
+   "class": ".jura-ico--pub-stop-outline-2"
+  },
+  {
+   "name": "time-circle_outline",
+   "file": "time-circle_outline.svg",
+   "slug": "time-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/time-circle/描边.svg",
+   "class": ".jura-ico--pub-time-circle-outline"
+  },
+  {
+   "name": "time-circle_solid",
+   "file": "time-circle_solid.svg",
+   "slug": "time-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/time-circle/填充.svg",
+   "class": ".jura-ico--pub-time-circle-solid"
+  },
+  {
+   "name": "timeout_outline",
+   "file": "timeout_outline.svg",
+   "slug": "timeout",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/timeout/描边.svg",
+   "class": ".jura-ico--pub-timeout-outline"
+  },
+  {
+   "name": "timeout_solid",
+   "file": "timeout_solid.svg",
+   "slug": "timeout",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/timeout/填充.svg",
+   "class": ".jura-ico--pub-timeout-solid"
+  },
+  {
+   "name": "todo_outline",
+   "file": "todo_outline.svg",
+   "slug": "todo",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/todo/描边.svg",
+   "class": ".jura-ico--pub-todo-outline"
+  },
+  {
+   "name": "todo_solid",
+   "file": "todo_solid.svg",
+   "slug": "todo",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/todo/填充.svg",
+   "class": ".jura-ico--pub-todo-solid"
+  },
+  {
+   "name": "warning-circle_outline",
+   "file": "warning-circle_outline.svg",
+   "slug": "warning-circle",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/warning-circle/描边.svg",
+   "class": ".jura-ico--pub-warning-circle-outline"
+  },
+  {
+   "name": "warning-circle_solid",
+   "file": "warning-circle_solid.svg",
+   "slug": "warning-circle",
+   "style": "solid",
+   "category": "tip-state",
+   "sourcePath": "tip-state/warning-circle/填充.svg",
+   "class": ".jura-ico--pub-warning-circle-solid"
+  },
+  {
+   "name": "workflow-complete_outline",
+   "file": "workflow-complete_outline.svg",
+   "slug": "workflow-complete",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/workflow-complete.svg",
+   "class": ".jura-ico--pub-workflow-complete-outline"
+  },
+  {
+   "name": "workflow-list_outline",
+   "file": "workflow-list_outline.svg",
+   "slug": "workflow-list",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/workflow-list.svg",
+   "class": ".jura-ico--pub-workflow-list-outline"
+  },
+  {
+   "name": "workflow-send_outline",
+   "file": "workflow-send_outline.svg",
+   "slug": "workflow-send",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/workflow-send.svg",
+   "class": ".jura-ico--pub-workflow-send-outline"
+  },
+  {
+   "name": "workflow-todo_outline",
+   "file": "workflow-todo_outline.svg",
+   "slug": "workflow-todo",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/workflow-todo.svg",
+   "class": ".jura-ico--pub-workflow-todo-outline"
+  },
+  {
+   "name": "workflow_outline",
+   "file": "workflow_outline.svg",
+   "slug": "workflow",
+   "style": "outline",
+   "category": "tip-state",
+   "sourcePath": "tip-state/workflow.svg",
+   "class": ".jura-ico--pub-workflow-outline"
+  },
+  {
+   "name": "accountbook_outline",
+   "file": "accountbook_outline.svg",
+   "slug": "accountbook",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/accountbook/描边.svg",
+   "class": ".jura-ico--pub-accountbook-outline"
+  },
+  {
+   "name": "accountbook_solid",
+   "file": "accountbook_solid.svg",
+   "slug": "accountbook",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/accountbook/填充.svg",
+   "class": ".jura-ico--pub-accountbook-solid"
+  },
+  {
+   "name": "apartment_solid",
+   "file": "apartment_solid.svg",
+   "slug": "apartment",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/apartment.svg",
+   "class": ".jura-ico--pub-apartment-solid"
+  },
+  {
+   "name": "api_outline",
+   "file": "api_outline.svg",
+   "slug": "api",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/api/描边.svg",
+   "class": ".jura-ico--pub-api-outline"
+  },
+  {
+   "name": "api_solid",
+   "file": "api_solid.svg",
+   "slug": "api",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/api/填充.svg",
+   "class": ".jura-ico--pub-api-solid"
+  },
+  {
+   "name": "appstore_outline",
+   "file": "appstore_outline.svg",
+   "slug": "appstore",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/appstore/描边.svg",
+   "class": ".jura-ico--pub-appstore-outline"
+  },
+  {
+   "name": "appstore_solid",
+   "file": "appstore_solid.svg",
+   "slug": "appstore",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/appstore/填充.svg",
+   "class": ".jura-ico--pub-appstore-solid"
+  },
+  {
+   "name": "attachment_outline",
+   "file": "attachment_outline.svg",
+   "slug": "attachment",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/attachment.svg",
+   "class": ".jura-ico--pub-attachment-outline"
+  },
+  {
+   "name": "audio_outline",
+   "file": "audio_outline.svg",
+   "slug": "audio",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/audio/描边.svg",
+   "class": ".jura-ico--pub-audio-outline"
+  },
+  {
+   "name": "audio_solid",
+   "file": "audio_solid.svg",
+   "slug": "audio",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/audio/填充.svg",
+   "class": ".jura-ico--pub-audio-solid"
+  },
+  {
+   "name": "audiostatic_outline",
+   "file": "audiostatic_outline.svg",
+   "slug": "audiostatic",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/audiostatic.svg",
+   "class": ".jura-ico--pub-audiostatic-outline"
+  },
+  {
+   "name": "bell_outline",
+   "file": "bell_outline.svg",
+   "slug": "bell",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/bell/描边.svg",
+   "class": ".jura-ico--pub-bell-outline"
+  },
+  {
+   "name": "bell_solid",
+   "file": "bell_solid.svg",
+   "slug": "bell",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/bell/填充.svg",
+   "class": ".jura-ico--pub-bell-solid"
+  },
+  {
+   "name": "block_outline",
+   "file": "block_outline.svg",
+   "slug": "block",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/block.svg",
+   "class": ".jura-ico--pub-block-outline"
+  },
+  {
+   "name": "book_outline",
+   "file": "book_outline.svg",
+   "slug": "book",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/book/描边.svg",
+   "class": ".jura-ico--pub-book-outline"
+  },
+  {
+   "name": "book_solid",
+   "file": "book_solid.svg",
+   "slug": "book",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/book/填充.svg",
+   "class": ".jura-ico--pub-book-solid"
+  },
+  {
+   "name": "branches_outline",
+   "file": "branches_outline.svg",
+   "slug": "branches",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/branches.svg",
+   "class": ".jura-ico--pub-branches-outline"
+  },
+  {
+   "name": "bug_outline",
+   "file": "bug_outline.svg",
+   "slug": "bug",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/bug/描边.svg",
+   "class": ".jura-ico--pub-bug-outline"
+  },
+  {
+   "name": "bug_solid",
+   "file": "bug_solid.svg",
+   "slug": "bug",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/bug/填充.svg",
+   "class": ".jura-ico--pub-bug-solid"
+  },
+  {
+   "name": "build_outline",
+   "file": "build_outline.svg",
+   "slug": "build",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/build/描边.svg",
+   "class": ".jura-ico--pub-build-outline"
+  },
+  {
+   "name": "build_solid",
+   "file": "build_solid.svg",
+   "slug": "build",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/build/填充.svg",
+   "class": ".jura-ico--pub-build-solid"
+  },
+  {
+   "name": "bulb_outline",
+   "file": "bulb_outline.svg",
+   "slug": "bulb",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/bulb/描边.svg",
+   "class": ".jura-ico--pub-bulb-outline"
+  },
+  {
+   "name": "bulb_solid",
+   "file": "bulb_solid.svg",
+   "slug": "bulb",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/bulb/填充.svg",
+   "class": ".jura-ico--pub-bulb-solid"
+  },
+  {
+   "name": "calculator_outline",
+   "file": "calculator_outline.svg",
+   "slug": "calculator",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/calculator/描边.svg",
+   "class": ".jura-ico--pub-calculator-outline"
+  },
+  {
+   "name": "calculator_solid",
+   "file": "calculator_solid.svg",
+   "slug": "calculator",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/calculator/填充.svg",
+   "class": ".jura-ico--pub-calculator-solid"
+  },
+  {
+   "name": "calendar_outline",
+   "file": "calendar_outline.svg",
+   "slug": "calendar",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/calendar/描边.svg",
+   "class": ".jura-ico--pub-calendar-outline"
+  },
+  {
+   "name": "calendar_solid",
+   "file": "calendar_solid.svg",
+   "slug": "calendar",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/calendar/填充.svg",
+   "class": ".jura-ico--pub-calendar-solid"
+  },
+  {
+   "name": "camera_outline",
+   "file": "camera_outline.svg",
+   "slug": "camera",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/camera/描边.svg",
+   "class": ".jura-ico--pub-camera-outline"
+  },
+  {
+   "name": "camera_solid",
+   "file": "camera_solid.svg",
+   "slug": "camera",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/camera/填充.svg",
+   "class": ".jura-ico--pub-camera-solid"
+  },
+  {
+   "name": "cart_outline",
+   "file": "cart_outline.svg",
+   "slug": "cart",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/cart/描边.svg",
+   "class": ".jura-ico--pub-cart-outline"
+  },
+  {
+   "name": "cart_solid",
+   "file": "cart_solid.svg",
+   "slug": "cart",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/cart/填充.svg",
+   "class": ".jura-ico--pub-cart-solid"
+  },
+  {
+   "name": "cartempty_outline",
+   "file": "cartempty_outline.svg",
+   "slug": "cartempty",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/cartempty/描边.svg",
+   "class": ".jura-ico--pub-cartempty-outline"
+  },
+  {
+   "name": "cartempty_solid",
+   "file": "cartempty_solid.svg",
+   "slug": "cartempty",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/cartempty/填充.svg",
+   "class": ".jura-ico--pub-cartempty-solid"
+  },
+  {
+   "name": "childlev_outline",
+   "file": "childlev_outline.svg",
+   "slug": "childlev",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/childlev.svg",
+   "class": ".jura-ico--pub-childlev-outline"
+  },
+  {
+   "name": "cluster_outline",
+   "file": "cluster_outline.svg",
+   "slug": "cluster",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/cluster.svg",
+   "class": ".jura-ico--pub-cluster-outline"
+  },
+  {
+   "name": "code_outline",
+   "file": "code_outline.svg",
+   "slug": "code",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/code.svg",
+   "class": ".jura-ico--pub-code-outline"
+  },
+  {
+   "name": "codelibrary_outline",
+   "file": "codelibrary_outline.svg",
+   "slug": "codelibrary",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/codelibrary.svg",
+   "class": ".jura-ico--pub-codelibrary-outline"
+  },
+  {
+   "name": "comment_outline",
+   "file": "comment_outline.svg",
+   "slug": "comment",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/comment.svg",
+   "class": ".jura-ico--pub-comment-outline"
+  },
+  {
+   "name": "compass_outline",
+   "file": "compass_outline.svg",
+   "slug": "compass",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/compass/描边.svg",
+   "class": ".jura-ico--pub-compass-outline"
+  },
+  {
+   "name": "compass_solid",
+   "file": "compass_solid.svg",
+   "slug": "compass",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/compass/填充.svg",
+   "class": ".jura-ico--pub-compass-solid"
+  },
+  {
+   "name": "console-sql_outline",
+   "file": "console-sql_outline.svg",
+   "slug": "console-sql",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/console-sql.svg",
+   "class": ".jura-ico--pub-console-sql-outline"
+  },
+  {
+   "name": "contacts_outline",
+   "file": "contacts_outline.svg",
+   "slug": "contacts",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/contacts/描边.svg",
+   "class": ".jura-ico--pub-contacts-outline"
+  },
+  {
+   "name": "contacts_solid",
+   "file": "contacts_solid.svg",
+   "slug": "contacts",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/contacts/填充.svg",
+   "class": ".jura-ico--pub-contacts-solid"
+  },
+  {
+   "name": "container_outline",
+   "file": "container_outline.svg",
+   "slug": "container",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/container/描边.svg",
+   "class": ".jura-ico--pub-container-outline"
+  },
+  {
+   "name": "container_solid",
+   "file": "container_solid.svg",
+   "slug": "container",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/container/填充.svg",
+   "class": ".jura-ico--pub-container-solid"
+  },
+  {
+   "name": "copyright_outline",
+   "file": "copyright_outline.svg",
+   "slug": "copyright",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/copyright/描边.svg",
+   "class": ".jura-ico--pub-copyright-outline"
+  },
+  {
+   "name": "copyright_solid",
+   "file": "copyright_solid.svg",
+   "slug": "copyright",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/copyright/填充.svg",
+   "class": ".jura-ico--pub-copyright-solid"
+  },
+  {
+   "name": "dashboard_outline",
+   "file": "dashboard_outline.svg",
+   "slug": "dashboard",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/dashboard/描边.svg",
+   "class": ".jura-ico--pub-dashboard-outline"
+  },
+  {
+   "name": "dashboard_solid",
+   "file": "dashboard_solid.svg",
+   "slug": "dashboard",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/dashboard/填充.svg",
+   "class": ".jura-ico--pub-dashboard-solid"
+  },
+  {
+   "name": "deploymentunit_outline",
+   "file": "deploymentunit_outline.svg",
+   "slug": "deploymentunit",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/deploymentunit.svg",
+   "class": ".jura-ico--pub-deploymentunit-outline"
+  },
+  {
+   "name": "desktop_outline",
+   "file": "desktop_outline.svg",
+   "slug": "desktop",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/desktop.svg",
+   "class": ".jura-ico--pub-desktop-outline"
+  },
+  {
+   "name": "detail_outline",
+   "file": "detail_outline.svg",
+   "slug": "detail",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/detail/描边.svg",
+   "class": ".jura-ico--pub-detail-outline"
+  },
+  {
+   "name": "detail_solid",
+   "file": "detail_solid.svg",
+   "slug": "detail",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/detail/填充.svg",
+   "class": ".jura-ico--pub-detail-solid"
+  },
+  {
+   "name": "earth_outline",
+   "file": "earth_outline.svg",
+   "slug": "earth",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/earth.svg",
+   "class": ".jura-ico--pub-earth-outline"
+  },
+  {
+   "name": "fatherlev_solid",
+   "file": "fatherlev_solid.svg",
+   "slug": "fatherlev",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/fatherlev.svg",
+   "class": ".jura-ico--pub-fatherlev-solid"
+  },
+  {
+   "name": "field-time_outline",
+   "file": "field-time_outline.svg",
+   "slug": "field-time",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/field-time.svg",
+   "class": ".jura-ico--pub-field-time-outline"
+  },
+  {
+   "name": "file-image_outline",
+   "file": "file-image_outline.svg",
+   "slug": "file-image",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/file-image/描边.svg",
+   "class": ".jura-ico--pub-file-image-outline"
+  },
+  {
+   "name": "file-image_solid",
+   "file": "file-image_solid.svg",
+   "slug": "file-image",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/file-image/填充.svg",
+   "class": ".jura-ico--pub-file-image-solid"
+  },
+  {
+   "name": "fire_outline",
+   "file": "fire_outline.svg",
+   "slug": "fire",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/fire/描边.svg",
+   "class": ".jura-ico--pub-fire-outline"
+  },
+  {
+   "name": "fire_solid",
+   "file": "fire_solid.svg",
+   "slug": "fire",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/fire/填充.svg",
+   "class": ".jura-ico--pub-fire-solid"
+  },
+  {
+   "name": "flag_outline",
+   "file": "flag_outline.svg",
+   "slug": "flag",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/flag/描边.svg",
+   "class": ".jura-ico--pub-flag-outline"
+  },
+  {
+   "name": "flag_solid",
+   "file": "flag_solid.svg",
+   "slug": "flag",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/flag/填充.svg",
+   "class": ".jura-ico--pub-flag-solid"
+  },
+  {
+   "name": "flatlev_solid",
+   "file": "flatlev_solid.svg",
+   "slug": "flatlev",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/flatlev.svg",
+   "class": ".jura-ico--pub-flatlev-solid"
+  },
+  {
+   "name": "folder-open_outline",
+   "file": "folder-open_outline.svg",
+   "slug": "folder-open",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/folder-open/描边.svg",
+   "class": ".jura-ico--pub-folder-open-outline"
+  },
+  {
+   "name": "folder-open_solid",
+   "file": "folder-open_solid.svg",
+   "slug": "folder-open",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/folder-open/填充.svg",
+   "class": ".jura-ico--pub-folder-open-solid"
+  },
+  {
+   "name": "folder_outline",
+   "file": "folder_outline.svg",
+   "slug": "folder",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/folder/描边.svg",
+   "class": ".jura-ico--pub-folder-outline"
+  },
+  {
+   "name": "folder_solid",
+   "file": "folder_solid.svg",
+   "slug": "folder",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/folder/填充.svg",
+   "class": ".jura-ico--pub-folder-solid"
+  },
+  {
+   "name": "fork_outline",
+   "file": "fork_outline.svg",
+   "slug": "fork",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/fork.svg",
+   "class": ".jura-ico--pub-fork-outline"
+  },
+  {
+   "name": "formatpainter_outline",
+   "file": "formatpainter_outline.svg",
+   "slug": "formatpainter",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/formatpainter/描边.svg",
+   "class": ".jura-ico--pub-formatpainter-outline"
+  },
+  {
+   "name": "formatpainter_solid",
+   "file": "formatpainter_solid.svg",
+   "slug": "formatpainter",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/formatpainter/填充.svg",
+   "class": ".jura-ico--pub-formatpainter-solid"
+  },
+  {
+   "name": "function_outline",
+   "file": "function_outline.svg",
+   "slug": "function",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/function.svg",
+   "class": ".jura-ico--pub-function-outline"
+  },
+  {
+   "name": "heart_outline",
+   "file": "heart_outline.svg",
+   "slug": "heart",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/heart/描边.svg",
+   "class": ".jura-ico--pub-heart-outline"
+  },
+  {
+   "name": "heart_solid",
+   "file": "heart_solid.svg",
+   "slug": "heart",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/heart/填充.svg",
+   "class": ".jura-ico--pub-heart-solid"
+  },
+  {
+   "name": "historical-version_outline",
+   "file": "historical-version_outline.svg",
+   "slug": "historical-version",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/historical-version.svg",
+   "class": ".jura-ico--pub-historical-version-outline"
+  },
+  {
+   "name": "history-list-copy_outline",
+   "file": "history-list-copy_outline.svg",
+   "slug": "history-list-copy",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/history-list-copy.svg",
+   "class": ".jura-ico--pub-history-list-copy-outline"
+  },
+  {
+   "name": "history-list_outline",
+   "file": "history-list_outline.svg",
+   "slug": "history-list",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/history-list.svg",
+   "class": ".jura-ico--pub-history-list-outline"
+  },
+  {
+   "name": "home_outline",
+   "file": "home_outline.svg",
+   "slug": "home",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/home/描边.svg",
+   "class": ".jura-ico--pub-home-outline"
+  },
+  {
+   "name": "home_solid",
+   "file": "home_solid.svg",
+   "slug": "home",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/home/填充.svg",
+   "class": ".jura-ico--pub-home-solid"
+  },
+  {
+   "name": "hourglass_outline",
+   "file": "hourglass_outline.svg",
+   "slug": "hourglass",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/hourglass/描边.svg",
+   "class": ".jura-ico--pub-hourglass-outline"
+  },
+  {
+   "name": "hourglass_solid",
+   "file": "hourglass_solid.svg",
+   "slug": "hourglass",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/hourglass/填充.svg",
+   "class": ".jura-ico--pub-hourglass-solid"
+  },
+  {
+   "name": "idcard_outline",
+   "file": "idcard_outline.svg",
+   "slug": "idcard",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/idcard/描边.svg",
+   "class": ".jura-ico--pub-idcard-outline"
+  },
+  {
+   "name": "idcard_solid",
+   "file": "idcard_solid.svg",
+   "slug": "idcard",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/idcard/填充.svg",
+   "class": ".jura-ico--pub-idcard-solid"
+  },
+  {
+   "name": "image_outline",
+   "file": "image_outline.svg",
+   "slug": "image",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/image/描边.svg",
+   "class": ".jura-ico--pub-image-outline"
+  },
+  {
+   "name": "image_solid",
+   "file": "image_solid.svg",
+   "slug": "image",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/image/填充.svg",
+   "class": ".jura-ico--pub-image-solid"
+  },
+  {
+   "name": "index_outline",
+   "file": "index_outline.svg",
+   "slug": "index",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/index.svg",
+   "class": ".jura-ico--pub-index-outline"
+  },
+  {
+   "name": "interation_outline",
+   "file": "interation_outline.svg",
+   "slug": "interation",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/interation/描边.svg",
+   "class": ".jura-ico--pub-interation-outline"
+  },
+  {
+   "name": "interation_solid",
+   "file": "interation_solid.svg",
+   "slug": "interation",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/interation/填充.svg",
+   "class": ".jura-ico--pub-interation-solid"
+  },
+  {
+   "name": "language-english_outline",
+   "file": "language-english_outline.svg",
+   "slug": "language-english",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/language-english.svg",
+   "class": ".jura-ico--pub-language-english-outline"
+  },
+  {
+   "name": "language_outline",
+   "file": "language_outline.svg",
+   "slug": "language",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/language.svg",
+   "class": ".jura-ico--pub-language-outline"
+  },
+  {
+   "name": "laptop_outline",
+   "file": "laptop_outline.svg",
+   "slug": "laptop",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/laptop.svg",
+   "class": ".jura-ico--pub-laptop-outline"
+  },
+  {
+   "name": "layout_outline",
+   "file": "layout_outline.svg",
+   "slug": "layout",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/layout/描边.svg",
+   "class": ".jura-ico--pub-layout-outline"
+  },
+  {
+   "name": "layout_solid",
+   "file": "layout_solid.svg",
+   "slug": "layout",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/layout/填充.svg",
+   "class": ".jura-ico--pub-layout-solid"
+  },
+  {
+   "name": "like_outline",
+   "file": "like_outline.svg",
+   "slug": "like",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/like/描边.svg",
+   "class": ".jura-ico--pub-like-outline"
+  },
+  {
+   "name": "like_solid",
+   "file": "like_solid.svg",
+   "slug": "like",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/like/填充.svg",
+   "class": ".jura-ico--pub-like-solid"
+  },
+  {
+   "name": "location_outline",
+   "file": "location_outline.svg",
+   "slug": "location",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/location/location.svg",
+   "class": ".jura-ico--pub-location-outline"
+  },
+  {
+   "name": "location_solid",
+   "file": "location_solid.svg",
+   "slug": "location",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/location/状态2.svg",
+   "class": ".jura-ico--pub-location-solid"
+  },
+  {
+   "name": "lock_outline",
+   "file": "lock_outline.svg",
+   "slug": "lock",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/lock/描边.svg",
+   "class": ".jura-ico--pub-lock-outline"
+  },
+  {
+   "name": "lock_solid",
+   "file": "lock_solid.svg",
+   "slug": "lock",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/lock/填充.svg",
+   "class": ".jura-ico--pub-lock-solid"
+  },
+  {
+   "name": "mail_outline",
+   "file": "mail_outline.svg",
+   "slug": "mail",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/mail/描边.svg",
+   "class": ".jura-ico--pub-mail-outline"
+  },
+  {
+   "name": "mail_solid",
+   "file": "mail_solid.svg",
+   "slug": "mail",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/mail/填充.svg",
+   "class": ".jura-ico--pub-mail-solid"
+  },
+  {
+   "name": "message_outline",
+   "file": "message_outline.svg",
+   "slug": "message",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/message/描边.svg",
+   "class": ".jura-ico--pub-message-outline"
+  },
+  {
+   "name": "message_solid",
+   "file": "message_solid.svg",
+   "slug": "message",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/message/填充.svg",
+   "class": ".jura-ico--pub-message-solid"
+  },
+  {
+   "name": "mobile_outline",
+   "file": "mobile_outline.svg",
+   "slug": "mobile",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/mobile/描边.svg",
+   "class": ".jura-ico--pub-mobile-outline"
+  },
+  {
+   "name": "mobile_solid",
+   "file": "mobile_solid.svg",
+   "slug": "mobile",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/mobile/填充.svg",
+   "class": ".jura-ico--pub-mobile-solid"
+  },
+  {
+   "name": "more_outline",
+   "file": "more_outline.svg",
+   "slug": "more",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/more.svg",
+   "class": ".jura-ico--pub-more-outline"
+  },
+  {
+   "name": "partition_outline",
+   "file": "partition_outline.svg",
+   "slug": "partition",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/partition.svg",
+   "class": ".jura-ico--pub-partition-outline"
+  },
+  {
+   "name": "phone_outline",
+   "file": "phone_outline.svg",
+   "slug": "phone",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/phone/描边.svg",
+   "class": ".jura-ico--pub-phone-outline"
+  },
+  {
+   "name": "phone_solid",
+   "file": "phone_solid.svg",
+   "slug": "phone",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/phone/填充.svg",
+   "class": ".jura-ico--pub-phone-solid"
+  },
+  {
+   "name": "project-cloud_outline",
+   "file": "project-cloud_outline.svg",
+   "slug": "project-cloud",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/project-cloud.svg",
+   "class": ".jura-ico--pub-project-cloud-outline"
+  },
+  {
+   "name": "project-latest_outline",
+   "file": "project-latest_outline.svg",
+   "slug": "project-latest",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/project-latest.svg",
+   "class": ".jura-ico--pub-project-latest-outline"
+  },
+  {
+   "name": "project_outline",
+   "file": "project_outline.svg",
+   "slug": "project",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/project.svg",
+   "class": ".jura-ico--pub-project-outline"
+  },
+  {
+   "name": "pushpin_outline",
+   "file": "pushpin_outline.svg",
+   "slug": "pushpin",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/pushpin/描边.svg",
+   "class": ".jura-ico--pub-pushpin-outline"
+  },
+  {
+   "name": "pushpin_solid",
+   "file": "pushpin_solid.svg",
+   "slug": "pushpin",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/pushpin/填充.svg",
+   "class": ".jura-ico--pub-pushpin-solid"
+  },
+  {
+   "name": "qrcode_outline",
+   "file": "qrcode_outline.svg",
+   "slug": "qrcode",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/qrcode.svg",
+   "class": ".jura-ico--pub-qrcode-outline"
+  },
+  {
+   "name": "read_outline",
+   "file": "read_outline.svg",
+   "slug": "read",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/read/描边.svg",
+   "class": ".jura-ico--pub-read-outline"
+  },
+  {
+   "name": "read_solid",
+   "file": "read_solid.svg",
+   "slug": "read",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/read/填充.svg",
+   "class": ".jura-ico--pub-read-solid"
+  },
+  {
+   "name": "reloadtime_outline",
+   "file": "reloadtime_outline.svg",
+   "slug": "reloadtime",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/reloadtime.svg",
+   "class": ".jura-ico--pub-reloadtime-outline"
+  },
+  {
+   "name": "report_outline",
+   "file": "report_outline.svg",
+   "slug": "report",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/report.svg",
+   "class": ".jura-ico--pub-report-outline"
+  },
+  {
+   "name": "rest_outline",
+   "file": "rest_outline.svg",
+   "slug": "rest",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/rest/描边.svg",
+   "class": ".jura-ico--pub-rest-outline"
+  },
+  {
+   "name": "rest_solid",
+   "file": "rest_solid.svg",
+   "slug": "rest",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/rest/填充.svg",
+   "class": ".jura-ico--pub-rest-solid"
+  },
+  {
+   "name": "rocket_outline",
+   "file": "rocket_outline.svg",
+   "slug": "rocket",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/rocket/描边.svg",
+   "class": ".jura-ico--pub-rocket-outline"
+  },
+  {
+   "name": "rocket_solid",
+   "file": "rocket_solid.svg",
+   "slug": "rocket",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/rocket/填充.svg",
+   "class": ".jura-ico--pub-rocket-solid"
+  },
+  {
+   "name": "safetycertificate_outline",
+   "file": "safetycertificate_outline.svg",
+   "slug": "safetycertificate",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/safetycertificate/描边.svg",
+   "class": ".jura-ico--pub-safetycertificate-outline"
+  },
+  {
+   "name": "safetycertificate_solid",
+   "file": "safetycertificate_solid.svg",
+   "slug": "safetycertificate",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/safetycertificate/填充.svg",
+   "class": ".jura-ico--pub-safetycertificate-solid"
+  },
+  {
+   "name": "search_outline",
+   "file": "search_outline.svg",
+   "slug": "search",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/search.svg",
+   "class": ".jura-ico--pub-search-outline"
+  },
+  {
+   "name": "sever_outline",
+   "file": "sever_outline.svg",
+   "slug": "sever",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/sever/描边.svg",
+   "class": ".jura-ico--pub-sever-outline"
+  },
+  {
+   "name": "sever_solid",
+   "file": "sever_solid.svg",
+   "slug": "sever",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/sever/填充.svg",
+   "class": ".jura-ico--pub-sever-solid"
+  },
+  {
+   "name": "shortcut_outline",
+   "file": "shortcut_outline.svg",
+   "slug": "shortcut",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/shortcut/描边.svg",
+   "class": ".jura-ico--pub-shortcut-outline"
+  },
+  {
+   "name": "shortcut_solid",
+   "file": "shortcut_solid.svg",
+   "slug": "shortcut",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/shortcut/填充.svg",
+   "class": ".jura-ico--pub-shortcut-solid"
+  },
+  {
+   "name": "skin_outline",
+   "file": "skin_outline.svg",
+   "slug": "skin",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/skin/描边.svg",
+   "class": ".jura-ico--pub-skin-outline"
+  },
+  {
+   "name": "skin_solid",
+   "file": "skin_solid.svg",
+   "slug": "skin",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/skin/填充.svg",
+   "class": ".jura-ico--pub-skin-solid"
+  },
+  {
+   "name": "solution_outline",
+   "file": "solution_outline.svg",
+   "slug": "solution",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/solution.svg",
+   "class": ".jura-ico--pub-solution-outline"
+  },
+  {
+   "name": "sound_outline",
+   "file": "sound_outline.svg",
+   "slug": "sound",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/sound/描边.svg",
+   "class": ".jura-ico--pub-sound-outline"
+  },
+  {
+   "name": "sound_solid",
+   "file": "sound_solid.svg",
+   "slug": "sound",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/sound/填充.svg",
+   "class": ".jura-ico--pub-sound-solid"
+  },
+  {
+   "name": "star_outline",
+   "file": "star_outline.svg",
+   "slug": "star",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/star/描边.svg",
+   "class": ".jura-ico--pub-star-outline"
+  },
+  {
+   "name": "star_solid",
+   "file": "star_solid.svg",
+   "slug": "star",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/star/填充.svg",
+   "class": ".jura-ico--pub-star-solid"
+  },
+  {
+   "name": "tag_outline",
+   "file": "tag_outline.svg",
+   "slug": "tag",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/tag/描边.svg",
+   "class": ".jura-ico--pub-tag-outline"
+  },
+  {
+   "name": "tag_solid",
+   "file": "tag_solid.svg",
+   "slug": "tag",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/tag/填充.svg",
+   "class": ".jura-ico--pub-tag-solid"
+  },
+  {
+   "name": "tags_outline",
+   "file": "tags_outline.svg",
+   "slug": "tags",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/tags/描边.svg",
+   "class": ".jura-ico--pub-tags-outline"
+  },
+  {
+   "name": "tags_solid",
+   "file": "tags_solid.svg",
+   "slug": "tags",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/tags/填充.svg",
+   "class": ".jura-ico--pub-tags-solid"
+  },
+  {
+   "name": "team_outline",
+   "file": "team_outline.svg",
+   "slug": "team",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/team.svg",
+   "class": ".jura-ico--pub-team-outline"
+  },
+  {
+   "name": "thunderbolt_outline",
+   "file": "thunderbolt_outline.svg",
+   "slug": "thunderbolt",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/thunderbolt/描边.svg",
+   "class": ".jura-ico--pub-thunderbolt-outline"
+  },
+  {
+   "name": "thunderbolt_solid",
+   "file": "thunderbolt_solid.svg",
+   "slug": "thunderbolt",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/thunderbolt/填充.svg",
+   "class": ".jura-ico--pub-thunderbolt-solid"
+  },
+  {
+   "name": "trademark_outline",
+   "file": "trademark_outline.svg",
+   "slug": "trademark",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/trademark/描边.svg",
+   "class": ".jura-ico--pub-trademark-outline"
+  },
+  {
+   "name": "trademark_solid",
+   "file": "trademark_solid.svg",
+   "slug": "trademark",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/trademark/填充.svg",
+   "class": ".jura-ico--pub-trademark-solid"
+  },
+  {
+   "name": "translate-ch_outline",
+   "file": "translate-ch_outline.svg",
+   "slug": "translate-ch",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/translate-ch.svg",
+   "class": ".jura-ico--pub-translate-ch-outline"
+  },
+  {
+   "name": "translate-en_outline",
+   "file": "translate-en_outline.svg",
+   "slug": "translate-en",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/translate-en.svg",
+   "class": ".jura-ico--pub-translate-en-outline"
+  },
+  {
+   "name": "trophy_outline",
+   "file": "trophy_outline.svg",
+   "slug": "trophy",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/trophy/描边.svg",
+   "class": ".jura-ico--pub-trophy-outline"
+  },
+  {
+   "name": "trophy_solid",
+   "file": "trophy_solid.svg",
+   "slug": "trophy",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/trophy/填充.svg",
+   "class": ".jura-ico--pub-trophy-solid"
+  },
+  {
+   "name": "unlike_outline",
+   "file": "unlike_outline.svg",
+   "slug": "unlike",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/unlike/描边.svg",
+   "class": ".jura-ico--pub-unlike-outline"
+  },
+  {
+   "name": "unlike_solid",
+   "file": "unlike_solid.svg",
+   "slug": "unlike",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/unlike/填充.svg",
+   "class": ".jura-ico--pub-unlike-solid"
+  },
+  {
+   "name": "unlock_outline",
+   "file": "unlock_outline.svg",
+   "slug": "unlock",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/unlock/描边.svg",
+   "class": ".jura-ico--pub-unlock-outline"
+  },
+  {
+   "name": "unlock_solid",
+   "file": "unlock_solid.svg",
+   "slug": "unlock",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/unlock/填充.svg",
+   "class": ".jura-ico--pub-unlock-solid"
+  },
+  {
+   "name": "user_outline",
+   "file": "user_outline.svg",
+   "slug": "user",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/user/描边.svg",
+   "class": ".jura-ico--pub-user-outline"
+  },
+  {
+   "name": "user_solid",
+   "file": "user_solid.svg",
+   "slug": "user",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/user/填充.svg",
+   "class": ".jura-ico--pub-user-solid"
+  },
+  {
+   "name": "verified_outline",
+   "file": "verified_outline.svg",
+   "slug": "verified",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/verified.svg",
+   "class": ".jura-ico--pub-verified-outline"
+  },
+  {
+   "name": "version_outline",
+   "file": "version_outline.svg",
+   "slug": "version",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/version.svg",
+   "class": ".jura-ico--pub-version-outline"
+  },
+  {
+   "name": "video_outline",
+   "file": "video_outline.svg",
+   "slug": "video",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/video/描边.svg",
+   "class": ".jura-ico--pub-video-outline"
+  },
+  {
+   "name": "video_solid",
+   "file": "video_solid.svg",
+   "slug": "video",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/video/填充.svg",
+   "class": ".jura-ico--pub-video-solid"
+  },
+  {
+   "name": "wallet_outline",
+   "file": "wallet_outline.svg",
+   "slug": "wallet",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/wallet/描边.svg",
+   "class": ".jura-ico--pub-wallet-outline"
+  },
+  {
+   "name": "wallet_solid",
+   "file": "wallet_solid.svg",
+   "slug": "wallet",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/wallet/填充.svg",
+   "class": ".jura-ico--pub-wallet-solid"
+  },
+  {
+   "name": "wifi_outline",
+   "file": "wifi_outline.svg",
+   "slug": "wifi",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/wifi.svg",
+   "class": ".jura-ico--pub-wifi-outline"
+  },
+  {
+   "name": "yuan_outline",
+   "file": "yuan_outline.svg",
+   "slug": "yuan",
+   "style": "outline",
+   "category": "web-co",
+   "sourcePath": "web-co/yuan/描边.svg",
+   "class": ".jura-ico--pub-yuan-outline"
+  },
+  {
+   "name": "yuan_solid",
+   "file": "yuan_solid.svg",
+   "slug": "yuan",
+   "style": "solid",
+   "category": "web-co",
+   "sourcePath": "web-co/yuan/填充.svg",
+   "class": ".jura-ico--pub-yuan-solid"
+  },
+  {
+   "name": "file-cvs_outline",
+   "file": "file-cvs_outline.svg",
+   "slug": "file-cvs",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-cvs/描边.svg",
+   "class": ".jura-ico--pub-file-cvs-outline"
+  },
+  {
+   "name": "file-cvs_solid",
+   "file": "file-cvs_solid.svg",
+   "slug": "file-cvs",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-cvs/填充.svg",
+   "class": ".jura-ico--pub-file-cvs-solid"
+  },
+  {
+   "name": "file-excel_outline",
+   "file": "file-excel_outline.svg",
+   "slug": "file-excel",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-excel/描边.svg",
+   "class": ".jura-ico--pub-file-excel-outline"
+  },
+  {
+   "name": "file-excel_solid",
+   "file": "file-excel_solid.svg",
+   "slug": "file-excel",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-excel/填充.svg",
+   "class": ".jura-ico--pub-file-excel-solid"
+  },
+  {
+   "name": "file-exception_outline",
+   "file": "file-exception_outline.svg",
+   "slug": "file-exception",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-exception.svg",
+   "class": ".jura-ico--pub-file-exception-outline"
+  },
+  {
+   "name": "file-exclamation_outline",
+   "file": "file-exclamation_outline.svg",
+   "slug": "file-exclamation",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-exclamation/描边.svg",
+   "class": ".jura-ico--pub-file-exclamation-outline"
+  },
+  {
+   "name": "file-exclamation_solid",
+   "file": "file-exclamation_solid.svg",
+   "slug": "file-exclamation",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-exclamation/填充.svg",
+   "class": ".jura-ico--pub-file-exclamation-solid"
+  },
+  {
+   "name": "file-gif_outline",
+   "file": "file-gif_outline.svg",
+   "slug": "file-gif",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-gif/描边.svg",
+   "class": ".jura-ico--pub-file-gif-outline"
+  },
+  {
+   "name": "file-gif_solid",
+   "file": "file-gif_solid.svg",
+   "slug": "file-gif",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-gif/填充.svg",
+   "class": ".jura-ico--pub-file-gif-solid"
+  },
+  {
+   "name": "file-image_solid-2",
+   "file": "file-image_solid-2.svg",
+   "slug": "file-image-solid-2",
+   "style": "other",
+   "category": "web-file",
+   "sourcePath": "web-file/file-image/填充.svg",
+   "class": ".jura-ico--pub-file-image-solid-2"
+  },
+  {
+   "name": "file-json_outline",
+   "file": "file-json_outline.svg",
+   "slug": "file-json",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-json/描边.svg",
+   "class": ".jura-ico--pub-file-json-outline"
+  },
+  {
+   "name": "file-json_solid",
+   "file": "file-json_solid.svg",
+   "slug": "file-json",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-json/填充.svg",
+   "class": ".jura-ico--pub-file-json-solid"
+  },
+  {
+   "name": "file-pdf_outline",
+   "file": "file-pdf_outline.svg",
+   "slug": "file-pdf",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-pdf/描边.svg",
+   "class": ".jura-ico--pub-file-pdf-outline"
+  },
+  {
+   "name": "file-pdf_solid",
+   "file": "file-pdf_solid.svg",
+   "slug": "file-pdf",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-pdf/填充.svg",
+   "class": ".jura-ico--pub-file-pdf-solid"
+  },
+  {
+   "name": "file-ppt_outline",
+   "file": "file-ppt_outline.svg",
+   "slug": "file-ppt",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-ppt/描边.svg",
+   "class": ".jura-ico--pub-file-ppt-outline"
+  },
+  {
+   "name": "file-ppt_solid",
+   "file": "file-ppt_solid.svg",
+   "slug": "file-ppt",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-ppt/填充.svg",
+   "class": ".jura-ico--pub-file-ppt-solid"
+  },
+  {
+   "name": "file-text_outline",
+   "file": "file-text_outline.svg",
+   "slug": "file-text",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-text/描边.svg",
+   "class": ".jura-ico--pub-file-text-outline"
+  },
+  {
+   "name": "file-text_solid",
+   "file": "file-text_solid.svg",
+   "slug": "file-text",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-text/填充.svg",
+   "class": ".jura-ico--pub-file-text-solid"
+  },
+  {
+   "name": "file-unknown_outline",
+   "file": "file-unknown_outline.svg",
+   "slug": "file-unknown",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-unknown/描边.svg",
+   "class": ".jura-ico--pub-file-unknown-outline"
+  },
+  {
+   "name": "file-unknown_solid",
+   "file": "file-unknown_solid.svg",
+   "slug": "file-unknown",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-unknown/填充.svg",
+   "class": ".jura-ico--pub-file-unknown-solid"
+  },
+  {
+   "name": "file-word_outline",
+   "file": "file-word_outline.svg",
+   "slug": "file-word",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-word/描边.svg",
+   "class": ".jura-ico--pub-file-word-outline"
+  },
+  {
+   "name": "file-word_solid",
+   "file": "file-word_solid.svg",
+   "slug": "file-word",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-word/填充.svg",
+   "class": ".jura-ico--pub-file-word-solid"
+  },
+  {
+   "name": "file-zip_outline",
+   "file": "file-zip_outline.svg",
+   "slug": "file-zip",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file-zip/描边.svg",
+   "class": ".jura-ico--pub-file-zip-outline"
+  },
+  {
+   "name": "file-zip_solid",
+   "file": "file-zip_solid.svg",
+   "slug": "file-zip",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file-zip/填充.svg",
+   "class": ".jura-ico--pub-file-zip-solid"
+  },
+  {
+   "name": "file_outline",
+   "file": "file_outline.svg",
+   "slug": "file",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/file/描边.svg",
+   "class": ".jura-ico--pub-file-outline"
+  },
+  {
+   "name": "file_solid",
+   "file": "file_solid.svg",
+   "slug": "file",
+   "style": "solid",
+   "category": "web-file",
+   "sourcePath": "web-file/file/填充.svg",
+   "class": ".jura-ico--pub-file-solid"
+  },
+  {
+   "name": "filedone_outline",
+   "file": "filedone_outline.svg",
+   "slug": "filedone",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/filedone.svg",
+   "class": ".jura-ico--pub-filedone-outline"
+  },
+  {
+   "name": "filesearch_outline",
+   "file": "filesearch_outline.svg",
+   "slug": "filesearch",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/filesearch.svg",
+   "class": ".jura-ico--pub-filesearch-outline"
+  },
+  {
+   "name": "filesync_outline",
+   "file": "filesync_outline.svg",
+   "slug": "filesync",
+   "style": "outline",
+   "category": "web-file",
+   "sourcePath": "web-file/filesync.svg",
+   "class": ".jura-ico--pub-filesync-outline"
+  },
+  {
+   "name": "Bar chart",
+   "file": "Bar chart.svg",
+   "slug": "bar-chart",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/Bar chart.svg",
+   "class": ".jura-ico--pub-bar-chart"
+  },
+  {
+   "name": "dashboard",
+   "file": "dashboard.svg",
+   "slug": "dashboard",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/dashboard.svg",
+   "class": ".jura-ico--pub-dashboard"
+  },
+  {
+   "name": "Doughnut chart",
+   "file": "Doughnut chart.svg",
+   "slug": "doughnut-chart",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/Doughnut chart.svg",
+   "class": ".jura-ico--pub-doughnut-chart"
+  },
+  {
+   "name": "echart-curve",
+   "file": "echart-curve.svg",
+   "slug": "echart-curve",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/echart-curve.svg",
+   "class": ".jura-ico--pub-echart-curve"
+  },
+  {
+   "name": "echart-line",
+   "file": "echart-line.svg",
+   "slug": "echart-line",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/echart-line.svg",
+   "class": ".jura-ico--pub-echart-line"
+  },
+  {
+   "name": "echart-scatter-1",
+   "file": "echart-scatter-1.svg",
+   "slug": "echart-scatter-1",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/echart-scatter-1.svg",
+   "class": ".jura-ico--pub-echart-scatter-1"
+  },
+  {
+   "name": "echart-scatter-2",
+   "file": "echart-scatter-2.svg",
+   "slug": "echart-scatter-2",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/echart-scatter-2.svg",
+   "class": ".jura-ico--pub-echart-scatter-2"
+  },
+  {
+   "name": "echart-scatter-3",
+   "file": "echart-scatter-3.svg",
+   "slug": "echart-scatter-3",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/echart-scatter-3.svg",
+   "class": ".jura-ico--pub-echart-scatter-3"
+  },
+  {
+   "name": "echart-scatter-4",
+   "file": "echart-scatter-4.svg",
+   "slug": "echart-scatter-4",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/echart-scatter-4.svg",
+   "class": ".jura-ico--pub-echart-scatter-4"
+  },
+  {
+   "name": "pie chart",
+   "file": "pie chart.svg",
+   "slug": "pie-chart",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/pie chart.svg",
+   "class": ".jura-ico--pub-pie-chart"
+  },
+  {
+   "name": "Sedimentary Professional Map",
+   "file": "Sedimentary Professional Map.svg",
+   "slug": "sedimentary-professional-map",
+   "style": "other",
+   "category": "图例类",
+   "sourcePath": "图例类/Sedimentary Professional Map.svg",
+   "class": ".jura-ico--pub-sedimentary-professional-map"
+  },
+  {
+   "name": "fullscreen-exit_outline",
+   "file": "fullscreen-exit_outline.svg",
+   "slug": "fullscreen-exit",
+   "style": "outline",
+   "category": "未分类",
+   "sourcePath": "fullscreen-exit.svg",
+   "class": ".jura-ico--pub-fullscreen-exit-outline"
+  },
+  {
+   "name": "fullscreen_outline",
+   "file": "fullscreen_outline.svg",
+   "slug": "fullscreen",
+   "style": "outline",
+   "category": "未分类",
+   "sourcePath": "fullscreen.svg",
+   "class": ".jura-ico--pub-fullscreen-outline"
+  },
+  {
+   "name": "Welcome AI助手",
+   "file": "Welcome AI助手.svg",
+   "slug": "welcome-ai",
+   "style": "other",
+   "category": "未分类",
+   "sourcePath": "Welcome AI助手.svg",
+   "class": ".jura-ico--pub-welcome-ai"
+  },
+  {
+   "name": "logo-cnooc",
+   "file": "logo-cnooc.svg",
+   "slug": "logo-cnooc",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/logo-cnooc.svg",
+   "class": ".jura-ico--pub-logo-cnooc"
+  },
+  {
+   "name": "logo-cnpc",
+   "file": "logo-cnpc.svg",
+   "slug": "logo-cnpc",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/logo-cnpc.svg",
+   "class": ".jura-ico--pub-logo-cnpc"
+  },
+  {
+   "name": "logo-jurassic",
+   "file": "logo-jurassic.svg",
+   "slug": "logo-jurassic",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/logo-jurassic.svg",
+   "class": ".jura-ico--pub-logo-jurassic"
+  },
+  {
+   "name": "logo-sinopec",
+   "file": "logo-sinopec.svg",
+   "slug": "logo-sinopec",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/logo-sinopec.svg",
+   "class": ".jura-ico--pub-logo-sinopec"
+  },
+  {
+   "name": "software-doublefoxes",
+   "file": "software-doublefoxes.svg",
+   "slug": "software-doublefoxes",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/software-doublefoxes.svg",
+   "class": ".jura-ico--pub-software-doublefoxes"
+  },
+  {
+   "name": "software-geolog",
+   "file": "software-geolog.svg",
+   "slug": "software-geolog",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/software-geolog.svg",
+   "class": ".jura-ico--pub-software-geolog"
+  },
+  {
+   "name": "software-geomap",
+   "file": "software-geomap.svg",
+   "slug": "software-geomap",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/software-geomap.svg",
+   "class": ".jura-ico--pub-software-geomap"
+  },
+  {
+   "name": "software-petrel",
+   "file": "software-petrel.svg",
+   "slug": "software-petrel",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/software-petrel.svg",
+   "class": ".jura-ico--pub-software-petrel"
+  },
+  {
+   "name": "software-pip",
+   "file": "software-pip.svg",
+   "slug": "software-pip",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/software-pip.svg",
+   "class": ".jura-ico--pub-software-pip"
+  },
+  {
+   "name": "software-Resform",
+   "file": "software-Resform.svg",
+   "slug": "software-resform",
+   "style": "other",
+   "category": "标识类",
+   "sourcePath": "标识类/software-Resform.svg",
+   "class": ".jura-ico--pub-software-resform"
+  },
+  {
+   "name": "dg-eq_outline",
+   "file": "dg-eq_outline.svg",
+   "slug": "dg-eq",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-dg-eq",
+   "class": ".jura-ico--pub-dg-eq-outline"
+  },
+  {
+   "name": "dg-op_outline",
+   "file": "dg-op_outline.svg",
+   "slug": "dg-op",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-dg-op",
+   "class": ".jura-ico--pub-dg-op-outline"
+  },
+  {
+   "name": "chat-new_outline",
+   "file": "chat-new_outline.svg",
+   "slug": "chat-new",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-nav-chat-new",
+   "class": ".jura-ico--pub-chat-new-outline"
+  },
+  {
+   "name": "my-agents_outline",
+   "file": "my-agents_outline.svg",
+   "slug": "my-agents",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-nav-my-agents",
+   "class": ".jura-ico--pub-my-agents-outline"
+  },
+  {
+   "name": "my-agents_solid",
+   "file": "my-agents_solid.svg",
+   "slug": "my-agents",
+   "style": "solid",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-nav-my-agents-fill",
+   "class": ".jura-ico--pub-my-agents-solid"
+  },
+  {
+   "name": "my-results_outline",
+   "file": "my-results_outline.svg",
+   "slug": "my-results",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-nav-my-results",
+   "class": ".jura-ico--pub-my-results-outline"
+  },
+  {
+   "name": "my-work_outline",
+   "file": "my-work_outline.svg",
+   "slug": "my-work",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-nav-my-work",
+   "class": ".jura-ico--pub-my-work-outline"
+  },
+  {
+   "name": "my-work_solid",
+   "file": "my-work_solid.svg",
+   "slug": "my-work",
+   "style": "solid",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-nav-my-work-fill",
+   "class": ".jura-ico--pub-my-work-solid"
+  },
+  {
+   "name": "object-hex_outline",
+   "file": "object-hex_outline.svg",
+   "slug": "object-hex",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-object-hex",
+   "class": ".jura-ico--pub-object-hex-outline"
+  },
+  {
+   "name": "collect_outline",
+   "file": "collect_outline.svg",
+   "slug": "collect",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-rp-collect",
+   "class": ".jura-ico--pub-collect-outline"
+  },
+  {
+   "name": "mode_outline",
+   "file": "mode_outline.svg",
+   "slug": "mode",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-rp-mode",
+   "class": ".jura-ico--pub-mode-outline"
+  },
+  {
+   "name": "mode-ai_outline",
+   "file": "mode-ai_outline.svg",
+   "slug": "mode-ai",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-rp-mode-ai",
+   "class": ".jura-ico--pub-mode-ai-outline"
+  },
+  {
+   "name": "tag-agent_outline",
+   "file": "tag-agent_outline.svg",
+   "slug": "tag-agent",
+   "style": "outline",
+   "category": "legacy-import",
+   "sourcePath": "legacy jura-tag-agent",
+   "class": ".jura-ico--pub-tag-agent-outline"
+  }
+ ],
+ "semantic": {
+  "status.success": "check-circle_solid.svg",
+  "status.warning": "warning-circle_solid.svg",
+  "status.error": "close-circle_solid.svg",
+  "status.info": "info-circle_solid.svg",
+  "status.neutral": "minus-circle_solid.svg",
+  "trend.up": "arrowup_outline.svg",
+  "trend.down": "arrowdown_outline.svg",
+  "trend.flat": "minus_outline.svg"
+ }
+}

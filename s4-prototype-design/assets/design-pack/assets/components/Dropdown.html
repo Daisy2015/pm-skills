@@ -1,0 +1,24 @@
+<!-- @defaults {"id":"ws-filter","label":"全部类型","aria":"筛选"} -->
+<!-- 自定义下拉菜单 Dropdown · 变体
+     variant=button   工具条筛选按钮（jura-selectbtn，默认）
+     variant=context  上下文选择器（jura-trigger，标签 + 当前值）
+     菜单统一由 ui.menu 打开；表单请用 Select.html variant=native。 -->
+<!-- @frag button -->
+<!-- 产品组件 WS-37 SelectButton · 工具条里的下拉按钮（32 高，label + chevron）
+     参考 Ant Design 5 Select（trigger 形态）：按钮外壳 + 菜单由 WS.ui.menu 打开 -->
+<button class="jura-selectbtn" type="button" id="{{id}}" aria-label="{{aria}}">
+  <span>{{label}}</span>
+  <span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid" aria-hidden="true"></span>
+</button>
+
+<!-- @frag context -->
+<!-- 下拉选择器：报告页上下文条的选择器 / 弹窗里的字段选择器，两处同构 -->
+<div class="jura-select" role="group">
+  <span class="jura-select__label">{{label}}</span>
+  <span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid" aria-hidden="true"></span>
+</div>
+
+<button class="jura-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+  <span class="jura-trigger__value">{{value}}</span>
+  <span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid" aria-hidden="true"></span>
+</button>

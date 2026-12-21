@@ -1,0 +1,37 @@
+<!-- @defaults {"id":"item-name","label":"名称","max":"50","hint":"上传文件"} -->
+<!-- 表单字段 Field · 变体
+     variant=required 必填名称 + 错误位（默认）
+     variant=input / textarea / radiocard / dropzone -->
+<!-- @frag required -->
+<div class="jura-field" data-name-field>
+  <label for="{{id}}" class="jura-field__label">{{label}} <span class="jura-req" aria-hidden="true">*</span></label>
+  <input id="{{id}}" class="jura-input" name="name" type="text" required maxlength="{{max}}" aria-describedby="{{id}}-error" />
+  <span id="{{id}}-error" class="jura-field-error" data-field-error aria-live="polite"></span>
+</div>
+
+<!-- @frag input -->
+<label class="jura-field">
+  <span class="jura-field__label"><span>{{label}}<i class="jura-req">*</i></span><span class="jura-counter">{{len}} / {{max}}</span></span>
+  <input class="jura-input" type="text" data-jura-count maxlength="{{max}}" value="{{value}}" />
+</label>
+
+<!-- @frag textarea -->
+<label class="jura-field">
+  <span class="jura-field__label"><span>{{label}}</span></span>
+  <textarea class="jura-textarea" rows="4">{{value}}</textarea>
+</label>
+
+<!-- @frag radiocard -->
+<div class="jura-radios" role="radiogroup">
+  <button class="jura-radio is-active" type="button" role="radio" aria-checked="true">
+    <span class="jura-radio__title">{{title}}</span>
+    <span class="jura-radio__desc">{{desc}}</span>
+  </button>
+</div>
+
+<!-- @frag dropzone -->
+<button data-file-pick class="jura-drop" type="button">
+  <span class="jura-drop__icon"><span class="jura-ico jura-ico--mask jura-ico--pub-upload-outline" aria-hidden="true"></span></span>
+  <span class="jura-drop__text">{{hint}}</span>
+</button>
+<input type="file" data-picked-file accept=".doc,.docx" hidden>

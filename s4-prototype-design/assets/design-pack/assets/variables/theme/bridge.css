@@ -1,0 +1,155 @@
+/* bridge.css — 公共层语义桥（Jura 设计系统 · 供公共组件内部消费）
+ *
+ * 为什么需要这个文件：
+ *   `jura.components.css` / `jura.icons.css` 内部用的是短语义名（--brand / --text-1 / --fs-sub / --line …）。
+ *   这些名字原先只定义在产品层（`assets/variables/theme/product-tokens.css`），导致「公共组件不自洽」：
+ *   新产品只引 `assets/variables/theme/*` 与 `assets/components/styles/*` 时，40 个变量取不到值，组件会掉样式。
+ *   本文件把这一层收进公共层，任何产品只要按顺序引 tokens → bridge → components 就能独立跑起来。
+ *
+ * 引用顺序（必须）：
+ *   <link rel="stylesheet" href="assets/variables/theme/tokens.css">
+ *   <link rel="stylesheet" href="assets/variables/theme/bridge.css">
+ *   <link rel="stylesheet" href="assets/components/styles/jura.components.css">
+ *   <link rel="stylesheet" href="assets/components/styles/jura.icons.css">
+ *
+ * 约定：
+ *   - 能指向主题层变量的，一律写成主题层名（颜色 color-…、字号 type-…、阴影 effect-shadow-…、
+ *     圆角 radius-… 这几族），不写字面量。
+ *   - 主题层暂无对应档的字面量集中在「第二部分」，标 [bridge] 并注明缺哪档（R20：参考规范 → 落回 token）。
+ *   - 产品可覆盖：产品层样式表在后，同名变量后者生效（工作区 tokens.css 就是这种用法，值与本文件一致）。
+ *   - 引用顺序由设计系统统一规定；不要在组件里 import 本文件。
+ */
+
+:root {
+  /* ---------------- 一、别名：直接指向 Jura 主题层 ---------------- */
+  --brand: var(--color-action-primary);
+  /* [deprecated 1.0.9] 历史别名，新代码请直接用 --color-surface-selected */
+  --brand-weak: var(--color-surface-selected);
+
+  --tone-primary: var(--color-text-primary);
+  --tone-secondary: var(--color-text-secondary);
+  --tone-tertiary: var(--color-text-tertiary);
+  --tone-placeholder: var(--color-text-tertiary);
+
+  --text-1: var(--tone-primary);
+  --text-2: var(--tone-secondary);
+  --text-3: var(--tone-tertiary);
+  --text-4: var(--tone-placeholder);
+
+  --line: var(--color-border-default);
+  --surface: var(--color-surface-card);
+  --surface-input: var(--color-surface-input);
+  /* [deprecated 1.0.9] 历史别名，新代码请直接用 --color-surface-selected 或 --color-surface-hover */
+  --hover-tint: var(--color-surface-selected);
+
+  --font-latin: "Inter", var(--type-product-body-family), sans-serif;
+
+  --fs-page-xl: var(--type-display-h1-size);
+  --fs-page-t: var(--type-product-page-title-size);
+  --fs-card-t: var(--type-product-section-title-size);
+  --fs-lg: var(--type-product-body-lg-size);
+  --fs-body: var(--type-product-body-sm-size);
+  --fs-sub: var(--type-product-body-size);
+  --fs-md: var(--type-product-body-size);
+  --fs-cap: var(--type-product-caption-size);
+  --fs-2xs: var(--type-font-size-xs);
+  --fs-3xs: var(--type-font-size-xs);
+  --fs-4xs: var(--type-font-size-xs);
+  --fs-micro: 8px;             /* [bridge] Jura 字号最小档 12px，12px 圆点内的对勾字用 8px */
+
+  --shadow-card: var(--effect-shadow-card);
+  --shadow-pop: var(--effect-shadow-floating);
+  --shadow-modal: var(--effect-shadow-modal);
+
+  /* Jura 暂无对应档，按语义补三档（组件里不再写裸 rgba，换主题时集中可调） */
+  --shadow-panel: -12px 0 32px rgba(29, 33, 41, .08);   /* 右侧滑出面板、AI 助手 */
+  --shadow-tab: 4px 0 12px rgba(29, 33, 41, .06);       /* 贴边收起页签 */
+  --shadow-focus: 0 0 0 3px var(--color-surface-selected); /* 输入类焦点外环 */
+  --scrim: rgba(29, 33, 41, .32);                       /* 弹层遮罩 */
+  --mask-brand-hover: rgba(255, 255, 255, .72);         /* 收起态商标区悬浮遮罩 */
+
+  /* ---------------- 二、主题层暂无对应档（保持与工作区一致，待 Jura 补档） ---------------- */
+  --brand-hover: var(--color-action-primary-hover); /* 跟随主题：主色 hover 态（各主题在 tokens 里定义） */
+  --line-weak: #e5e9ef;        /* [bridge] 缺 Border/Subtle-light（最接近 border-subtle #ebeef2） */
+  --line-control: #ccd6e5;     /* [bridge] 缺 Border/Control（搜索框/下拉/分页描边） */
+  --line-card: #e5ecf5;        /* [bridge] 缺 Border/Card（清单卡片描边） */
+  --surface-sub: var(--color-surface-hover);   /* 已收编：与 Surface/Hover 同值 */
+  --surface-outline: #fbfcfe;  /* [bridge] 缺 Surface/Outline（大纲面板底） */
+  --chip-neutral: #f4f4f4;     /* [bridge] 缺 Surface/Chip-Neutral（类型标签底） */
+  --ink-muted: #64748b;        /* [bridge] 缺 Text/Muted（清单卡片描述） */
+  --navy-title: #101b36;       /* [bridge] 深色主题固定色：卡片标题 */
+  --navy-strong: #41506c;      /* [bridge] 深色主题固定色：分页数字 / 工具条强调 */
+  --navy-secondary: #52617c;   /* [bridge] 深色主题固定色：控件标签 */
+  --navy-caret: #7b89a1;       /* [bridge] 深色主题固定色：下拉箭头 */
+
+  /* 布局档位（组件默认值，产品可覆盖） */
+  --zone-list: 400px;               /* 右侧清单默认宽；工作区 400 与画板 1043:342389 一致 */
+  --spacing-padding-compact: 8px;   /* = Jura Theme · Dimension/Spacing/Padding/Compact */
+  --spacing-gap-compact: 12px;      /* = Jura Theme · Dimension/Spacing/Gap/Compact */
+}
+
+/* —— AI 助手（JURA-33）用的品牌色：暂无主题层对应档，暂以字面量落在桥接层 —— */
+:root {
+  --ai-accent: #6e5af6;              /* [bridge] */
+  --ai-grad-1: #8c3afa;              /* [bridge] */
+  --ai-grad-2: #3681f9;              /* [bridge] */
+  --ai-panel-1: #fbfcff;             /* [bridge] */
+  --ai-panel-2: #f7f9fe;             /* [bridge] */
+  --ai-glow: rgba(110, 90, 246, 0.10);  /* [bridge] */
+  --ai-glow-2: rgba(54, 129, 249, 0.08); /* [bridge] */
+  /* 侧栏渐变（原 workspace 产品层 --sidebar-grad-1/2/3，2026-12-02 收编到公共层） */
+  --jura-side-grad-1: #f8fbfe;   /* [bridge] */
+  --jura-side-grad-2: #f1f5fe;   /* [bridge] */
+  --jura-side-grad-3: #e9f1fd;   /* [bridge] */
+
+  /* [bridge] 语义间距补充档：MG 语义层没有的档位在此登记，产品层只引用这里的名字 */
+  --spacing-gap-card: 16px;
+  --spacing-gap-loose: 20px;
+  --spacing-gap-hero: 40px;
+  --spacing-padding-hero: 40px;
+  --spacing-empty-page: 120px;
+  --spacing-empty-card: 80px;
+  --spacing-empty-gap: clamp(24px, 5vw, 70px);
+  --spacing-ai-panel: 390px;
+
+  /* [bridge] 图标默认尺寸：mask 图标的 width/height 兜底值（组件里大量 `var(--ico-size, 16px)`）。 */
+  --ico-size: 16px;
+
+  /* [bridge] 层级刻度（R41 之后统一）：数字只在令牌里出现，样式表里一律引用变量。
+     语义见 DESIGN-SYSTEM.md §17.2；新增层必须先登记这里，再写门禁白名单。 */
+  --z-base: 0;
+  --z-content: 1;
+  --z-raised: 2;
+  --z-float: 10;      /* 页内浮动手柄、轻提示挂点 */
+  --z-menu: 20;       /* 行内菜单（⋯） */
+  --z-sticky: 40;     /* 吸顶工具栏、页签 */
+  --z-layer: 60;      /* 浮层容器（AI 面板、抽屉） */
+  --z-scrim: 70;      /* 遮罩 */
+  --z-drawer: 75;     /* 抽屉本体 */
+  --z-toast: 80;      /* 行内 Toast */
+  --z-ai: 90;         /* AI 助手面板 */
+  --z-tooltip: 99;    /* 全局 tooltip */
+  --z-dialog: 100;    /* 对话框 */
+  --z-global: 9000;   /* 全局提示（最高） */
+
+  /* 控件高度与表格行高不新设令牌：直接复用 Dimension/Size 既有档位
+     （--size-status-height 24 / --size-button-sm 28 / --size-button-medium 32 /
+       --size-button-large 40 / --size-button-xlarge 48），见 §4.3、§11.2。 */
+
+  /* [bridge] 流体横向留白（首页 hero 用）：全站只此两档，页面里不许再写 clamp */
+  --spacing-padding-container-x: clamp(16px, 2vw, 40px);
+  --spacing-padding-hero-x: clamp(48px, 7vw, 140px);
+}
+
+/* 数据可视化色板（曲线 / 序列 / 分类色）。8 色，按业务含义取用，见 DESIGN-SYSTEM §2.6。
+   只用于数据图形（曲线、色块、图例），不用于文字与按钮。 */
+:root {
+  --chart-1: #1769ff; /* 钻压 / 载荷类 */
+  --chart-2: #0d9488; /* 转速 / 转动类 */
+  --chart-3: #059551; /* 排量 / 流量类 */
+  --chart-4: #7c3aed; /* 压力类 */
+  --chart-5: #c36b02; /* 总烃 / 总量类 */
+  --chart-6: #0d63ae; /* 甲烷 C1 */
+  --chart-7: #b45309; /* 乙烷 C2 */
+  --chart-8: #be123c; /* 丙烷 C3 */
+}

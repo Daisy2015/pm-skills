@@ -1,0 +1,114 @@
+<!-- WS-22 智能体运行页（五区外壳）——装配模板
+     用法：复制本片段到 pages/0N-xxx.html，替换 {route} / {prefix} 与各 {slot}。
+     硬约定（门禁会查）：
+       1) 根节点 class 必须含 ws-page ws-page--dg，并带 data-page / data-prefix
+       2) 六区位顺序固定：rail（.rp.dg 的第一子级）→ .rp-main 内 head → dg-body → evi
+       3) 所有 id 一律 {prefix}-xxx；脚本靠前缀取节点，多页同屏不串
+       4) 不改任何宽高——几何由 --zone-* 与 assets/layouts/zones.json 管 -->
+<section class="ws-page ws-page--dg" data-page="{route}" data-prefix="{prefix}" hidden>
+  <div class="rp dg">
+
+    <!-- ① 图标轨 72 -->
+    <aside data-zone="rail" class="rp-rail" aria-label="主导航">
+      <div class="rp-rail__top">
+        <a class="rp-rail__logo" href="#/home" aria-label="JuraWorkSpace 首页"><img src="assets/brand/juraworkspace-mark.svg" alt="" width="48" height="48" /></a>
+        <nav class="rp-rail__nav">{slot:railItems}</nav>
+      </div>
+      <div class="rp-rail__bottom">
+        <button class="rp-rail__avatar" type="button" aria-label="账户：{slot:userName}">{slot:userInitial}</button>
+      </div>
+    </aside>
+
+    <div class="rp-main">
+
+      <!-- ② 顶栏 64 -->
+      <header data-zone="head" class="rp-head">
+        <div class="rp-head__id">
+          <button class="rp-back" type="button" aria-label="返回我的工作" data-dg="back">
+            <span class="jura-ico jura-ico--mask jura-ico--pub-arrowleft-outline"></span>
+          </button>
+          <span class="rp-head__type" aria-hidden="true"><img src="{slot:agentIcon}" alt="" width="40" height="40" /></span>
+          <div class="rp-head__text">
+            <div class="rp-head__row">
+              <h1 class="rp-head__title">{slot:agentName}</h1>
+              <span class="jura-tag jura-tag--run">{slot:runState}</span>
+            </div>
+            <p class="rp-head__hint">{slot:scopeHint}</p>
+          </div>
+        </div>
+
+        <div class="rp-ctx" role="group" aria-label="任务与范围">
+          <span class="rp-ctx__scenario">
+            <span class="jura-ico jura-ico--mask jura-ico--pub-my-agents-solid rp-ctx__ico" style="color:var(--color-action-primary)" aria-hidden="true"></span>{slot:agentName}
+          </span>
+          <button class="rp-ctx__select" type="button"><span class="rp-ctx__label">{slot:scopeLabel}</span></button>
+          <button class="rp-ctx__select" type="button"><span class="rp-ctx__label">{slot:paramLabel}</span></button>
+        </div>
+
+        <div class="rp-head__acts">
+          <button class="jura-icon-btn" type="button" aria-label="人员" data-tip="人员" data-dg="members"><span class="jura-ico jura-ico--mask jura-ico--pub-team-outline"></span></button>
+          <button class="jura-icon-btn" type="button" aria-label="工作空间" data-tip="工作空间" data-dg="workspace"><span class="jura-ico jura-ico--mask jura-ico--pub-collect-outline"></span></button>
+          <span class="rp-head__divider" aria-hidden="true"></span>
+          <button class="jura-icon-btn" type="button" aria-label="收起面板" data-tip="收起面板" data-dg="panel"><span class="jura-ico jura-ico--mask jura-ico--pub-panel-down-outline"></span></button>
+        </div>
+      </header>
+
+      <!-- ③④⑤ 工作区：左资源 276 · 中内容 960 · 右清单 400 -->
+      <div class="dg-body">
+
+        <aside data-zone="res" class="rp-res" id="{prefix}-res" aria-label="对象范围">
+          <section class="rp-group" data-group="scope">{slot:scopeGroup}</section>
+          <section class="rp-group" data-group="data">{slot:dataGroup}</section>
+          <section class="rp-group" data-group="local">{slot:localGroup}</section>
+          <section class="rp-group" data-group="output">{slot:outputGroup}</section>
+        </aside>
+
+        <button class="rp-datactl" type="button" id="{prefix}-data-toggle" aria-controls="{prefix}-res" aria-expanded="true" aria-label="收起对象范围">
+          <span class="jura-ico jura-ico--mask jura-ico--pub-caret-left-solid" aria-hidden="true"></span>
+        </button>
+
+        <main data-zone="content" class="dg-main">
+          <div class="dg-col">
+            <div class="dg-warn" role="status">{slot:gapBanner}</div>
+            <article class="dg-card">
+              <header class="dg-card__head">{slot:cardHead}</header>
+              <div class="dg-fields">{slot:conclusionFields}</div>
+              <section class="dg-why">{slot:whyTable}</section>
+            </article>
+            <div class="dg-acts">{slot:actions}</div>
+          </div>
+        </main>
+
+        <aside data-zone="side" class="dg-list" id="{prefix}-list" aria-label="今日清单">
+          <!-- listHead 里必须有 id="{prefix}-list-collapse" 的收起按钮（aria-controls="{prefix}-list"） -->
+          <div class="dg-list__head">{slot:listHead}</div>
+          <!-- listSearch 里必须有 id="{prefix}-search" 的 input -->
+          <div class="dg-list__search">{slot:listSearch}</div>
+          <!-- listFilters 里必须有 id="{prefix}-filter-type" 与 id="{prefix}-filter-sort" 两个 .dg-select -->
+          <div class="dg-list__filters">{slot:listFilters}</div>
+          <!-- listBatch 里必须有 id="{prefix}-picked"、id="{prefix}-batch-confirm"、id="{prefix}-batch-ignore" -->
+          <div class="dg-list__batch">{slot:listBatch}</div>
+          <div class="dg-items" role="list" id="{prefix}-items">{slot:listItems}</div>
+          <div class="dg-list__foot">{slot:listFoot}</div>
+        </aside>
+
+        <button class="dg-orestor" type="button" id="{prefix}-list-restore" aria-controls="{prefix}-list" aria-expanded="false" aria-label="展开今日清单" hidden>
+          <span class="jura-ico jura-ico--mask jura-ico--pub-panel-left-outline"></span>
+        </button>
+      </div>
+
+      <!-- ⑥ 证据链与运行状态（全站统一底条，展开高度自适应） -->
+      <footer data-zone="evi" class="rp-evi" id="{prefix}-evi">
+        <button class="rp-evi__bar" type="button" id="{prefix}-evi-toggle" aria-controls="{prefix}-evi-panel" aria-expanded="false">{slot:eviBar}</button>
+        <div class="rp-evi__panel" id="{prefix}-evi-panel" hidden>
+          <div class="rp-evi__cols">{slot:eviGroups}</div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ⑦ AI 助手：fixed，右 24 / 下 178，可拖拽，位置全局共享 -->
+    <button class="ai-fab" type="button" aria-label="AI 助手" data-dg="ai">
+      <img src="assets/ai-assistant.png" alt="" width="48" height="48" />
+    </button>
+  </div>
+</section>

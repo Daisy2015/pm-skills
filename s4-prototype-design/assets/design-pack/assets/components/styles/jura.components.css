@@ -1,0 +1,2765 @@
+/* DS 组件快照样式（由 MG layout.json 转写，变量化）*/
+[class^="ds-"], [class*=" ds-"] { box-sizing: border-box; }
+
+/* Trigger · 412:06647(40) / 297:06306(32) */
+.jura-trigger { display: flex; align-self: stretch; align-items: center; justify-content: space-between; height: 40px; padding: var(--spacing-padding-input-vertical) var(--spacing-padding-input-horizontal); background: var(--surface-input); border: 1px solid var(--line); border-radius: var(--radius-component); }
+.jura-trigger--sm { height: 32px; }
+.jura-trigger__value { flex-shrink: 0; color: var(--text-1); font-size: var(--fs-sub); font-family: var(--font-latin); }
+.jura-trigger__value--placeholder { color: var(--text-4); }
+.jura-trigger__icon { width: 16px; height: 16px; color: var(--text-2); }
+
+/* Field Label · 412:11434（标题 16/500 + 计数 12/Inter 右对齐）*/
+.jura-field-label { display: flex; align-items: center; justify-content: space-between; height: 24px; }
+.jura-field-label__title { display: flex; align-items: center; gap: var(--spacing-gap-field); }
+.jura-field-label__text { color: var(--text-1); font-size: var(--fs-lg); font-weight: 500; font-family: var(--font-latin); }
+.jura-field-label__counter { color: var(--text-3); font-size: var(--fs-2xs); font-family: var(--font-latin); text-align: right; }
+
+/* Tag · 308:04245（文案 13/21）· Status 五态走 --color-status-*（视觉实现在文件末尾的标签族，此处仅留出处注释） */
+/* Switch · 308:03677（开/关文案 13/21，白字）*/
+.jura-switch { position: relative; width: 44px; height: 22px; border-radius: var(--radius-tag); background: var(--brand); }
+.jura-switch--off { background: var(--line); }
+.jura-switch__knob { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: var(--radius-tag); background: var(--surface-input); }
+.jura-switch--off .jura-switch__knob { right: auto; left: 2px; }
+.jura-switch__text { position: absolute; left: 8px; top: 0; color: var(--color-text-inverse); font-size: var(--fs-cap); font-family: var(--font-latin); line-height: 22px; }
+.jura-switch--off .jura-switch__text { left: auto; right: 8px; color: var(--text-2); }
+
+/* Checkbox 16 / Radio Dot 8 / Badge Dot 6 · 308:00451 / 308:02564 / 308:09078 */
+.jura-checkbox { width: 16px; height: 16px; background: var(--surface-input); border: 1px solid var(--line); border-radius: var(--radius-selectionbox); }
+.jura-checkbox--on { background: var(--brand); border-color: var(--brand); }
+.jura-radio-dot { width: 8px; height: 8px; border-radius: var(--radius-tag); background: var(--brand); }
+.jura-badge-dot { width: 6px; height: 6px; border-radius: var(--radius-tag); background: var(--color-status-success-fill-strong); }
+
+/* Tab Text 56×22 · 308:10878 ；Select Option 104×32 选中态 #EAF3FF · 297:07064 */
+.jura-tab-text { display: inline-flex; align-items: center; height: 22px; padding: 0 var(--spacing-padding-input-vertical); color: var(--text-2); font-size: var(--fs-sub); font-family: var(--font-latin); }
+.jura-tab-text--active { color: var(--brand); font-weight: 500; }
+.jura-option { display: flex; align-items: center; height: 32px; padding: 0 var(--spacing-padding-component); border-radius: var(--radius-component); color: var(--text-1); font-size: var(--fs-sub); font-family: var(--font-latin); }
+.jura-option--selected { background: var(--brand-weak); color: var(--brand); }
+
+/* Modal Small 600×400 · 341:24578（Head 88 / Body 240 / Foot 72）*/
+.jura-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-padding-section);
+}
+.jura-modal[hidden] { display: none; }
+.jura-modal__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.jura-modal.is-open .jura-modal__scrim { opacity: 1; }
+.jura-modal__box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+  max-width: 100%;
+  max-height: min(80vh, 720px);
+  background: var(--surface-input);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  transform: translateY(8px) scale(.985);
+  opacity: 0;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.jura-modal.is-open .jura-modal__box { transform: none; opacity: 1; }
+.jura-modal__box:focus:not(:focus-visible) { outline: none; }
+/* 键盘到达对话框时给一个内嵌浅环，避免"无任何焦点样式" */
+.jura-modal__box:focus-visible { outline: none; box-shadow: var(--shadow-modal), inset 0 0 0 2px var(--color-surface-selected); }
+.jura-modal--sm .jura-modal__box { width: 480px; }
+.jura-modal--lg .jura-modal__box { width: 800px; }
+.jura-modal__headtext { min-width: 0; }
+.jura-modal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-compact); height: 88px; padding: 0 var(--spacing-padding-container); border-bottom: 1px solid var(--line-weak); flex: none; }
+.jura-modal__title { margin: 0; color: var(--text-1); font-size: var(--fs-page-t); font-weight: 600; font-family: var(--font-latin); }
+.jura-modal__desc { margin: var(--spacing-gap-field) 0 0; color: var(--text-3); font-size: var(--fs-sub); font-family: var(--font-latin); }
+.jura-modal__close { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius-tag); background: var(--color-surface-page); color: var(--text-3); cursor: pointer; transition: color .15s, border-color .15s; }
+.jura-modal__close:hover { color: var(--text-1); border-color: var(--color-border-focus); }
+.jura-modal__close:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.jura-modal__body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: var(--spacing-padding-container); background: var(--color-surface-page); }
+.jura-modal__foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-gap-compact); height: 72px; padding: 0 var(--spacing-padding-container); border-top: 1px solid var(--line-weak); flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jura-modal__scrim, .jura-modal__box { transition: none; }
+  .jura-modal__box { transform: none; }
+}
+
+/* ===== 基础组件中性化（2026-11-30 从产品层迁入：Tabs / Pagination / SearchBox / Select / Trigger） ===== */
+/* 标签页贴头部底边（dev .tabs-bar：left 40 / bottom 0 / 高 56 / gap 36） */
+.ws-mhead .jura-tabs {
+  position: absolute;
+  left: 40px;
+  bottom: 0;
+  z-index: var(--z-content);
+  height: 56px;
+  align-items: flex-end;
+  gap: var(--spacing-gap-page);
+}
+
+/* ---- 标签页 ---- */
+.jura-tabs { display: flex; align-items: flex-start; gap: var(--spacing-gap-section); }
+
+.jura-tabs__item {
+  position: relative;
+  height: 56px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: var(--fs-lg);             /* 16 */
+  line-height: 22px;
+  color: var(--text-2);
+  transition: color .15s;
+}
+
+.jura-tabs__item:hover { color: var(--text-1); }
+
+.jura-tabs__item.is-active { color: var(--brand); font-weight: 500; }
+
+.jura-tabs__item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: var(--radius-selectionbox);
+  background: var(--brand);
+}
+
+.jura-searchbox {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-compact);
+  width: 360px;
+  height: 48px;
+  padding: 0 var(--spacing-padding-card);
+  background: var(--surface-input);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-input);
+}
+
+.jura-searchbox:focus-within { border-color: var(--color-border-focus); }
+
+.jura-searchbox__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: var(--font-latin);
+  font-size: var(--fs-sub);
+  line-height: 20px;
+  color: var(--text-1);
+}
+
+.jura-searchbox__input::placeholder { color: var(--text-4); }
+
+/* 去掉 type=search 的浏览器原生清除按钮，清空由用户自己删（dev 的 antd 输入框也没有） */
+.jura-searchbox__input::-webkit-search-cancel-button,
+.jura-searchbox__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+
+/* ---- 分页（dev .pagination：padding 16 0；总数 ≤ pageSize 时不渲染） ---- */
+.jura-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-card) 0;
+}
+
+.jura-pager[hidden] { display: none; }
+
+.jura-pager__btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-component);
+  font-family: var(--font-latin);
+  font-size: var(--fs-sub);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--navy-strong);
+  cursor: pointer;
+}
+
+.jura-pager__btn:hover:not(:disabled) { border-color: var(--line-control); }
+
+.jura-pager__btn.is-active { border-color: var(--brand); color: var(--brand); font-weight: 600; }
+
+.jura-pager__btn:disabled { color: var(--navy-caret); cursor: default; }
+
+.jura-select {
+  position: relative;
+  height: 32px; padding: 0 var(--spacing-padding-component);
+  display: inline-flex; align-items: center; gap: var(--spacing-gap-component);
+  border: 0; background: transparent;
+  border-radius: var(--radius-input);
+  color: var(--text-2); font-family: inherit; font-size: var(--fs-md); line-height: 18px;
+  cursor: pointer; white-space: nowrap;
+}
+
+.jura-select:hover { background: var(--surface-sub); color: var(--text-1); }
+
+.jura-select .jura-ico--mask { width: 11px; height: 11px; color: var(--text-3); }
+
+.rp-ctx__scenario::after,
+.jura-select + .jura-select::before {
+  content: ""; position: absolute; top: 50%; width: 1px; height: 16px;
+  transform: translateY(-50%); background: var(--line-weak);
+}
+
+.jura-select + .jura-select::before { left: 0; }
+
+.jura-select > span, .rp-ctx__scenario > span { white-space: nowrap; }
+
+.jura-search {
+  box-sizing: border-box;          /* 高 32 是含描边的外框高，必须 border-box */
+  height: 32px; flex: none;
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  font-size: var(--fs-md);
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid var(--line); border-radius: var(--radius-input);
+  background: var(--surface);
+  color: var(--text-3);
+}
+
+.jura-search:focus-within { border-color: var(--color-border-focus); }
+.jura-search--block { width: 100%; }   /* 通栏变体：占满容器宽度（资源面板/清单头） */
+
+.jura-search .jura-ico--mask { width: 16px; height: 16px; }
+
+.jura-search__input {
+  flex: 1 1 auto; min-width: 0;
+  border: 0; outline: 0; background: transparent;
+  font-family: inherit; font-size: var(--fs-md); line-height: 20px; color: var(--text-1);
+}
+
+.jura-search__input::placeholder { color: var(--text-3); }
+
+
+.jura-trigger:hover { border-color: var(--color-border-focus); }
+
+.jura-trigger__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.jura-trigger .jura-ico { width: 12px; height: 12px; flex: none; color: var(--text-3); }
+
+/* ===== 补齐：批量替换事故后从 v0.26.2 打包副本回填的规则（2026-11-30） ===== */
+.jura-trigger {
+  height: 40px; padding: var(--spacing-padding-input-vertical) var(--spacing-padding-input-horizontal);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-component);
+  background: var(--color-surface-input);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-component);
+  font-size: var(--fs-md); color: var(--text-2);
+  cursor: pointer; text-align: left;
+}
+
+/* ===== 基础组件中性化：标签 / 徽标 / chip 族（2026-11-30 从产品层迁入） ===== */
+.jura-count {
+  height: 16px; min-width: 16px; padding: 0 var(--spacing-padding-input-vertical);
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-component); background: var(--surface-sub);
+  color: var(--text-2); font-size: var(--fs-2xs); line-height: 16px;
+}
+
+.jura-dot { width: 7px; height: 7px; border-radius: var(--radius-tag); background: var(--color-status-success-fill-strong); }
+
+.jura-chip {
+  height: 32px;
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-component);
+  background: var(--color-surface-card);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  cursor: pointer;
+}
+
+.jura-badge--evi {
+  display: inline-flex; align-items: center; gap: var(--spacing-gap-field);
+  height: 20px; padding: 0 var(--spacing-padding-compact);
+  background: var(--brand-weak); color: var(--brand);
+  font-size: var(--fs-3xs); font-weight: 500;
+  border-radius: var(--radius-component);
+}
+
+.jura-count--panel {
+  height: 18px;
+  min-width: 18px;
+  padding: 0 var(--spacing-padding-input-vertical);
+  background: var(--color-surface-page);
+  color: var(--text-2);
+  font-size: var(--fs-4xs);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-component);
+}
+
+.jura-tag {
+  /* 组件内局部变量：默认中性；变体只改这两个变量，页面也可按实例覆写 */
+  --tag-bg: var(--chip-neutral);
+  --tag-fg: var(--text-2);
+  height: 18px;
+  padding: 0 var(--spacing-padding-compact);
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-4xs);
+  font-weight: 500;
+  line-height: 14px;
+  white-space: nowrap;
+  border-radius: var(--radius-component);
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-family: var(--font-latin);
+}
+
+.jura-type {
+  height: 24px;
+  padding: 0 var(--spacing-padding-compact);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-field);
+  font-size: var(--fs-cap);
+  font-weight: 500;
+  border-radius: var(--radius-component);
+}
+
+.jura-badge--log {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-field);
+  height: 20px;
+  padding: 0 var(--spacing-padding-compact);
+  background: var(--brand-weak);
+  color: var(--brand);
+  font-weight: 500;
+  border-radius: var(--radius-component);
+}
+
+.jura-chip--core, .jura-chip--brand {
+  background: var(--brand-weak);
+  border-color: var(--brand-weak);
+  color: var(--brand);
+}
+
+.jura-chip--sm { height: 28px; padding: 0 var(--spacing-padding-compact); font-size: var(--fs-2xs); }
+
+.jura-chip--object {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 var(--spacing-padding-compact);
+  border: 1px solid var(--line); border-radius: var(--radius-component);
+  background: var(--surface-sub); color: var(--text-2); font-size: var(--fs-2xs);
+}
+
+.jura-lvlchip {
+  height: 20px;
+  padding: 0 var(--spacing-padding-input-vertical);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-component);
+  font-size: var(--fs-3xs);
+  font-weight: 500;
+}
+
+/* ===== 补齐（第二轮）：从 v0.26.2 打包副本回填 ===== */
+
+
+/* ===== 补齐（第三轮，含单行规则） ===== */
+.jura-badge__dot { width: 6px; height: 6px; border-radius: var(--radius-tag); background: var(--brand); }
+
+.jura-tag--severe { background: var(--color-status-error-background); color: var(--color-status-error); }
+
+.jura-tag--mid { background: var(--color-status-warning-background); color: var(--color-status-warning); }
+
+.jura-tag--hint { background: var(--color-surface-page); color: var(--text-3); }
+.jura-tag--on-tint { background: var(--color-surface-card); }
+
+.jura-tag--type { background: var(--chip-neutral); color: var(--navy-secondary); }
+
+.jura-type--danger { background: var(--color-status-error-background); color: var(--color-status-error-foreground); }
+
+.jura-lvlchip--severe { background: var(--color-status-error); color: var(--color-text-inverse); }
+
+/* ===== 2026-11-30 回填：CSS 事故丢失的规则 ===== */
+.jura-count--panel-warn {color: var(--color-status-warning-foreground);}
+
+.jura-type--warning {background: var(--color-status-warning-background); color: var(--color-status-warning-foreground);}
+
+.jura-type--neutral {background: var(--color-surface-page); color: var(--text-2);}
+
+/* JURA-12 状态标签：待处理（基础形态，不含角标定位） */
+.jura-tag--pending {
+  background: var(--color-status-warning-background);
+  color: var(--color-status-warning-foreground);
+}
+
+/* 成功态：与 pending（警告）/ severe（错误）/ hint（中性）配套，用于「已提交 / 已通过」等结果标签 */
+.jura-tag--success {
+  background: var(--color-status-success-background);
+  color: var(--color-status-success-foreground);
+}
+
+/* 运行态：正在跑的作业（运行中 / 生成中），品牌色淡底 + 呼吸点 */
+.jura-tag--lg { height: 20px; padding: 0 var(--spacing-padding-component); font-size: var(--fs-cap); }
+
+.jura-tag--run {
+  background: var(--color-surface-selected);
+  color: var(--brand);
+  gap: var(--spacing-gap-field);
+}
+.jura-tag--run::before {
+  content: ""; width: 5px; height: 5px; border-radius: var(--radius-tag);
+  background: currentColor;
+}
+
+/* 草稿态：尚未生效的内容（报告草稿、规则草稿、已停用） */
+.jura-tag--draft {
+  background: var(--color-status-info-background);
+  color: var(--brand);
+}
+
+/* 信息态：由系统生成、可查看的说明性标签 */
+.jura-tag--info {
+  background: var(--color-status-info-background);
+  color: var(--color-status-info-foreground);
+}
+
+/* ===== 基础组件中性化：卡片 / 表单 / 表格（2026-11-30 从产品层迁入） ===== */
+.jura-selectbtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-component);
+  height: 48px;
+  padding: 0 var(--spacing-padding-card);
+  background: var(--surface-input);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-input);
+  font-family: var(--font-latin);
+  font-size: var(--fs-sub);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color .15s;
+}
+
+.jura-selectbtn:hover { border-color: var(--color-border-selected); }
+
+/* 空状态整体居中：1920 下为 1080 基准，窄屏按容器等比收缩，不做固定偏移 */
+.jura-empty { flex: 1 1 auto; min-width: 0; max-width: 1240px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-empty-gap); }
+
+.jura-modecard {
+  flex: 1 1 0; min-width: 0;
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-card); text-align: left;
+  background: var(--color-surface-container);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.jura-field { display: flex; flex-direction: column; gap: var(--spacing-gap-component); flex: 1 1 0; min-width: 0; }
+
+.jura-req { margin-left: var(--spacing-gap-field); font-style: normal; font-size: var(--fs-md); line-height: 14px; color: var(--color-status-error); }
+
+.jura-input {
+  height: 40px; padding: var(--spacing-padding-input-vertical) var(--spacing-padding-input-horizontal); width: 100%;
+  background: var(--color-surface-input);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  font-family: inherit; font-size: var(--fs-md); color: var(--text-1);
+}
+
+.jura-input:focus { outline: none; border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
+
+/* 上传 Word：拖拽区 */
+.jura-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-gap-component);
+  height: 96px;
+  border: 1px dashed var(--line-control);
+  border-radius: var(--radius-card);
+  background: var(--surface-sub);
+  color: var(--text-3);
+  font-size: var(--fs-md);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.jura-drop:hover,
+.jura-drop:focus-visible { border-color: var(--brand); background: var(--brand-weak); color: var(--brand); outline: none; }
+
+/* 使用方式：两张单选卡 */
+.jura-radios { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gap-compact); }
+
+.jura-radio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-field);
+  padding: var(--spacing-padding-component);
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-card);
+  cursor: pointer;
+}
+
+.jura-radio:hover { border-color: var(--color-border-focus); }
+
+.jura-textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component) var(--spacing-padding-page);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-card);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.jura-textarea:focus { border-color: var(--color-border-focus); outline: none; box-shadow: var(--shadow-focus); }
+
+.jura-table { width: 100%; border-collapse: collapse; font-size: var(--fs-cap); }
+
+.jura-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: var(--radius-tag);
+  background: var(--color-surface-selected); color: var(--brand);
+  font-size: var(--fs-cap); font-style: normal; flex: none;
+}
+
+.jura-avatar--brand { background: var(--brand); color: var(--color-text-inverse); }
+
+.jura-avatar--more { background: var(--color-surface-hover); color: var(--text-3); }
+.jura-avatar-group { display: inline-flex; align-items: center; gap: var(--spacing-gap-field); }
+
+.jura-counter { font-size: var(--fs-2xs); line-height: 12px; color: var(--text-3); font-family: var(--font-latin); }
+
+/* ===== 基础组件中性化：表单 / 卡片 / 表格 的 BEM 元素（2026-11-30） ===== */
+.jura-selectbtn--sm { height: 32px; padding: 0 var(--spacing-padding-component); font-size: var(--fs-md); }
+.jura-selectbtn--type { width: 188px; }
+
+.jura-selectbtn--sort { width: 140px; }
+
+.jura-empty__art { width: 430px; height: 540px; flex: 0 1 430px; min-width: 220px; object-fit: contain; }
+
+.jura-empty__info { width: 580px; flex: 1 1 420px; min-width: min(300px, 100%); align-self: flex-start; margin-top: var(--spacing-gap-page); display: flex; flex-direction: column; gap: var(--spacing-gap-section); }
+
+.jura-empty__head { display: flex; flex-direction: column; }
+
+.jura-empty .jura-badge {
+  height: 30px; margin-bottom: var(--spacing-gap-compact); align-self: flex-start;
+  display: inline-flex; align-items: center; gap: var(--spacing-gap-component);
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid var(--brand-weak);
+  background: var(--surface);
+  font-size: var(--fs-body); font-weight: 500; line-height: 14px; color: var(--brand);
+  border-radius: var(--radius-component);
+}
+
+.jura-modecard.is-active { border-color: var(--color-border-focus); }
+
+.jura-modecard__icon {
+  width: 36px; height: 36px; flex: none;
+  display: grid; place-items: center;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-page);
+  color: var(--text-2);
+}
+
+.jura-modecard.is-active .jura-modecard__icon { background: var(--brand-weak); color: var(--brand); }
+
+.jura-modecard__icon .jura-ico { width: 16px; height: 16px; }
+
+.jura-modecard__text { display: flex; flex-direction: column; gap: var(--spacing-gap-field); min-width: 0; flex: 1 1 auto; }
+
+.jura-modecard__title { font-size: var(--fs-md); font-weight: 600; line-height: 22px; color: var(--text-1); font-family: var(--font-latin); }
+
+.jura-modecard.is-active .jura-modecard__title { color: var(--brand); }
+
+.jura-modecard__desc {
+  font-size: var(--fs-cap); line-height: 18px; color: var(--text-3); font-family: var(--font-latin);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.jura-modecard__check {
+  width: 20px; height: 20px; flex: none; display: none;
+  border-radius: var(--radius-tag);
+  background: var(--brand);
+  color: var(--color-text-inverse);
+}
+
+.jura-modecard.is-active .jura-modecard__check { display: grid; place-items: center; }
+
+.jura-modecard__check::before {
+  content: ""; width: 12px; height: 12px; background: currentColor;
+  -webkit-mask: url("../../icons/public/check_outline.svg") center / contain no-repeat;
+          mask: url("../../icons/public/check_outline.svg") center / contain no-repeat;
+}
+
+.jura-field__label {
+  min-height: 24px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-component);
+  font-size: var(--fs-lg); font-weight: 500; line-height: 24px; color: var(--text-1);
+}
+
+.jura-field__label .jura-badge {
+  margin: 0 0 0 var(--spacing-gap-component); height: 16px; padding: 0 var(--spacing-gap-field);
+  display: inline-flex; align-items: center;
+  background: var(--brand); color: var(--color-text-inverse);
+  font-size: var(--fs-cap); line-height: 12px;
+  border-radius: var(--radius-component);
+}
+
+.jura-drop__text { font-size: var(--fs-sub); color: var(--text-3); }
+
+.jura-drop__icon { display: inline-flex; width: 20px; height: 20px; }
+
+.jura-drop__icon .jura-ico { width: 20px; height: 20px; background: currentColor; }
+
+.jura-drop.is-filled { border-style: solid; border-color: var(--brand); background: var(--brand-weak); color: var(--brand); }
+
+.jura-radio.is-active { border-color: var(--color-border-focus); background: var(--brand-weak); }
+
+.jura-radio__title { font-size: var(--fs-md); font-weight: 500; color: var(--text-1); }
+
+.jura-radio__desc { font-size: var(--fs-2xs); line-height: 18px; color: var(--text-3); }
+
+.jura-textarea::placeholder { color: var(--text-3); }
+
+.jura-table th {
+  padding: var(--spacing-padding-compact);
+  line-height: 14px;
+  text-align: left;
+  font-size: var(--fs-3xs);
+  font-weight: 500;
+  color: var(--text-3);
+  background: var(--color-surface-page);
+  border-bottom: 1px solid var(--line-weak);
+}
+
+.jura-table td {
+  padding: var(--spacing-padding-compact);
+  line-height: 18px;
+  color: var(--text-1);
+  border-bottom: 1px solid var(--line-weak);
+}
+
+.jura-table tr:last-child td { border-bottom: 0; }
+
+.jura-empty__title { margin: 0 0 var(--spacing-gap-compact); font-size: var(--fs-page-xl); font-weight: 600; line-height: 1.25; color: var(--text-1); }
+
+.jura-empty__desc { margin: 0; font-size: var(--fs-body); line-height: 22px; color: var(--text-3); }
+
+/* ===== 基础组件中性化：折叠卡 / 清单项（2026-11-30） ===== */
+
+.jura-collapse {
+  border: 1px solid var(--line-weak);
+  border-radius: var(--radius-component);
+  background: var(--color-surface-container);
+  overflow: hidden;
+}
+
+.jura-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.jura-item:hover { border-color: var(--color-border-selected); }
+
+.jura-item.is-selected { border-color: var(--brand); }
+
+.jura-item__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-gap-field); }
+
+.jura-item__badges { display: flex; align-items: center; gap: var(--spacing-gap-component); }
+
+.jura-item__desc,
+.jura-item__meta {
+  margin: 0;
+  font-size: var(--fs-4xs);
+  line-height: 14px;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.jura-item__meta { -webkit-line-clamp: 1; }
+
+.jura-item__tag {
+  position: absolute;
+  top: 0;
+  right: 32px;
+  pointer-events: none;
+  height: 22px;
+  padding: 0 var(--spacing-padding-compact);
+  display: inline-flex;
+  align-items: center;
+  border-top-right-radius: var(--radius-input);
+  border-bottom-left-radius: var(--radius-input);
+  font-size: var(--fs-4xs);
+  font-weight: 500;
+}
+
+.jura-item__tag--pending { background: var(--color-status-warning-background); color: var(--color-status-warning-foreground); }
+
+.jura-item__tag--done { background: var(--color-status-success-background); color: var(--color-status-success-foreground); }
+
+.jura-item__tag--overdue { background: var(--color-status-error-background); color: var(--color-status-error-foreground); }
+
+.jura-item__tag--hold { background: var(--color-surface-page); color: var(--navy-secondary); }
+
+.jura-item__tag--excluded { background: var(--color-surface-page); color: var(--text-3); }
+
+.jura-item__tag--closed { background: var(--color-surface-page); color: var(--navy-secondary); }
+
+.jura-item__tag--closed::before { content: ""; }
+
+.jura-item__check {
+  flex: none;
+  align-self: flex-start;
+  margin-top: var(--spacing-gap-field);
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-selectionbox);
+  background: var(--surface);
+}
+
+.jura-item__check[aria-checked="true"] {
+  border-color: var(--brand);
+  background: var(--brand) no-repeat center / 12px url("../../icons/public/check_outline.svg");
+}
+
+.jura-item.is-selected .jura-item__check { border-color: var(--brand); }
+
+.jura-collapse__head {
+  display: flex; align-items: center; gap: var(--spacing-gap-compact); width: 100%; height: 44px; padding: 0 var(--spacing-padding-component);
+  background: var(--surface-sub); border: 0; cursor: pointer; text-align: left;
+}
+
+.jura-collapse__name { font-size: var(--fs-md); font-weight: 500; color: var(--text-1); }
+
+.jura-collapse__meta { flex: 1; font-size: var(--fs-2xs); color: var(--text-3); }
+
+.jura-collapse__caret { width: 14px; height: 14px; background: var(--text-3); transition: transform .15s; }
+
+.jura-collapse.is-open .jura-collapse__caret { transform: rotate(180deg); }
+
+.jura-collapse__body { padding: var(--spacing-padding-component); border-top: 1px solid var(--line-weak); }
+
+.jura-collapse__kv { display: grid; grid-template-columns: 180px 1fr; gap: var(--spacing-gap-component) var(--spacing-gap-compact); margin: 0; }
+
+.jura-collapse__kv dt { font-size: var(--fs-2xs); font-weight: 500; color: var(--text-2); }
+
+.jura-collapse__kv dd { margin: 0; font-size: var(--fs-body); line-height: 20px; color: var(--text-2); }
+
+.jura-item__title {
+  margin: 0;
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--navy-title);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== JURA-01 Button（2026-11-30 补实现：此前只有 V2.0 快照，没有 CSS） =====
+   尺寸档 40 / 32 / 24 高；类型 主按钮 / 次按钮 / 虚框 / 危险 / 深色 / 图标按钮 */
+.jura-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;  /* 默认 40；--32 / --24 覆盖 */
+  gap: var(--spacing-gap-component);
+  padding: 0 var(--spacing-padding-button-horizontal);
+  border: 1px solid transparent;
+  border-radius: var(--radius-component);
+  font-family: inherit;
+  font-size: var(--fs-sub);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.jura-btn--40 { height: 40px; }
+.jura-btn--32 { height: 32px; padding: 0 var(--spacing-padding-component); }
+.jura-btn--24 { height: 24px; padding: 0 var(--spacing-padding-compact); font-size: var(--fs-2xs); }
+.jura-btn--round { border-radius: var(--radius-input); }
+.jura-btn--primary { background: var(--brand); color: var(--color-text-inverse); }
+.jura-btn--primary:hover { background: var(--brand-hover); }
+.jura-btn--secondary { background: var(--surface); border-color: var(--line); color: var(--text-1); }
+.jura-btn--secondary:hover { border-color: var(--color-border-strong); }
+.jura-btn--ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.jura-btn--ghost:hover { background: var(--color-surface-hover); color: var(--text-1); }
+/* 文字按钮：用于“查看全部”这类行内动作；无背景、无点击描边 */
+.jura-btn--text { background: transparent; border-color: transparent; color: var(--color-action-primary); padding: 0; }
+.jura-btn--text:hover { background: transparent; color: var(--color-action-primary-hover); text-decoration: none; }
+button.jura-btn--text:enabled:active { outline: none; color: var(--color-action-primary-hover); }
+.jura-btn--danger { background: var(--color-status-error-foreground); color: var(--color-text-inverse); }
+.jura-btn--dark { background: var(--text-1); color: var(--color-text-inverse); }
+.jura-btn--dark:hover { background: var(--text-2); }
+.jura-btn--icon-only { padding: 0; width: 32px; }
+.jura-btn:disabled { background: var(--color-surface-disabled); color: var(--color-text-disabled); border-color: transparent; cursor: not-allowed; }
+.jura-btn:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.jura-btn__icon { width: 16px; height: 16px; flex: none; }
+.jura-btn__label { white-space: nowrap; }
+
+/* 图标按钮（唯一实现）：默认 32，24/40 走修饰类；hover 走语义令牌，不用 color-mix */
+.jura-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-component);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.jura-icon-btn:hover { background: var(--color-surface-hover); color: var(--text-1); }
+.jura-icon-btn:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+.jura-icon-btn .jura-ico { width: 16px; height: 16px; }
+.jura-icon-btn--24 { width: 24px; height: 24px; }
+.jura-icon-btn--40 { width: 40px; height: 40px; }
+
+/* ===== JURA-19 InlineNotice（行内提示条）· 2026-11-30 =====
+   一个容器 + 两个状态：--warning 缺数警告（左 3px 橙条）/ --success 完成提示（白卡 + 绿图标块） */
+.jura-notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-compact);
+  padding: var(--spacing-padding-component) var(--spacing-padding-card);
+  border-radius: var(--radius-card);
+}
+.jura-notice__ico { flex: none; width: 18px; height: 18px; display: grid; place-items: center; }
+.jura-notice__ico .jura-ico { width: 18px; height: 18px; }
+.jura-notice__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-gap-field); }
+.jura-notice__title { margin: 0; font-size: var(--fs-sub); font-weight: 600; color: var(--text-1); line-height: 1.45; }
+.jura-notice__desc { margin: 0; font-size: var(--fs-3xs); color: var(--text-2); line-height: 1.5; }
+.jura-notice__act { flex: none; }
+.jura-notice__close { position: absolute; top: var(--spacing-gap-field); right: var(--spacing-gap-field); }
+
+/* 警告态：缺数 / 风险提示 */
+.jura-notice--warning { background: var(--color-status-warning-background); }
+.jura-notice--warning::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--color-status-warning-fill-strong);
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+}
+.jura-notice--warning .jura-notice__ico { color: var(--color-status-warning-foreground); }
+.jura-notice--warning .jura-notice__strong { color: var(--color-status-warning-foreground); }
+.jura-notice--warning .jura-notice__act {
+  height: 32px;
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-component);
+  background: transparent;
+  font-size: var(--fs-cap);
+  color: var(--color-status-warning-foreground);
+  cursor: pointer;
+}
+.jura-notice--warning .jura-notice__act:hover {
+  background: var(--color-status-warning-fill-strong);
+  border-color: var(--color-status-warning);
+  color: var(--color-text-inverse);
+}
+
+/* 完成态：任务结束提示（白卡，图标块 28×28 绿底） */
+.jura-notice--success {
+  background: var(--color-surface-container);
+  border: 1px solid var(--line-weak);
+}
+.jura-notice--success .jura-notice__ico {
+  width: 28px; height: 28px;
+  border-radius: var(--radius-input);
+  background: var(--color-status-success-background);
+  color: var(--color-status-success-foreground);
+}
+.jura-notice--success .jura-notice__ico .jura-ico { width: 16px; height: 16px; }
+.jura-notice--success .jura-notice__title { font-family: var(--font-latin); font-weight: 500; }
+.jura-notice--success .jura-notice__desc { font-size: var(--fs-2xs); color: var(--text-3); }
+.jura-notice--success .jura-notice__act { margin-left: auto; margin-right: var(--spacing-padding-section); }
+
+/* ===== JURA-26 Tooltip（2026-11-30 新建：此前只有 data-tip 属性，无实现） =====
+   由 scripts/ui.js 统一托管 #jura-tip，hover 延迟 320ms / 焦点即时；视口外自动翻转与夹取 */
+.jura-tip {
+  position: fixed;
+  z-index: var(--z-global);
+  max-width: 240px;
+  padding: var(--spacing-gap-field) var(--spacing-padding-compact);
+  border-radius: var(--radius-component);
+  background: var(--text-1);
+  color: var(--color-text-inverse);
+  font-family: var(--font-latin);
+  font-size: var(--fs-3xs);
+  line-height: 1.45;
+  box-shadow: var(--shadow-pop);
+  pointer-events: none;
+  word-break: break-word;
+}
+.jura-tip[hidden] { display: none; }
+.jura-tip-demo { position: relative; display: inline-flex; align-items: center; gap: var(--spacing-gap-field); }
+.jura-tip[data-placement="bottom"] { transform: translateY(0); }
+
+/* ===== JURA-27 ConclusionCard（单井结论卡）· 2026-11-30 从产品层迁入 ===== */
+/* ---------- 缺什么：顶部警告带 ---------- */
+
+.jura-card {
+  padding: var(--spacing-padding-section) var(--spacing-padding-container) var(--spacing-padding-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.jura-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-gap-compact);
+  padding-bottom: var(--spacing-padding-card);
+  border-bottom: 1px solid var(--line-weak);
+}
+
+.jura-card__lead { display: flex; align-items: center; gap: var(--spacing-gap-component); }
+
+.jura-card__well {
+  font-size: var(--fs-card-t);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.3;
+}
+
+.jura-card__conf--high { background: var(--color-status-success-background); color: var(--color-status-success-foreground); }
+
+.jura-card__conf--mid { background: var(--color-status-warning-background); color: var(--color-status-warning-foreground); }
+
+.jura-card__conf--low { background: var(--color-surface-page); color: var(--text-2); }
+
+.jura-card__snap { font-size: var(--fs-3xs); color: var(--text-3); }
+
+.jura-card__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-gap-compact) var(--spacing-gap-section);
+  padding: var(--spacing-padding-card) 0 var(--spacing-padding-input-vertical);
+}
+
+.jura-card__field--wide { grid-column: span 2; }
+
+.jura-card__field--full { grid-column: 1 / -1; }
+
+.jura-card__field dt {
+  font-size: var(--fs-3xs);
+  color: var(--text-3);
+  margin-bottom: var(--spacing-gap-field);
+}
+
+.jura-card__field dd {
+  margin: 0;
+  font-size: var(--fs-sub);
+  line-height: 1.65;
+  color: var(--text-1);
+}
+
+.jura-card__strong { font-weight: 600; }
+
+.jura-card__neg { color: var(--color-status-error-foreground); font-weight: 500; }
+
+.jura-card__missing {
+  color: var(--color-status-warning-foreground);
+  font-weight: 500;
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+
+.jura-card__link {
+  margin-left: var(--spacing-gap-field);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-3xs);
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.jura-card__state--pending { color: var(--color-status-warning-foreground); font-weight: 500; }
+
+.jura-card__state--closed { color: var(--text-3); font-weight: 500; }
+
+.jura-card__num { font-variant-numeric: tabular-nums; }
+
+.jura-card__hit { color: var(--color-status-success-foreground); font-weight: 500; }
+
+.jura-card__miss { color: var(--text-3); }
+
+.jura-card__conf {
+  height: 22px;
+  padding: 0 var(--spacing-padding-compact);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-tag);
+  font-size: var(--fs-3xs);
+  font-weight: 500;
+}
+
+.jura-card__meta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-gap-field); }
+
+/* ============ 资源面板分组（JURA-28 ResourceGroup） ============
+   外壳：标题 + 计数 + 动作按钮组 + 内容体；内容由页面通过 slot 注入。
+   面板容器（.rp-res）与列表行（.rp-row / .rp-tree）仍属产品层。 */
+.jura-res__group { flex: none; display: flex; flex-direction: column; }
+/* 分组之间用横线分割（对象范围 / 数据资源 / 本地资源 / 输出成果） */
+.jura-res__group + .jura-res__group { border-top: 1px solid var(--line); }
+.jura-res__group--grow { flex: 1 1 auto; min-height: 0; }
+.jura-res__head { height: 48px; flex: none; display: flex; align-items: center; justify-content: space-between; }
+.jura-res__ico { width: 20px; height: 20px; flex: none; color: var(--brand); }
+.jura-res__title {
+  display: inline-flex; align-items: center; gap: var(--spacing-gap-field);
+  font-size: var(--fs-body); font-weight: 500; line-height: 14px; color: var(--text-1);
+}
+.jura-res__acts { display: flex; align-items: center; gap: var(--spacing-gap-field); }
+/* 折叠键箭头方向跟随展开状态（右→下），避免图标与状态不一致 */
+.jura-res__acts .jura-ico { transition: transform 160ms cubic-bezier(.2, .8, .2, 1); }
+.jura-res__acts button[aria-expanded="true"] .jura-ico { transform: rotate(90deg); }
+.jura-res__body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: var(--spacing-gap-component); }
+
+/* ============ 证据链面板（JURA-29 EvidencePanel） ============
+   三视图页签 + 计数说明 + 内容体；表格由 renderEvidence() 生成。
+   面板的定位（贴在证据条上方）属页面布局，留在产品层 pages.css。 */
+.jura-evi__tabs {
+  display: flex; align-items: center; gap: var(--spacing-gap-field);
+  height: 36px; padding: 0 var(--spacing-padding-section);
+  border-bottom: 1px solid var(--line-weak); background: var(--surface-input);
+}
+.jura-evi__tab {
+  height: 36px; padding: 0 var(--spacing-padding-component);
+  border: 0; background: transparent; cursor: pointer;
+  font-size: var(--fs-sub); color: var(--text-2); position: relative;
+}
+.jura-evi__tab:hover { color: var(--text-1); }
+.jura-evi__tab.is-active { color: var(--brand); font-weight: 500; }
+.jura-evi__tab.is-active::after {
+  content: ""; position: absolute; left: var(--spacing-padding-component); right: var(--spacing-padding-component);
+  bottom: -1px; height: 2px; background: var(--brand);
+}
+.jura-evi__tabsnote { margin-left: auto; font-size: var(--fs-cap); color: var(--text-3); }
+.jura-evi__body { padding: var(--spacing-padding-component) var(--spacing-padding-section) var(--spacing-padding-section); overflow: auto; }
+.jura-evi__table { width: 100%; border-collapse: collapse; font-size: var(--fs-sub); }
+.jura-evi__table th {
+  text-align: left; font-weight: 500; color: var(--text-3); font-size: var(--fs-cap);
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+  background: var(--color-surface-table-header); border-bottom: 1px solid var(--line-weak);
+}
+.jura-evi__table td {
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+  color: var(--text-2); border-bottom: 1px solid var(--line-weak);
+}
+.jura-evi__table tr:last-child td { border-bottom: 0; }
+.jura-evi__name { color: var(--text-1); }
+.jura-evi__state {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 var(--spacing-padding-compact);
+  border-radius: var(--radius-component);
+  background: var(--color-status-success-background); color: var(--color-status-success-foreground);
+  font-size: var(--fs-cap);
+}
+.jura-evi__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-gap-section); padding: var(--spacing-padding-card) var(--spacing-padding-section) var(--spacing-padding-section); }
+.jura-evi__tag { margin-left: auto; font-size: var(--fs-3xs); color: var(--text-3); }
+
+/* ===== JURA-30 Worklist：今日清单面板（2026-11-30 从诊断/研判页抽出） ===== */
+/* ---------- B 清单与分流 ---------- */
+.jura-worklist {
+  width: var(--zone-list);
+  flex: 0 0 var(--zone-list);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface-outline);
+  border-left: 1px solid var(--line);
+}
+/* 头（52 高，参考 MG 1043:342389 问题清单） */
+.jura-worklist__head {
+  height: 52px;
+  flex: none;
+  padding: 0 var(--spacing-padding-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-component);
+  border-bottom: 1px solid var(--line-card);
+}
+.jura-worklist__title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text-1);
+}
+.jura-worklist__title .jura-ico { width: 14px; height: 14px; color: var(--brand); }
+.jura-worklist__minibtn .jura-ico { width: 16px; height: 16px; }
+.jura-worklist__minibtn:hover { background: var(--hover-tint); color: var(--brand); }
+/* 搜索 */
+.jura-worklist__search { padding: var(--spacing-padding-compact) var(--spacing-padding-card); }
+/* 两个筛选下拉 */
+.jura-worklist__filters { display: flex; gap: var(--spacing-gap-component); padding: 0 var(--spacing-padding-card) var(--spacing-padding-compact); }
+.jura-worklist__filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-component);
+  height: 32px;
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  color: var(--navy-secondary);
+}
+.jura-worklist__filter--grow { flex: 1; min-width: 0; }
+.jura-worklist__filter-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jura-worklist__filter-caret { width: 12px; height: 12px; color: var(--navy-caret); }
+.jura-worklist__filter:hover { border-color: var(--brand); color: var(--brand); }
+/* 批量操作行 */
+.jura-worklist__batch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-component);
+  padding: 0 var(--spacing-padding-card) var(--spacing-padding-compact);
+}
+.jura-worklist__picked { font-size: var(--fs-3xs); font-weight: 500; color: var(--navy-strong); }
+.jura-worklist__batchacts { display: flex; gap: var(--spacing-gap-component); }
+.jura-worklist__batchbtn {
+  height: 28px;
+  padding: 0 var(--spacing-padding-button-horizontal);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-component);
+  background: var(--surface);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  color: var(--brand);
+}
+.jura-worklist__batchbtn:hover { border-color: var(--brand); }
+.jura-worklist__batchbtn:disabled { color: var(--text-4); cursor: not-allowed; border-color: var(--color-border-subtle); }
+.jura-worklist__foot {
+  height: 36px;
+  flex: none;
+  padding: 0 var(--spacing-padding-card);
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line-card);
+  font-size: var(--fs-3xs);
+  color: var(--text-3);
+}
+.jura-worklist__overdue { color: var(--color-status-error-foreground); }
+.jura-worklist__minibtn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-component);
+  background: transparent;
+  color: var(--text-2);
+}
+.jura-worklist__acts { display: flex; align-items: center; gap: var(--spacing-gap-field); }
+.jura-worklist__done { font-size: var(--fs-3xs); font-weight: 500; color: var(--text-3); }
+.jura-worklist__done b { font-weight: 600; color: var(--brand); }
+
+.jura-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-input-vertical) var(--spacing-padding-card) var(--spacing-padding-component);
+}
+
+/* ==================================================================
+   应用侧栏（JURA-31 AppSidebar / JURA-32 NavItem）
+   与 JuraWorkSpace 产品侧栏同一套视觉：264 宽、48 标识、18/700 字标、
+   导航 48 高 + 左 3×32 指示条 + 选中描边，底部用户块。
+   只引主题层变量，可被任意产品复用；产品差异通过 --jura-side-w 与内容注入。
+   ================================================================== */
+.jura-side {
+  --jura-side-w: 264px;
+  --jura-side-w-collapsed: 72px;
+  width: var(--jura-side-w);
+  flex: 0 0 var(--jura-side-w);
+  box-sizing: border-box;
+  /* 侧栏自身固定一屏高并吸附顶部：主区再长也不把用户块顶走 */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-padding-card);
+  background: linear-gradient(176deg, var(--jura-side-grad-1) 0%, var(--jura-side-grad-2) 54%, var(--jura-side-grad-3) 100%);
+  box-shadow: inset -1px 0 0 var(--color-border-default);
+  /* 不能 hidden：底部账号菜单要向上/向外弹出，靠自身 z-index 覆盖主区 */
+  overflow: visible;
+  transition: width .22s cubic-bezier(.4, 0, .2, 1), flex-basis .22s cubic-bezier(.4, 0, .2, 1);
+}
+
+.jura-side__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-field);
+  padding-bottom: var(--spacing-padding-card);
+  flex: none;
+}
+
+.jura-side__logo {
+  width: 48px; height: 48px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-card);
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+}
+
+.jura-side__logo--img { background: transparent; color: inherit; }
+
+.jura-side__logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.jura-side__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Inter", var(--type-product-body-family);
+  font-size: var(--type-font-size-lg);
+  font-weight: 700;
+  line-height: var(--spacing-gap-section);
+  letter-spacing: -.2px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.jura-side__collapse {
+  margin-left: auto;
+  width: 32px; height: 32px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; padding: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.jura-side__collapse:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
+
+/* 收起态：只留图标（宽度由 --jura-side-w 收窄，标签与字标隐藏） */
+.jura-side.is-collapsed { --jura-side-w: var(--jura-side-w-collapsed); }
+.jura-side.is-collapsed .jura-side__name,
+.jura-side.is-collapsed .jura-side__userinfo,
+.jura-side.is-collapsed .jura-nav__label { display: none; }
+.jura-side.is-collapsed .jura-side__brand { padding-bottom: var(--spacing-padding-card); }
+.jura-side.is-collapsed .jura-side__collapse { margin-left: 0; }
+.jura-side.is-collapsed .jura-side__user { width: 40px; justify-content: center; }
+.jura-side.is-collapsed .jura-side__userchevron { display: none; }
+.jura-side.is-collapsed .jura-nav__item { justify-content: center; padding: 0; }
+.jura-side.is-collapsed .jura-nav__item > .jura-count,
+.jura-side.is-collapsed .jura-nav__item > .jura-tag { display: none; }
+
+/* 折叠态：以 data-collapsed 属性驱动的产品（历史页面）与 class 驱动等价 */
+.jura-side[data-collapsed="true"] { --jura-side-w: var(--jura-side-w-collapsed); padding: var(--spacing-padding-card) 0; align-items: center; }
+.jura-side[data-collapsed="true"] .jura-side__brand { padding-bottom: var(--spacing-padding-card); justify-content: center; position: relative; }
+.jura-side[data-collapsed="true"] .jura-side__name,
+.jura-side[data-collapsed="true"] .jura-side__userinfo,
+.jura-side[data-collapsed="true"] .jura-nav__label,
+.jura-side[data-collapsed="true"] .jura-nav__item > .jura-count,
+.jura-side[data-collapsed="true"] .jura-nav__item > .jura-tag { display: none; }
+.jura-side[data-collapsed="true"] .jura-side__secondary { display: none; }
+.jura-side__collapsemask { display: none; }
+.jura-side[data-collapsed="true"] .jura-side__collapse {
+  /* 收起态：商标方形区域变成「展开」热区，下面是白色半透明遮罩，上面是向右的展开图标 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--spacing-padding-card); /* 只盖住 48×48 商标，不含品牌区下边距 */
+  width: auto; height: auto;
+  margin: 0; padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  z-index: var(--z-raised);
+  cursor: pointer;
+}
+.jura-side[data-collapsed="true"] .jura-side__collapsemask {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: var(--mask-brand-hover);
+}
+.jura-side[data-collapsed="true"] .jura-side__collapseico {
+  position: relative;
+  z-index: var(--z-content);
+  transform: scaleX(-1); /* 收起态语义是「向右展开」 */
+  transition: transform .22s cubic-bezier(.4, 0, .2, 1);
+}
+/* 只有悬浮在商标区（或键盘聚焦到键上）才浮现，避免收起态整条导航碰到就亮 */
+.jura-side[data-collapsed="true"] .jura-side__brand:hover .jura-side__collapse,
+.jura-side[data-collapsed="true"] .jura-side__collapse:focus-visible { opacity: 1; }
+.jura-side[data-collapsed="true"] .jura-side__logo { transition: opacity .15s; position: relative; z-index: var(--z-base); }
+.jura-side[data-collapsed="true"] .jura-side__brand:hover .jura-side__logo { opacity: 0; }
+.jura-side[data-collapsed="true"] .jura-nav { width: 48px; align-items: center; }
+.jura-side[data-collapsed="true"] .jura-nav__item { width: 48px; height: 48px; padding: 0; gap: 0; justify-content: center; }
+
+.jura-side[data-collapsed="true"] .jura-side__user { width: 40px; justify-content: center; }
+.jura-side[data-collapsed="true"] .jura-side__userbtn {
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+}
+.jura-side[data-collapsed="true"] .jura-side__userchevron { display: none; }
+
+.jura-nav { display: flex; flex-direction: column; gap: var(--spacing-gap-component); flex: none; }
+
+.jura-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  height: 48px;
+  padding: 0 var(--spacing-padding-card);
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  font-size: var(--type-product-card-title-size);
+  font-weight: 500;
+  line-height: var(--spacing-gap-section);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.jura-nav__item:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
+.jura-nav__item.is-active {
+  background: var(--color-surface-selected);
+  border-color: var(--color-border-selected);
+  color: var(--color-action-primary);
+}
+.jura-nav__item:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+.jura-nav__indicator {
+  position: absolute;
+  left: -1px; top: 9px;
+  width: 3px; height: 32px;
+  border-radius: var(--radius-tag);
+  background: var(--color-action-primary);
+  opacity: 0;
+  transform: scaleY(.4);
+  transition: opacity .15s, transform .18s cubic-bezier(.4, 0, .2, 1);
+}
+.jura-nav__item.is-active .jura-nav__indicator { opacity: 1; transform: none; }
+
+/* 图标槽：描边与实心两个图层同尺寸、同落点，切换时零位移 */
+.jura-nav__ico {
+  position: relative;
+  width: 18px; height: 18px;
+  flex: 0 0 18px;
+  display: block;
+  color: inherit;
+}
+.jura-nav__icon {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  color: inherit;
+}
+
+/* 选中态换实心图标：与描边图标同一落点，避免位移 */
+.jura-nav__icon-fill {
+  display: none;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  color: inherit;
+}
+.jura-nav__icon-fill > svg { width: 100%; height: 100%; display: block; }
+.jura-nav__item.is-active .jura-nav__icon { visibility: hidden; }
+.jura-nav__item.is-active .jura-nav__icon-fill { display: block; }
+
+.jura-nav__label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 二级区（历史会话等）：外壳不参与布局，子元素直接作为侧栏的 flex 项 */
+.jura-side__secondary { display: contents; }
+
+.jura-side__divider { height: 1px; margin: var(--spacing-gap-component) 0; background: var(--color-border-default); flex: none; }
+
+.jura-side__user {
+  margin-top: auto;
+  padding-top: var(--spacing-padding-card);
+  border-top: 1px solid var(--color-border-default);
+  position: relative;
+  flex: none;
+}
+
+/* 底部个人信息：整块可点，触发设置菜单（R32） */
+.jura-side__user .jura-avatar {
+  width: 40px; height: 40px;
+  flex: 0 0 40px;
+  font-size: var(--type-product-body-size);
+  font-weight: 600;
+}
+
+.jura-side__userbtn {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-padding-card);
+  padding: var(--spacing-padding-compact);
+  margin: 0 calc(-1 * var(--spacing-padding-compact));
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-component);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color .12s ease;
+}
+.jura-side__userbtn:hover { background: var(--color-surface-hover); }
+.jura-side__userbtn:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.jura-side__userchevron {
+  flex: none;
+  color: var(--color-icon-tertiary);
+  transition: transform .16s ease;
+}
+.jura-side__userbtn[aria-expanded="true"] .jura-side__userchevron { transform: rotate(180deg); }
+
+/* 设置菜单：从用户块上方弹出，向上生长 */
+.jura-side__menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--spacing-padding-card) + var(--spacing-gap-component));
+  z-index: var(--z-menu);
+  padding: var(--spacing-gap-field);
+  background: var(--color-surface-container);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-pop);
+}
+.jura-side__menu[hidden] { display: none; }
+.jura-side__menuid {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+}
+.jura-side__menuname {
+  font-size: var(--type-product-body-size);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+.jura-side__menurole {
+  font-size: var(--type-product-caption-size);
+  line-height: 18px;
+  color: var(--color-text-tertiary);
+}
+.jura-side__menuitem {
+  width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  padding: 0 var(--spacing-padding-component);
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-component);
+  font-family: inherit;
+  font-size: var(--type-product-body-size);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+.jura-side__menuitem:hover { background: var(--color-surface-hover); }
+.jura-side__menuitem .jura-ico { color: var(--color-icon-secondary); flex: none; }
+.jura-side__menuitem--danger,
+.jura-side__menuitem--danger .jura-ico { color: var(--color-status-error-foreground); }
+.jura-side__menu .jura-side__menusep {
+  height: 1px;
+  margin: var(--spacing-gap-field) 0;
+  background: var(--color-border-subtle);
+}
+
+/* 收起态：菜单贴着图标轨，宽度撑开 */
+.jura-side.is-collapsed .jura-side__menu,
+.jura-side[data-collapsed="true"] .jura-side__menu {
+  left: calc(100% - var(--spacing-padding-compact));
+  right: auto;
+  width: 200px;
+  bottom: 0;
+}
+.jura-side__userinfo { display: flex; flex-direction: column; min-width: 0; }
+.jura-side__username {
+  font-size: var(--type-product-body-size);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.jura-side__userrole {
+  font-size: var(--type-product-caption-size);
+  line-height: 18px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* 智能助手面板的上下边界：宿主按「内容区域」量取后写到 html 内联样式上 */
+html {
+  --jura-ai-top: 0px;
+  --jura-ai-bottom: 0px;
+}
+/* ============================================================================
+   智能助手面板（JURA-33 AiPanel）
+   源：MG「AI Assistant」组件集 179:23327（390×980 / FullScreen 1848×980，六变体）
+   default 欢迎 / other 报告上下文 / 文档问答a 收起 / 文档问答b 展开 / 对话 / 智能搜索
+   用法：全局一份 #jura-ai；点 .ai-fab 打开 = 390 一列（挤压内容区，不遮罩）；.is-full 铺满内容区（遮罩）；[data-scene] 切换场景。
+   约束：颜色一律走 JuraToken 或 tones.css 里的 [product] AI 变量。
+   ============================================================================ */
+.jura-ai {
+  position: fixed;
+  top: var(--jura-ai-top, 0px);      /* 由 JS 按内容区域量取，不顶满整屏 */
+  bottom: var(--jura-ai-bottom, 0px);
+  right: 0;
+  z-index: var(--z-ai);
+  display: flex;
+  flex-direction: column;
+  width: 390px;
+  height: auto;
+  background: linear-gradient(180deg, var(--ai-panel-1) 0%, var(--ai-panel-2) 100%);
+  border-left: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-panel);
+  transform: translateX(100%);
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1), width 220ms cubic-bezier(.2, .8, .2, 1);
+}
+/* 顶部右侧的「气氛」光晕：MG 里是一张 AI Panel Atmosphere 图，这里用径向渐变近似 */
+.jura-ai::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(320px 220px at 100% 0%, var(--ai-glow) 0%, transparent 70%),
+    radial-gradient(280px 200px at 0% 100%, var(--ai-glow-2) 0%, transparent 70%);
+}
+.jura-ai.is-open { transform: translateX(0); }
+.jura-ai.is-full { width: calc(100vw - 72px); }        /* 全屏：铺满内容区，左侧留出 72 导航轨 */
+.jura-ai.is-narrow { width: 390px; box-shadow: var(--shadow-panel); }  /* 兼容旧类名 */
+.jura-ai::before { background: radial-gradient(560px 360px at 78% 8%, var(--ai-glow) 0%, transparent 70%); }
+.jura-ai[hidden] { display: none; }
+
+/* —— 头部 20/28 标题 + 三个 16 图标 —— */
+.jura-ai__head {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: var(--spacing-padding-component) var(--spacing-padding-component) var(--spacing-padding-component) var(--spacing-padding-card);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.jura-ai__title { font-size: var(--fs-card-t); font-weight: 600; line-height: 28px; color: var(--color-text-primary); }
+.jura-ai__acts { display: flex; align-items: center; gap: var(--spacing-gap-component); }
+.jura-ai__iconbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-component);
+  background: transparent;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.jura-ai__iconbtn:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
+.jura-ai__iconbtn:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 1px; }
+.jura-ai__iconbtn--sm { width: 20px; height: 20px; }
+.jura-ai__iconbtn .jura-ico { width: 16px; height: 16px; background-color: currentColor; }
+
+/* —— 内容区 —— */
+.jura-ai__body {
+  position: relative;
+  z-index: var(--z-content);
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-padding-section);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-section);
+}
+.jura-ai__scene { display: flex; flex-direction: column; gap: var(--spacing-padding-section); }
+.jura-ai__scene[hidden] { display: none; }
+
+/* 欢迎态 */
+.jura-ai__hero { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-padding-component); padding-top: var(--spacing-padding-card); }
+.jura-ai__hero-art { height: 150px; width: auto; object-fit: contain; }
+.jura-ai__hero-title {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: var(--fs-page-xl);
+  font-weight: 700;
+  line-height: 39px;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+.jura-ai__hero-title em {
+  font-style: normal;
+  background-image: linear-gradient(90deg, var(--ai-grad-1) 0%, var(--ai-grad-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.jura-ai__hero-desc {
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: 22px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* 上下文态 */
+.jura-ai__intro { display: flex; flex-direction: column; gap: var(--spacing-gap-field); padding: var(--spacing-padding-component); border-radius: var(--radius-card); background: var(--color-surface-container); border: 1px solid var(--color-border-subtle); }
+.jura-ai__eyebrow { font-size: var(--fs-3xs); letter-spacing: .08em; color: var(--ai-accent); font-weight: 600; }
+.jura-ai__intro-title { margin: 0; font-size: var(--fs-lg); font-weight: 600; color: var(--color-text-primary); }
+.jura-ai__intro-desc { margin: 0; font-size: var(--fs-cap); line-height: 1.7; color: var(--color-text-secondary); }
+.jura-ai__ctx { margin: 0; display: flex; flex-direction: column; gap: var(--spacing-gap-component); }
+.jura-ai__ctx-row { display: flex; justify-content: space-between; gap: var(--spacing-gap-component); font-size: var(--fs-cap); }
+.jura-ai__ctx-row dt { color: var(--color-text-tertiary); flex: none; }
+.jura-ai__ctx-row dd { margin: 0; color: var(--color-text-primary); text-align: right; }
+
+/* 区块标题（你可能想问 / 推荐问题 / 当前上下文） */
+.jura-ai__sect { display: flex; flex-direction: column; gap: var(--spacing-gap-component); }
+.jura-ai__sect-head { display: flex; align-items: center; justify-content: space-between; height: 24px; }
+.jura-ai__sect-title { display: flex; align-items: center; gap: var(--spacing-gap-component); font-size: var(--fs-cap); font-weight: 500; color: var(--color-text-secondary); }
+.jura-ai__bulb { width: 16px; height: 16px; background-color: var(--ai-accent); }
+.jura-ai__sect-meta { font-size: var(--fs-3xs); color: var(--color-text-tertiary); }
+
+/* 推荐问题行 52 高 */
+.jura-ai__ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-component);
+  min-height: 52px;
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-container);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--fs-cap);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.jura-ai__ask:hover { border-color: var(--color-border-selected); background: var(--color-surface-selected); }
+.jura-ai__ask-arrow { flex: none; color: var(--color-text-tertiary); }
+
+/* 用户提问气泡 */
+.jura-ai__q { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-gap-field); }
+.jura-ai__q p {
+  margin: 0;
+  max-width: 100%;
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+  border-radius: var(--radius-card);
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-cap);
+  line-height: 1.6;
+}
+.jura-ai__q time { font-size: var(--fs-3xs); color: var(--color-text-tertiary); }
+
+/* 回答卡 */
+.jura-ai__ans {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-component);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-container);
+}
+.jura-ai__ans-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-component); }
+.jura-ai__ans-who { font-size: var(--fs-3xs); font-weight: 600; color: var(--color-text-secondary); }
+.jura-ai__ans-ref { font-size: var(--fs-3xs); color: var(--color-text-tertiary); }
+.jura-ai__ans-body { display: flex; flex-direction: column; gap: var(--spacing-gap-component); }
+.jura-ai__ans-body p { margin: 0; font-size: var(--fs-cap); line-height: 1.75; color: var(--color-text-primary); }
+.jura-ai__ans-sum { margin: 0; font-size: var(--fs-cap); line-height: 1.7; color: var(--color-text-secondary); }
+.jura-ai__ans-foot { display: flex; align-items: center; gap: var(--spacing-gap-section); }
+.jura-ai__linkbtn { padding: 0; border: 0; background: transparent; color: var(--color-action-primary); font-family: inherit; font-size: var(--fs-3xs); cursor: pointer; }
+.jura-ai__linkbtn:hover { text-decoration: underline; }
+
+/* 引用来源 */
+.jura-ai__refs-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  min-height: 36px;
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-component);
+  background: var(--color-surface-page);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--fs-3xs);
+  cursor: pointer;
+}
+.jura-ai__refs-toggle .jura-ai__ask-arrow { margin-left: auto; }
+.jura-ai__refs-toggle .jura-ico { width: 14px; height: 14px; background-color: currentColor; }
+.jura-ai__src { display: flex; flex-direction: column; gap: var(--spacing-gap-component); }
+.jura-ai__src-label { margin: 0; font-size: var(--fs-3xs); color: var(--color-text-tertiary); }
+.jura-ai__src-tabs { display: flex; gap: var(--spacing-gap-field); }
+.jura-ai__src-tab {
+  height: 26px;
+  padding: 0 var(--spacing-padding-compact);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-component);
+  background: var(--color-surface-container);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--fs-3xs);
+  cursor: pointer;
+}
+.jura-ai__src-tab.is-active { border-color: var(--color-border-selected); background: var(--color-surface-selected); color: var(--color-action-primary); }
+.jura-ai__src-card { padding: var(--spacing-padding-component); border-radius: var(--radius-component); background: var(--color-surface-page); display: flex; flex-direction: column; gap: var(--spacing-gap-field); }
+.jura-ai__src-title { margin: 0; display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-cap); font-weight: 600; color: var(--color-text-primary); }
+.jura-ai__src-no { font-size: var(--fs-4xs); font-weight: 400; color: var(--color-text-tertiary); }
+.jura-ai__src-path { margin: 0; font-size: var(--fs-4xs); color: var(--color-text-tertiary); }
+.jura-ai__src-quote { margin: 0; font-size: var(--fs-3xs); line-height: 1.7; color: var(--color-text-secondary); }
+.jura-ai__src-tag { display: inline-block; margin-right: var(--spacing-gap-field); padding: 0 var(--spacing-gap-field); border-radius: var(--radius-component); background: var(--color-surface-selected); color: var(--color-action-primary); font-size: var(--fs-4xs); }
+
+/* 文件卡（简报） */
+.jura-ai__file {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-compact);
+  border-radius: var(--radius-component);
+  background: var(--color-surface-page);
+}
+.jura-ai__file-ico {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-component);
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-3xs);
+  font-weight: 700;
+}
+.jura-ai__file-meta { display: flex; flex-direction: column; gap: var(--spacing-gap-field); min-width: 0; flex: 1; }
+.jura-ai__file-meta b { font-size: var(--fs-3xs); font-weight: 500; color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jura-ai__file-meta em { font-style: normal; font-size: var(--fs-4xs); color: var(--color-text-tertiary); }
+.jura-ai__file-acts { display: flex; gap: var(--spacing-gap-component); flex: none; }
+
+/* 核心优化内容（带绿点） */
+.jura-ai__checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--spacing-gap-component); counter-reset: ck; }
+.jura-ai__checks li { display: flex; flex-direction: column; gap: var(--spacing-gap-field); padding-left: var(--spacing-padding-component); position: relative; font-size: var(--fs-cap); color: var(--color-text-primary); }
+.jura-ai__checks li::before {
+  counter-increment: ck;
+  content: counter(ck);
+  position: absolute;
+  left: 0; top: 2px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--color-status-success-fill);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-micro);
+  line-height: 12px;
+  text-align: center;
+}
+.jura-ai__checks em { font-style: normal; font-size: var(--fs-4xs); color: var(--color-text-tertiary); }
+
+/* —— 免责声明 30 高 —— */
+.jura-ai__disclaimer {
+  position: relative;
+  z-index: var(--z-content);
+  flex: none;
+  margin: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-latin);
+  font-size: var(--fs-3xs);
+  color: var(--color-text-tertiary);
+}
+
+/* —— 输入区 —— */
+.jura-ai__composer {
+  position: relative;
+  z-index: var(--z-content);
+  flex: none;
+  margin: 0 var(--spacing-padding-section) var(--spacing-padding-section);
+  padding: var(--spacing-padding-component);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-container);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-component);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.jura-ai__composer:focus-within { border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
+.jura-ai__input {
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  max-height: 120px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--fs-cap);
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+.jura-ai__input::placeholder { color: var(--text-4); }
+.jura-ai__composer-bar { display: flex; align-items: center; justify-content: space-between; }
+.jura-ai__composer-right { display: flex; align-items: center; gap: var(--spacing-gap-component); }
+.jura-ai__send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+}
+.jura-ai__send:hover { background: var(--color-action-primary-hover); }
+.jura-ai__send svg { width: 15px; height: 15px; }
+
+/* —— 全屏 —— */
+.jura-ai__body { align-items: center; }
+.jura-ai__body { padding-top: var(--spacing-padding-page); }
+.jura-ai__body > .jura-ai__scene { width: 100%; max-width: 1080px; }
+.jura-ai__disclaimer,
+.jura-ai__composer { width: calc(100% - 2 * var(--spacing-padding-section)); max-width: 1080px; align-self: center; }
+
+/* 遮罩（全屏时） */
+.jura-ai-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer);
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.jura-ai-layer.is-on { opacity: 1; }
+.jura-ai-layer[hidden] { display: none; }
+
+/* —— 左边缘收起页签：与「对象范围」折叠键同一形态，收起后只剩悬浮球 —— */
+.jura-ai__tab {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-padding-section);
+  height: 64px;
+  margin-top: -32px;
+  padding: 0;
+  border: 1px solid var(--color-border-default);
+  border-left: 0;
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  background: var(--color-surface-container);
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+  box-shadow: var(--shadow-tab);
+  transition: color 120ms ease, background 120ms ease;
+}
+.jura-ai__tab:hover { background: var(--color-surface-selected); color: var(--color-action-primary); }
+.jura-ai__tab-arrow {
+  width: 7px;
+  height: 7px;
+  border-left: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(-45deg);
+  margin-right: var(--spacing-gap-field);
+}
+.jura-ai-layer { z-index: var(--z-ai); }
+
+/* 对话框打开时锁背景滚动（initDialogs 在 <html> 上加类） */
+html.jura-dialog-open, html.jura-dialog-open body { overflow: hidden; }
+
+/* ==========================================================================
+   随钻（R002）新增四件：曲线道 JURA-34 / 抽屉 JURA-35 / 时间线 JURA-36 / 筛选条 JURA-37
+   规律同前：只用语义令牌；间距只用 --spacing-*；层级只用 --z-*。
+   ========================================================================== */
+
+/* 曲线道 JURA-34 · 一套「轨道组」：左深度轴 + 若干道（每道 = 头 40 + 图体） */
+.jura-log {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--color-surface-card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.jura-log__main {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.jura-log__depth {
+  flex: none;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line-card);
+  background: var(--color-surface-table-header);
+}
+.jura-log__depth-head {
+  flex: none;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--line-card);
+  font-size: var(--fs-cap);
+  color: var(--text-3);
+}
+.jura-log__depth-body { position: relative; flex: 1 1 auto; min-height: 0; }
+.jura-log__tick:last-of-type { transform: translateY(-100%); }
+.jura-log__tick {
+  position: absolute;
+  right: var(--spacing-padding-compact);
+  transform: translateY(50%);
+  font-size: var(--fs-2xs);
+  font-family: var(--font-latin);
+  color: var(--text-3);
+}
+.jura-log__readout {
+  flex: none;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-section);
+  padding: 0 var(--spacing-padding-component);
+  border-top: 1px solid var(--line-card);
+  background: var(--color-surface-table-header);
+  font-size: var(--fs-cap);
+  color: var(--text-2);
+  font-family: var(--font-latin);
+}
+
+.jura-track { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line-card); }
+.jura-track:last-child { border-right: 0; }
+.jura-track__head {
+  flex: none;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-component);
+  padding: 0 var(--spacing-padding-component);
+  border-bottom: 1px solid var(--line-card);
+  background: var(--color-surface-table-header);
+}
+.jura-track__head--stack { height: auto; flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding: 4px var(--spacing-padding-component); }
+.jura-track__head-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-component); }
+/* 量程行：左 0 / 中 / 右 满量程，密度来自这一行 */
+.jura-track__scale {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 2px;
+  font-size: var(--fs-4xs); line-height: 12px;
+  color: var(--text-4); font-family: var(--font-latin);
+}
+.jura-track__band-label {
+  position: absolute; left: var(--spacing-padding-compact);
+  transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: var(--spacing-gap-field);
+  font-size: var(--fs-4xs); line-height: 12px; color: var(--text-3);
+  padding: 0 var(--spacing-gap-field);
+  background: var(--color-surface-card);
+  pointer-events: none;
+}
+.jura-track__band-label::before {
+  content: ""; width: 6px; height: 1px; background: var(--color-status-success-foreground); opacity: .6;
+}
+.jura-track__name { flex: 1 1 auto; min-width: 0; font-size: var(--fs-cap); font-weight: 600; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jura-track__unit { flex: none; font-size: var(--fs-2xs); color: var(--text-3); font-family: var(--font-latin); white-space: nowrap; }
+.jura-track__body { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.jura-track__svg { display: block; width: 100%; height: 100%; }
+.jura-track__grid line { stroke: var(--line-weak); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.jura-track__curve { fill: none; stroke: var(--brand); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.jura-track__curve--alt { stroke: var(--color-status-warning-fill-strong); stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.jura-track__area { fill: var(--brand); opacity: 0.12; }
+.jura-track__band { fill: var(--color-surface-selected); }
+/* 「未解释」的层段：只给空心虚线框，不给结论色（BR-037） */
+.jura-track__band--unknown { fill: none; stroke: var(--line-weak); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.jura-track__band-label { font-size: var(--fs-2xs); fill: var(--text-3); }
+.jura-track__cursor { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 2 3; }
+.jura-track--stale .jura-track__body { opacity: 0.45; }
+.jura-track--stale .jura-track__head { background: var(--color-surface-disabled); }
+.jura-track__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-padding-card);
+  text-align: center;
+  font-size: var(--fs-cap);
+  line-height: 1.5;
+  color: var(--text-3);
+  background: var(--color-surface-disabled);
+}
+
+/* 抽屉 JURA-35 · 右侧滑出，宽 480 / 600 两档 */
+.jura-drawer-mask[hidden], .jura-drawer[hidden] { display: none; }
+.jura-drawer-mask {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background: var(--color-overlay);
+  animation: jura-fade-in 120ms linear;
+}
+.jura-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-drawer);
+  width: 480px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-panel);
+  animation: jura-drawer-in 180ms ease-out;
+}
+.jura-drawer--md { width: 480px; }
+.jura-drawer--lg { width: 600px; }
+.jura-drawer__head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-card) var(--spacing-padding-section);
+  border-bottom: 1px solid var(--line-card);
+}
+.jura-drawer__title { margin: 0; font-size: var(--fs-card-t); font-weight: 600; color: var(--text-1); }
+.jura-drawer__meta { flex-wrap: wrap; align-items: center; gap: var(--spacing-gap-field); margin-top: var(--spacing-gap-field); font-size: var(--fs-cap); color: var(--text-3); }
+.jura-drawer__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--spacing-padding-section); }
+.jura-drawer__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-card) var(--spacing-padding-section);
+  border-top: 1px solid var(--line-card);
+}
+@keyframes jura-drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes jura-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* 时间线 JURA-36 · 竖排，节点 + 时间 + 人 + 动作 + 前后值 */
+.jura-timeline { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.jura-timeline__item { position: relative; padding: 0 0 var(--spacing-gap-section) var(--spacing-gap-page); }
+.jura-timeline__item:last-child { padding-bottom: 0; }
+.jura-timeline__item::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 14px;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-card);
+}
+.jura-timeline__item:last-child::before { display: none; }
+.jura-timeline__dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-tag);
+  background: var(--brand);
+}
+.jura-timeline__dot--muted { background: var(--color-surface-inactive); }
+.jura-timeline__row { display: flex; align-items: baseline; gap: var(--spacing-gap-component); flex-wrap: wrap; }
+.jura-timeline__time { font-size: var(--fs-cap); font-family: var(--font-latin); color: var(--text-3); }
+.jura-timeline__actor { font-size: var(--fs-cap); color: var(--text-1); font-weight: 500; }
+.jura-timeline__action { font-size: var(--fs-cap); color: var(--text-2); }
+.jura-timeline__diff { margin-top: var(--spacing-gap-field); font-size: var(--fs-2xs); color: var(--text-3); font-family: var(--font-latin); }
+.jura-timeline__note { margin-top: var(--spacing-gap-field); font-size: var(--fs-cap); line-height: 1.5; color: var(--text-2); }
+
+/* 筛选 chip：可按下切换（写 aria-pressed），选中态只改色不改尺寸 */
+.jura-chip--filter { display: inline-flex; align-items: center; gap: var(--spacing-gap-field); }
+.jura-chip--filter:hover { border-color: var(--color-border-selected); color: var(--brand); }
+.jura-chip--filter[aria-pressed="true"] { background: var(--color-surface-selected); border-color: var(--brand); color: var(--brand); font-weight: 500; }
+
+/* 筛选条 JURA-37 · 一行组合：搜索 + 下拉 + chips + 右侧动作 */
+.jura-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-gap-component); }
+.jura-filterbar__spacer { flex: 1 1 auto; }
+.jura-filterbar__group { display: flex; align-items: center; gap: var(--spacing-gap-component); flex-wrap: wrap; }
+.jura-filterbar__label { font-size: var(--fs-cap); color: var(--text-3); white-space: nowrap; }
+
+/* 通道配色（按业务含义取 --chart-N，见 §2.6） */
+.jura-track--c1 .jura-track__curve { stroke: var(--chart-1); }
+.jura-track--c1 .jura-track__area { fill: var(--chart-1); }
+.jura-track--c2 .jura-track__curve { stroke: var(--chart-2); }
+.jura-track--c2 .jura-track__area { fill: var(--chart-2); }
+.jura-track--c3 .jura-track__curve { stroke: var(--chart-3); }
+.jura-track--c3 .jura-track__area { fill: var(--chart-3); }
+.jura-track--c4 .jura-track__curve { stroke: var(--chart-4); }
+.jura-track--c4 .jura-track__area { fill: var(--chart-4); }
+.jura-track--c5 .jura-track__curve { stroke: var(--chart-5); }
+.jura-track--c5 .jura-track__area { fill: var(--chart-5); }
+.jura-track--c6 .jura-track__curve { stroke: var(--chart-6); }
+.jura-track--c6 .jura-track__area { fill: var(--chart-6); }
+.jura-track--c7 .jura-track__curve { stroke: var(--chart-7); }
+.jura-track--c7 .jura-track__area { fill: var(--chart-7); }
+.jura-track--c8 .jura-track__curve { stroke: var(--chart-8); }
+.jura-track--c8 .jura-track__area { fill: var(--chart-8); }
+
+/* 表单外框按字段角色取色，提示文字、选中值及按钮状态独立。 */
+:is(.jura-input, .jura-trigger, .jura-textarea) {
+  box-sizing: border-box;
+  background-color: var(--color-surface-input);
+  border-radius: var(--radius-input);
+}
+.jura-trigger.jura-trigger--sm { height: 32px; }
+.jura-input::placeholder, .jura-textarea::placeholder,
+.jura-search__input::placeholder, .jura-searchbox__input::placeholder,
+.jura-trigger .jura-trigger__value--placeholder,
+select.jura-input:has(option[value=""]:checked) { color: var(--text-4); opacity: 1; }
+select.jura-input option { color: var(--text-1); }
+:is(.jura-input, .jura-trigger, .jura-textarea):hover:enabled {
+  border-color: var(--color-border-focus);
+}
+:is(.jura-input, .jura-trigger, .jura-textarea):focus-visible {
+  outline: none; border-color: var(--color-border-focus); box-shadow: var(--shadow-focus);
+}
+:is(.jura-input, .jura-trigger, .jura-textarea)[aria-invalid="true"]:enabled {
+  border-color: var(--color-status-error);
+}
+:is(.jura-input, .jura-trigger, .jura-textarea):disabled {
+  background-color: var(--color-surface-disabled); color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.jura-trigger:disabled .jura-trigger__value { color: inherit; }
+.jura-select-field { display: grid; width: 100%; align-items: center; }
+.jura-select-field > * { grid-area: 1 / 1; }
+.jura-select-field select { appearance: none; padding-inline-end: var(--spacing-padding-page); }
+.jura-select-field > .jura-ico {
+  justify-self: end; pointer-events: none; margin-inline-end: var(--spacing-padding-input-horizontal);
+  width: 12px; height: 12px; color: var(--text-3);
+}
+:where(button, [role="button"], [role="tab"], [role="option"], summary,
+       [tabindex="0"], input[type="radio"], input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--color-border-focus); outline-offset: 2px;
+}
+[data-name-field] .jura-field-error { color: var(--color-status-error); }
+
+/* 常规组件状态。尺寸保留表单 / 工具条两档。 */
+.jura-filterbar .jura-select-field { width: auto; }
+.jura-input--sm { height: 32px; }
+.jura-collapse:not(.is-open) > .jura-collapse__body { display: none; }
+.jura-search:focus-within, .jura-searchbox:focus-within {
+  border-color: var(--color-border-focus); box-shadow: var(--shadow-focus);
+}
+button.jura-btn[aria-busy="true"], button.jura-btn:disabled:hover,
+button.jura-icon-btn:disabled:hover, .jura-switch:disabled, .jura-selectbtn:disabled {
+  background: var(--color-surface-disabled); color: var(--color-text-disabled); cursor: not-allowed;
+}
+button.jura-btn[aria-busy="true"] { cursor: progress; }
+button.jura-btn:enabled:active, .jura-icon-btn:enabled:active { outline: none; }
+.jura-drop[aria-invalid="true"] { border-color: var(--color-status-error); }
+.jura-trigger__value { min-width: 0; flex-shrink: 1; }
+.jura-select-field select[data-empty="true"] { color: var(--text-4); }
+.jura-select-field select option { color: var(--text-1); }
+.jura-select-field select:disabled { color: var(--color-text-disabled); }
+@media (prefers-reduced-motion: reduce) {
+  .jura-modal__box, .jura-modal__scrim, .jura-switch__knob, .jura-collapse__caret, .jura-drawer { transition: none; }
+}
+
+.jura-extra-box,.jura-extra-tree,.jura-extra-list,.jura-extra-file {
+  box-sizing:border-box; min-width:0; padding:var(--spacing-padding-component);
+  border:1px solid var(--color-border-default); border-radius:var(--radius-input);
+  color:var(--color-text-primary); background:var(--color-surface-card); font:inherit;
+}
+.jura-extra-box legend { color:var(--color-text-secondary); }
+.jura-extra-inline,.jura-extra-steps { display:flex; flex-wrap:wrap; align-items:center; gap:var(--spacing-gap-component); }
+.jura-extra-steps { list-style-position:inside; padding:0; }
+.jura-extra-steps [aria-current=step],.jura-extra-tree a,.jura-extra-inline a {color:var(--color-action-primary);}
+.jura-extra-tree details {padding-inline-start:var(--spacing-padding-component);}
+.jura-extra-tree summary {cursor:pointer;}
+.jura-extra-descriptions {display:grid;grid-template-columns:auto 1fr;gap:var(--spacing-gap-component);}
+.jura-extra-descriptions dt {color:var(--color-text-secondary);}
+.jura-extra-descriptions dd {margin:0;}
+.jura-extra-list,.jura-extra-file {background:var(--color-surface-input);}
+.jura-extra-box input,.jura-field progress,.jura-field input[type=range] {accent-color:var(--color-action-primary);}
+.jura-extra-box label {display:inline-flex;align-items:center;gap:var(--spacing-gap-component);margin-inline-end:var(--spacing-padding-component);}
+.jura-extra-box .jura-field {display:flex;align-items:stretch;}
+.jura-extra-skeleton {height:var(--spacing-padding-component);background:var(--color-surface-hover);border-radius:var(--radius-input);}
+.jura-extra-grid [hidden] {display:none;}
+.jura-extra-grid caption {text-align:start;font-weight:bold;}
+.jura-extra-grid th button {color:inherit;font:inherit;background:transparent;border:0;cursor:pointer;}
+.jura-extra-grid th[aria-sort=ascending] button::after {content:" ↑";}
+.jura-extra-grid th[aria-sort=descending] button::after {content:" ↓";}
+
+/* ===== 2026-12-08 控件焦点 / 选择态统一（模板管理页回归公共层） =====
+   规则：外框负责焦点，内层输入不再叠加第二个框；同等状态用同一变量。 */
+
+/* 带前后缀图标的搜索框：焦点画在外框上，输入区无边框、无外发光 */
+.jura-searchbox:focus-within,
+.jura-search:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px var(--color-surface-selected);
+}
+.jura-searchbox__input:focus,
+.jura-searchbox__input:focus-visible,
+.jura-search__input:focus,
+.jura-search__input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* 文本、多行、触发器、选择按钮、原生下拉：同一套边框 / 圆角 / 悬停 / 焦点 */
+:is(.jura-input, .jura-textarea, .jura-trigger, .jura-selectbtn, .jura-select-field select) {
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-input);
+  background-color: var(--surface-input);
+  color: var(--text-1);
+}
+:is(.jura-input, .jura-textarea, .jura-trigger, .jura-selectbtn, .jura-select-field select):hover:enabled {
+  border-color: var(--color-border-focus);
+}
+:is(.jura-input, .jura-textarea, .jura-trigger, .jura-selectbtn, .jura-select-field select):focus-visible {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px var(--color-surface-selected);
+}
+/* 展开态与焦点态同一描边，箭头翻转表示已打开 */
+.jura-trigger[aria-expanded="true"],
+.jura-selectbtn[aria-expanded="true"] {
+  border: 1px solid var(--color-border-focus);
+  box-shadow: 0 0 0 3px var(--color-surface-selected);
+}
+.jura-trigger[aria-expanded="true"] .jura-ico--pub-caret-down-solid,
+.jura-selectbtn[aria-expanded="true"] .jura-ico--pub-caret-down-solid {
+  transform: rotate(180deg);
+}
+.jura-trigger .jura-ico--pub-caret-down-solid,
+.jura-selectbtn .jura-ico--pub-caret-down-solid,
+.jura-select-field > .jura-ico {
+  width: 12px;
+  height: 12px;
+  color: var(--text-3);
+  transition: transform .12s ease;
+}
+/* 提示值（未选择）用提示文字色；真实取值用正文色 */
+.jura-select-field select,
+.jura-selectbtn,
+.jura-trigger__value {
+  color: var(--text-1);
+}
+.jura-select-field select:has(option[value=""]:checked),
+.jura-trigger__value--placeholder {
+  color: var(--text-4);
+}
+
+/* 表单：标签 + 必填星 + 控件 + 错误提示 作为一组 */
+.jura-form {
+  display: grid;
+  gap: var(--spacing-gap-card);
+}
+.jura-field {
+  gap: var(--spacing-gap-component);
+}
+.jura-field__label .jura-req,
+.jura-field .jura-req {
+  margin-left: var(--spacing-gap-field);
+}
+.jura-field-error {
+  margin-top: var(--spacing-gap-field);
+}
+
+/* ===== 管理列表数据表（JURA-17 结果表的列表变体，2026-12-08） =====
+   依据 MasterGo《JuraWorkSpace - V4.2》数据源表格（page 564:144075 / layer 179:32914）：
+   表头 52、行 52、单元格左右 20、分隔线 Border/Default、正文 Text/Secondary、
+   表头 Text/Tertiary，状态用 success 底色 pill。
+   用法：<table class="jura-table jura-table--data">，页面传 thead/tbody；
+   业务列（名称、类型等）由页面决定，这里只管高度、留白、分隔线、悬停与操作列。 */
+.jura-table--data {
+  table-layout: fixed;
+  background: var(--color-surface-card);
+}
+.jura-table--data th {
+  height: 52px;
+  padding: 0 var(--spacing-padding-section);
+  background: var(--color-surface-table-header);
+  border-bottom: 1px solid var(--color-border-default);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+  text-align: left;
+  white-space: nowrap;
+}
+.jura-table--data td {
+  height: 52px;
+  padding: 0 var(--spacing-padding-section);
+  border-bottom: 1px solid var(--color-border-default);
+  font-size: var(--fs-lg);       /* 定稿：正文 16，与 MG V4.2 数据源表格一致 */
+  color: var(--color-text-secondary);
+  vertical-align: middle;
+}
+.jura-table--data tbody tr { transition: background-color .12s ease; }
+.jura-table--data tbody tr:hover,
+.jura-table--data tbody tr:focus-within { background: var(--color-surface-hover); }
+.jura-table--data tbody tr:last-child td { border-bottom: 0; }
+.jura-table--data .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.jura-table--data .is-center { text-align: center; }
+.jura-table--data .jura-table__col-act { width: 88px; text-align: right; }
+.jura-table--data .jura-table__cell-strong { color: var(--color-text-primary); }
+.jura-table__act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-gap-field);
+}
+
+/* 带文件类型的首列（稿中数据源表格用法）：16×20 类型图 + 12 间距 + 名称 */
+.jura-table__cell-file {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-compact);
+  min-width: 0;
+}
+.jura-table__file-ico {
+  width: 16px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+}
+
+/* 状态 pill：success 底色 + 绿字，胶囊圆角（稿中「已引用」） */
+.jura-tag--pill {
+  height: 28px;
+  padding: 0 var(--spacing-padding-component);
+  border-radius: var(--radius-tag);
+  font-size: var(--fs-md);
+  font-weight: 400;
+}
+
+/* ===== 2026-12-08 表格卡片 / 业务类型标签 / 行内按钮悬停 ===== */
+
+/* 表格专用卡片：表格铺满，四周 0 内边距；普通内容卡片仍用 .jura-card 的默认内边距。
+   圆角裁切保证表头背景与卡片上/左/右内缘贴合，末行不再多出一圈白边。 */
+.jura-card--table {
+  padding: 0;
+  overflow: hidden;
+}
+.jura-card--table > table {
+  width: 100%;
+  margin: 0;
+}
+
+/* 业务类型标签：稳定键 → 配色。键写 data-biz，显示名可改。
+   试配（待设计确认）：日报蓝 / 报告紫 / 诊断青 / 研判橙；未知键回退中性标签。 */
+.jura-tag[data-biz="daily"] {
+  --tag-bg: var(--color-status-info-background);
+  --tag-fg: var(--color-action-primary);
+}
+.jura-tag[data-biz="report"] {
+  --tag-bg: color-mix(in srgb, var(--chart-4) 8%, var(--color-surface-card));
+  --tag-fg: var(--chart-4);
+}
+.jura-tag[data-biz="diagnosis"] {
+  --tag-bg: color-mix(in srgb, var(--chart-2) 8%, var(--color-surface-card));
+  --tag-fg: var(--chart-2);
+}
+.jura-tag[data-biz="judgment"] {
+  --tag-bg: var(--color-status-warning-background);
+  --tag-fg: var(--color-status-warning);
+}
+
+/* 行内操作按钮：悬停时在行悬停底色上再亮一层，并把中性图标切到品牌操作色 */
+.jura-table--data .jura-table__act .jura-icon-btn:hover,
+.jura-table--data .jura-table__act .jura-icon-btn:focus-visible {
+  background: var(--color-surface-selected);
+  color: var(--color-action-primary);
+}
+.jura-table--data .jura-table__act .jura-icon-btn:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+/* 危险操作沿用已有危险变体（当前模板页不含删除，保留给其他管理列表） */
+.jura-table--data .jura-table__act .jura-icon-btn--danger:hover,
+.jura-table--data .jura-table__act .jura-icon-btn--danger:focus-visible {
+  background: var(--color-status-error-background);
+  color: var(--color-status-error);
+}
+
+/* 表格卡片内的辅助件（表头说明 / 空态 / 计数）：表格页共用，页面只填内容 */
+.jura-table-card__caption {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.jura-table-card__empty {
+  padding: var(--spacing-padding-section) var(--spacing-padding-card);
+  text-align: center;
+}
+.jura-table-card__empty-title {
+  margin: 0 0 var(--spacing-gap-field);
+  font-size: var(--fs-md); font-weight: 600; color: var(--color-text-primary);
+}
+.jura-table-card__empty-desc {
+  margin: 0 0 var(--spacing-gap-card);
+  font-size: var(--fs-cap); color: var(--color-text-tertiary);
+}
+.jura-table-card__meta {
+  margin: var(--spacing-gap-compact) 0 0;
+  font-size: var(--fs-2xs); color: var(--color-text-tertiary);
+}
+
+/* ===== 2026-12-10 管理列表长表 / 错误态 / 多指标曲线（V0.3 收口） =====
+   来自单井预警 P-01 的已验证实现，抽成跨页规则：
+   - 长表：表体横向滚动 + 首列冻结 + 可见滚动提示；列宽由页面用 clamp() 控制
+   - 状态列：40px + 表头 ?（D003 取值未定义）
+   - 错误态：错误码 + 请求 ID + 复制
+   - 多指标曲线：1 主图 + 3 迷你，共享 x 轴与基准虚线
+   - 变化量条：固定量纲，超限满格并加 > */
+.jura-table-card__scroll {
+  position: relative;
+  overflow: auto;
+}
+.jura-table-card__scroll .jura-table--data th:first-child,
+.jura-table-card__scroll .jura-table--data td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--color-surface-card);
+}
+.jura-table-card__scroll .jura-table--data thead th:first-child {
+  z-index: 4;
+  background: var(--color-surface-table-header);
+}
+.jura-table-card__scroll .jura-table--data tbody tr:hover td:first-child {
+  background: var(--color-surface-hover);
+}
+.jura-table-card__scroll .jura-table--data tbody tr[aria-selected="true"] td:first-child {
+  background: var(--color-surface-selected);
+}
+.jura-scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--spacing-gap-component);
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 2px var(--spacing-padding-compact);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-tag);
+  background: var(--color-surface-floating);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-cap);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.jura-th-help {
+  width: 12px;
+  height: 12px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-tertiary);
+  line-height: 1;
+}
+.jura-table--data .jura-table__col-status {
+  width: 40px;
+  padding-left: var(--spacing-gap-field);
+  padding-right: 0;
+}
+.jura-state__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-gap-field);
+  margin-top: var(--spacing-padding-compact);
+  font-size: var(--fs-cap);
+  color: var(--color-text-tertiary);
+}
+.jura-state__meta b {
+  font-family: var(--font-latin);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.jura-notice__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-field);
+  margin-left: var(--spacing-gap-component);
+}
+.jura-chart-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-component);
+}
+.jura-chart__svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+  overflow: visible;
+}
+.jura-chart--main .jura-chart__svg { height: 140px; }
+.jura-chart__base {
+  stroke: var(--color-text-tertiary);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: .8;
+}
+.jura-delta__over {
+  position: absolute;
+  right: 1px;
+  top: -4px;
+  font-size: var(--fs-cap);
+  line-height: 1;
+  color: var(--color-text-secondary);
+}
+
+/* ===== 基础卡片 Card（MG 1410:67498 / 67508 / 68165 · 2026-12-10） =====
+   两档密度：compact（表单/图标卡）与 section（区块卡）；外部尺寸由页面定，组件只管内距。
+   参考值 → token：padding 16/24、gap 16/20、边框 1px --color-border-default、圆角 10 --radius-card。
+   无分隔线、无阴影；--clickable 才在 hover 出阴影。 */
+.jura-card--base {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.jura-card--compact {
+  --card-gap: var(--spacing-gap-card);
+  padding: var(--spacing-padding-card);
+  gap: var(--card-gap);
+}
+.jura-card--section {
+  --card-gap: var(--spacing-padding-section);
+  padding: var(--spacing-padding-container);
+  gap: var(--card-gap);
+}
+.jura-card--base .jura-card__head {
+  flex: none;
+  padding: 0;
+  border-bottom: 0;
+  align-items: center;
+  min-height: 0;
+}
+.jura-card__lead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  min-width: 0;
+}
+.jura-card__icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-component);
+  background: var(--color-surface-iconbackground);
+  color: var(--color-action-primary);
+}
+.jura-card__icon:not(:has(*)) { display: none; }
+/* 有描述：图标和文字块顶对齐；无描述：图标与标题垂直居中 */
+.jura-card__head:has(.jura-card__icon) { align-items: center; }
+.jura-card__head:has(.jura-card__icon) .jura-card__lead { align-items: center; }
+.jura-card__head:has(.jura-card__desc:not(:empty)) { align-items: flex-start; }
+.jura-card__head:has(.jura-card__desc:not(:empty)) .jura-card__lead { align-items: flex-start; }
+.jura-card--section .jura-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-component);
+}
+/* 有描述时图标用 40，跟标题+描述的整体高度接近；无描述时保持 32 */
+.jura-card__head:has(.jura-card__desc:not(:empty)) .jura-card__icon {
+  width: 40px;
+  height: 40px;
+}
+.jura-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-field);
+  min-width: 0;
+}
+.jura-card__title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.375;
+  color: var(--color-text-primary);
+}
+.jura-card__desc {
+  margin: 0;
+  font-size: var(--fs-2xs);
+  line-height: 1.4;
+  color: var(--color-text-tertiary);
+}
+.jura-card__desc:empty { display: none; }
+.jura-card__meta {
+  flex: none;
+  align-self: flex-start;
+  font-size: var(--fs-cap);
+  line-height: 1.5;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+.jura-card--base .jura-card__body { min-width: 0; }
+.jura-card__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-gap-compact);
+  /* footer 与 body 带动作时 12；抵消卡片 gap 的 16/20 */
+  margin-top: calc(var(--spacing-gap-compact) - var(--card-gap));
+}
+.jura-card__foot-note {
+  font-size: var(--fs-cap);
+  color: var(--color-text-tertiary);
+}
+/* 只有文字时加 --meta：间距 8、左对齐、不占动作行高度 */
+.jura-card__foot--meta {
+  justify-content: flex-start;
+  margin-top: calc(var(--spacing-gap-component) - var(--card-gap));
+}
+.jura-card__foot .jura-btn--text { font-size: var(--fs-2xs); }
+.jura-card__foot:not(:has(*)) { display: none; }
+/* 可点击卡：保持扁平，hover 只加深边框，不加阴影 */
+.jura-card--clickable { cursor: pointer; transition: border-color 150ms cubic-bezier(.4,0,.2,1); }
+.jura-card--clickable:hover { border-color: var(--color-border-strong); }
+.jura-card--clickable:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+/* 空态 compact：用于卡片内/区块内，不占整页 */
+.jura-empty--compact { min-height: 180px; justify-content: center; text-align: center; }
+.jura-empty--compact .jura-empty__info {
+  width: auto;
+  max-width: 340px;
+  align-self: center;
+  margin-top: 0;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+}
+.jura-empty--compact .jura-empty__head { align-items: center; gap: var(--spacing-gap-field); }
+.jura-empty--compact .jura-empty__title { font-size: var(--fs-lg); }
+.jura-empty--compact .jura-empty__desc { margin-bottom: 0; font-size: var(--fs-2xs); }
+
+/* ===== 轻提示 Toast（2026-12-10 中立化） ===== */
+.jura-toast-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-component);
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+}
+.jura-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-compact) var(--spacing-padding-card);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  font-size: var(--fs-cap);
+  line-height: 20px;
+  border-radius: var(--radius-input);
+  box-shadow: var(--shadow-pop);
+  animation: jura-toast-in .18s ease-out;
+  pointer-events: auto;
+}
+.jura-toast__icon { width: 16px; height: 16px; flex: none; display: grid; place-items: center; }
+.jura-toast__icon .jura-ico { width: 16px; height: 16px; }
+.jura-toast--success .jura-toast__icon { color: var(--color-status-success-foreground); }
+.jura-toast--info .jura-toast__icon { color: var(--color-action-primary); }
+.jura-toast--warning .jura-toast__icon { color: var(--color-status-warning-foreground); }
+.jura-toast--error .jura-toast__icon { color: var(--color-status-error-foreground); }
+.jura-toast--neutral .jura-toast__icon { color: var(--color-text-tertiary); }
+.jura-toast__action {
+  margin-left: var(--spacing-gap-field);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-action-primary);
+  font-size: var(--fs-cap);
+  text-decoration: none;
+  cursor: pointer;
+}
+@keyframes jura-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.jura-toast--inline { position: static; animation: none; }

@@ -1,0 +1,56 @@
+{
+  "_comment": "已有资源资料的可选补充模板，供 export_feature_map_xlsx.py --meta 使用。无清单时直接用 Markdown 的业务口径条目。各数组按实际材料填写。",
+  "schema": "feature-resource-map-meta/v1",
+  "module": "<module-slug>",
+  "version": "V1.0",
+  "date": "YYYYMMDD",
+  "platform": {
+    "version_id": "<平台清单版本 id>",
+    "version_label": "<如 V20.1.0.u>",
+    "exported_at": "<YYYY-MM-DD HH:MM>",
+    "record_count": 0,
+    "node_count": 0
+  },
+  "resources": [
+    {
+      "id": "RES-01",
+      "node": "<平台业务节点名；平台只到节点层时照写，不要编 PT 名>",
+      "pt": "<材料中的 PT 名；无则留空>",
+      "status": "已存在",
+      "note": "<字段缺口或口径差异>"
+    },
+    {
+      "id": "RES-02",
+      "node": "<部分可用的节点>",
+      "pt": "<PT 名>",
+      "status": "部分可用",
+      "gap_fields": ["<缺口字段 1>", "<缺口字段 2>"],
+      "fallback": "<降级方案>"
+    }
+  ],
+  "extra_resources": [
+    {
+      "id": "RES-EX-01",
+      "node": "<平台无对应节点>",
+      "pt": "<缺失>",
+      "status": "缺失",
+      "expected": "<材料明确缺失的资源及所需数据>"
+    }
+  ],
+  "functions": [
+    {
+      "id": "FR-001",
+      "reuse": null,
+      "none": null,
+      "expected": null,
+      "note": "<none 取值：true / gate / ui；reuse 取值：上游 FR 编号>"
+    },
+    {
+      "id": "FR-002",
+      "reuse": "FR-001",
+      "none": null,
+      "expected": null,
+      "note": "复用上游结果，不单独取数"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!-- 模板 page-market · 市场型页面（我的智能体 / 未来的能力市场）
+     结构：页头(ws-mhead) + 收藏架 + 双栏推荐 + 左筛选右分组网格
+     模块开关：data-modules="fav recs all"
+       fav  我的收藏（横排 4 卡 + 更多）
+       recs 为你推荐 / 最近上新（两栏并列）
+       all  全部（左分类筛选 180 + 右分组网格）
+     用法：页面 @include 本文件并填 @fill fav / recs / all；槽位内容用 @fill 紧贴着写，中间不留空行
+     依据：MG《JuraWorkSpace - V4.2》02-00 Agent Marketplace（1132:416062），1920 下内容列 1160 居中 -->
+<div class="pm" data-modules="{{modules}}">
+  <header class="ws-mhead">
+    <div class="ws-mhead__bg" aria-hidden="true"></div>
+    <div class="ws-mhead__text">
+      <!-- @slot head -->
+    </div>
+  </header>
+
+  <div class="pm__mtools">
+    <!-- @slot tools -->
+  </div>
+
+  <div class="pm__body">
+    <section class="pm__section" data-mod="fav">
+      <div class="pm__sec-head">
+        <!-- @slot favHead -->
+        <button class="pm__more" type="button">更多 <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-caret-right-solid" aria-hidden="true"></span></button>
+      </div>
+      <div class="pm__fav-grid">
+        <!-- @slot fav -->
+      </div>
+    </section>
+
+    <section class="pm__section" data-mod="recs">
+      <div class="pm__recs">
+        <!-- @slot recs -->
+      </div>
+    </section>
+
+    <section class="pm__section" data-mod="all">
+      <div class="pm__sec-head">
+        <!-- @slot allHead -->
+        <label class="pm__search">
+          <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-search-outline" aria-hidden="true"></span>
+          <input type="search" placeholder="搜索智能体、领域标签" aria-label="搜索智能体" />
+        </label>
+      </div>
+      <div class="pm__all">
+        <aside class="pm__filter">
+          <!-- @slot filter -->
+        </aside>
+        <div class="pm__groups">
+          <!-- @slot all -->
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

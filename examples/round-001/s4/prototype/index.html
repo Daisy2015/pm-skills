@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>压裂参数优选 · 原型入口</title>
+<link rel="stylesheet" href="../assets/theme/tokens.css">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/theme/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">压</div>
+      <div>
+        <div class="brand-name">压裂参数优选</div>
+        <div class="brand-sub">FRACTURING PARAMETER OPTIMIZATION</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="sim-badge on-dark"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-main" style="max-width:1080px">
+  <div class="page-head">
+    <div>
+      <div class="breadcrumb">原型入口</div>
+      <h1>压裂参数优选</h1>
+      <div class="desc">依据邻井压裂施工参数与压后效果，为新开井优选压裂参数；全流程纯前端原型，数据为演示用模拟数据。</div>
+    </div>
+    <span class="sim-badge"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+  </div>
+
+  <div class="alert alert-warn mb16">
+    <span class="alert-icon">!</span>
+    <span>本原型为高保真交互原型：数据服务、方案持久化存储与导出格式仍待平台确认；演示数据不代表真实业务结论。</span>
+  </div>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">演示流程<span class="sub">按 1 → 4 顺序体验完整流程；页面间通过顶部导航与页面按钮跳转</span></div>
+    </div>
+    <div class="card-body">
+      <div class="demo-steps">
+        <a class="demo-step" href="P-01-home.html">
+          <span class="demo-num">1</span>
+          <div>
+            <div class="demo-title">优选工作台首页</div>
+            <div class="demo-desc">查看流程入口、当前新井与关键口径说明。</div>
+          </div>
+          <span class="demo-go">进入 →</span>
+        </a>
+        <a class="demo-step" href="P-02-neighbor-compare.html">
+          <span class="demo-num">2</span>
+          <div>
+            <div class="demo-title">邻井匹配与对比</div>
+            <div class="demo-desc">按井距、完钻时间窗、井型筛选；勾选至少 3 口可评分邻井。</div>
+          </div>
+          <span class="demo-go">进入 →</span>
+        </a>
+        <a class="demo-step" href="P-03-recommendation.html">
+          <span class="demo-num">3</span>
+          <div>
+            <div class="demo-title">参数推荐</div>
+            <div class="demo-desc">设置效果权重与样本量，查看邻井排名、参数推荐值区间与推荐依据。</div>
+          </div>
+          <span class="demo-go">进入 →</span>
+        </a>
+        <a class="demo-step" href="P-04-plan.html">
+          <span class="demo-num">4</span>
+          <div>
+            <div class="demo-title">优选方案</div>
+            <div class="demo-desc">采纳或调整参数、填写调整原因，保存草稿、确认只读、导出 CSV 与重新优选。</div>
+          </div>
+          <span class="demo-go">进入 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">说明与限制</div>
+    </div>
+    <div class="card-body">
+      <ul class="plain-list">
+        <li>演示新井：永页1-12HF（模拟）；邻井、效果与施工参数均为模拟数据，与真实井位无关。</li>
+        <li>页面间状态保存在浏览器 localStorage；刷新后保留已保存方案，未保存编辑不保留。</li>
+        <li>本机存储不可用时保存会失败；平台取数、方案保存与导出格式待接入。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  压裂参数优选原型 · 模拟数据 · 平台待接入<span class="sep">|</span>版本 v0.1 · 2026-12-16
+</footer>
+</body>
+</html>

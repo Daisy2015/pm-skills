@@ -1,0 +1,73 @@
+/* fonts.css — 由 assets/fonts/build_fonts_css.py 生成，勿手改 */
+/* local() 优先：装了正版字体就用系统的，没装退回随包文件 */
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Alibaba PuHuiTi 3.0 Regular"),
+       local("Alibaba PuHuiTi 3.0"),
+       url("puHuiTi3/AlibabaPuHuiTi-3-55-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local("Alibaba PuHuiTi 3.0 Medium"),
+       local("Alibaba PuHuiTi 3.0"),
+       url("puHuiTi3/AlibabaPuHuiTi-3-65-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local("Alibaba PuHuiTi 3.0 SemiBold"),
+       local("Alibaba PuHuiTi 3.0"),
+       url("puHuiTi3/AlibabaPuHuiTi-3-75-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Alibaba PuHuiTi 3.0 Bold"),
+       local("Alibaba PuHuiTi 3.0"),
+       url("puHuiTi3/AlibabaPuHuiTi-3-85-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Inter Variable"),
+       local("Inter"),
+       url("inter/inter-var.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("IBM Plex Mono Regular"),
+       local("IBM Plex Mono"),
+       url("plexMono/plexMono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local("IBM Plex Mono Medium"),
+       local("IBM Plex Mono"),
+       url("plexMono/plexMono-500.woff2") format("woff2");
+}
+

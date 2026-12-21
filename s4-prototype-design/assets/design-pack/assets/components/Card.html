@@ -1,0 +1,23 @@
+<!-- @defaults {"title":"卡片标题","description":"","meta":""} -->
+<!-- 基础卡片 Card · 依据 MG 1410:67498 / 67508 / 68165
+     密度：compact（padding 16 / gap 16 / 图标 32）| section（padding 24 / gap 20 / 图标 40）
+     头部：可选图标 + 标题 + 可选描述；右侧可选计数/操作
+     规则：无分隔线；无阴影；红色 * 只在必填时由调用方加；可点击卡加 --clickable 才在 hover 出阴影；compact 不用 footer，footer 只给 section -->
+<section class="jura-card jura-card--base jura-card--compact">
+  <header class="jura-card__head">
+    <div class="jura-card__lead">
+      <span class="jura-card__icon" aria-hidden="true"><!-- @slot icon --></span>
+      <div class="jura-card__heading">
+        <h2 class="jura-card__title">{{title}}</h2>
+        <p class="jura-card__desc">{{description}}</p>
+      </div>
+    </div>
+    <div class="jura-card__meta">{{meta}}</div>
+  </header>
+  <div class="jura-card__body">
+<!-- @slot -->
+  </div>
+  <footer class="jura-card__foot">
+<!-- @slot foot -->
+  </footer>
+</section>

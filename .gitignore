@@ -1,0 +1,11 @@
+# 临时与测试产物
+.tmp-*/
+.tmp/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db

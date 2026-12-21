@@ -1,0 +1,25 @@
+<!-- @defaults {"well":"","typeIcon":"","typeName":"","level":"严重","conf":"","confTone":"high","snap":"","fType":"","fConclusion":"","fConf":"","fEvidence":"","fCounter":"","fImpact":"","fNext":"","fVersion":""} -->
+<!-- JURA-27 ConclusionCard · 单井结论卡（header + 八字段）
+     由 06-diagnose / 07-judge 共用；「凭什么」表由页面自己写在 <article> 内 -->
+<header class="jura-card__head">
+  <div class="jura-card__lead">
+    <h2 class="jura-card__well">{{well}}</h2>
+    <span class="jura-type jura-type--danger"><span class="jura-ico jura-ico--mask {{typeIcon}}"></span>{{typeName}}</span>
+    <span class="jura-lvlchip jura-lvlchip--severe">{{level}}</span>
+  </div>
+  <div class="jura-card__meta">
+    <span class="jura-card__conf jura-card__conf--{{confTone}}">{{conf}}</span>
+    <span class="jura-card__snap">快照 {{snap}}</span>
+  </div>
+</header>
+
+<div class="jura-card__fields">
+  <div class="jura-card__field"><dt>类型</dt><dd>{{fType}}</dd></div>
+  <div class="jura-card__field jura-card__field--wide"><dt>结论</dt><dd>{{fConclusion}}</dd></div>
+  <div class="jura-card__field"><dt>置信度</dt><dd>{{fConf}}</dd></div>
+  <div class="jura-card__field"><dt>支持证据</dt><dd>{{fEvidence}}</dd></div>
+  <div class="jura-card__field"><dt>反证</dt><dd>{{fCounter}}</dd></div>
+  <div class="jura-card__field"><dt>影响面</dt><dd>{{fImpact}}</dd></div>
+  <div class="jura-card__field jura-card__field--wide"><dt>建议下一步</dt><dd>{{fNext}}</dd></div>
+  <div class="jura-card__field jura-card__field--full"><dt>版本与人工状态</dt><dd>{{fVersion}}</dd></div>
+</div>

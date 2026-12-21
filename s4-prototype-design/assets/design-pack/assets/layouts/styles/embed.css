@@ -1,0 +1,20 @@
+/* 智能体内容页：样式全部限定在 .ws-embed 内，避免嵌入宿主时泄漏全局样式 */
+.ws-embed {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+}
+.ws-embed__inner {
+  width: 100%;
+  padding: var(--spacing-padding-page);
+  box-sizing: border-box;
+}
+.ws-embed__head { display: block; }
+.ws-embed__body { display: block; margin-top: var(--spacing-gap-section); }
+.ws-embed__foot { display: block; margin-top: var(--spacing-gap-section); }
+.ws-embed__head:empty,
+.ws-embed__body:empty,
+.ws-embed__foot:empty { display: none; }

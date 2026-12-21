@@ -1,0 +1,168 @@
+<!-- WS-39 智能助手（业务内容）
+     MG 源：AI Assistant 组件集 179:23327 六个变体 → 六个场景
+       default 179:23029 · FullScreen 1135:122038 · other 179:31797（报告上下文）
+       文档问答a 564:250410 · 文档问答b 564:253467 · 对话 179:23213 · 智能搜索 771:61821
+     外壳（头/输入区/收起页签）来自公共组件 JURA-33 AiPanel.html，这里只提供业务场景。 -->
+<!-- @include ../../components/AiPanel.html -->
+<!-- @fill scenes -->
+
+
+    <!-- ① 欢迎（default） -->
+    <section class="jura-ai__scene" data-scene="welcome">
+      <div class="jura-ai__hero">
+        <img class="jura-ai__hero-art" src="assets/mascot/home-mascot.gif" alt="" width="122" height="150" />
+        <p class="jura-ai__hero-title">您好，我是<em>智能助手</em></p>
+        <p class="jura-ai__hero-desc">可以随时向我提问，或者点击下方推荐问题后开始流。我会协助您自动调整、优化中间的智能体运行任务。</p>
+      </div>
+      <div class="jura-ai__sect">
+        <div class="jura-ai__sect-head">
+          <span class="jura-ai__sect-title">
+            <span class="jura-ico jura-ico--mask jura-ico--pub-mode-ai-outline jura-ai__bulb" aria-hidden="true"></span>你可能想问
+          </span>
+          <button class="jura-ai__iconbtn jura-ai__iconbtn--sm" type="button" data-ai="refresh" aria-label="换一批" data-tip="换一批">
+            <span class="jura-ico jura-ico--mask jura-ico--pub-refresh-outline" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button class="jura-ai__ask" type="button" data-ai="ask">按业务对象汇总测井复查解释成果表记录数<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+        <button class="jura-ai__ask" type="button" data-ai="ask">当前空间有哪些测井解释成果数据值得关注？<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+        <button class="jura-ai__ask" type="button" data-ai="ask">统计 PTM3-AP-1 的测井曲线与解释成果情况<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+      </div>
+    </section>
+
+    <!-- ② 报告上下文（other） -->
+    <section class="jura-ai__scene" data-scene="context" hidden>
+      <div class="jura-ai__intro">
+        <span class="jura-ai__eyebrow">JURA AI · REPORT COPILOT</span>
+        <p class="jura-ai__intro-title">你好，我已进入当前报告</p>
+        <p class="jura-ai__intro-desc">我可以结合资源、章节和证据链，协助你分析与续写。</p>
+      </div>
+      <div class="jura-ai__sect">
+        <div class="jura-ai__sect-head">
+          <span class="jura-ai__sect-title">当前上下文</span>
+          <span class="jura-ai__sect-meta">随报告同步</span>
+        </div>
+        <dl class="jura-ai__ctx">
+          <div class="jura-ai__ctx-row"><dt>当前文档</dt><dd>北海油田 4 区块综合评价报告</dd></div>
+          <div class="jura-ai__ctx-row"><dt>当前对象</dt><dd>锦州 25-1 南区块</dd></div>
+          <div class="jura-ai__ctx-row"><dt>当前模板</dt><dd>多井综合评价报告</dd></div>
+          <div class="jura-ai__ctx-row"><dt>当前章节</dt><dd>3. 产量动态与递减规律分析</dd></div>
+        </dl>
+      </div>
+      <div class="jura-ai__sect">
+        <div class="jura-ai__sect-head">
+          <span class="jura-ai__sect-title">推荐问题</span>
+          <span class="jura-ai__sect-meta">基于当前章节</span>
+        </div>
+        <button class="jura-ai__ask" type="button" data-ai="ask">提炼当前章节的核心结论<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+        <button class="jura-ai__ask" type="button" data-ai="ask">检查当前章节引用证据是否完整<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+        <button class="jura-ai__ask" type="button" data-ai="ask">续写生成下一段分析内容<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+      </div>
+    </section>
+
+    <!-- ③ 文档问答（收起，文档问答a） -->
+    <section class="jura-ai__scene" data-scene="qa" hidden>
+      <div class="jura-ai__sect">
+        <div class="jura-ai__sect-head">
+          <span class="jura-ai__sect-title">推荐问题</span>
+          <span class="jura-ai__sect-meta">基于当前章节</span>
+        </div>
+        <button class="jura-ai__ask" type="button" data-ai="ask">提炼当前章节的核心结论<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+        <button class="jura-ai__ask" type="button" data-ai="ask">检查当前章节引用证据是否完整<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+        <button class="jura-ai__ask" type="button" data-ai="ask">续写生成下一段分析内容<span class="jura-ai__ask-arrow" aria-hidden="true">›</span></button>
+      </div>
+      <div class="jura-ai__q"><p>合同中关于付款条款的具体约定是什么？</p><time>10:28</time></div>
+      <article class="jura-ai__ans">
+        <header class="jura-ai__ans-head">
+          <span class="jura-ai__ans-who">智能助手 · 已完成回答</span>
+          <span class="jura-ai__ans-ref">3 处引用</span>
+        </header>
+        <div class="jura-ai__ans-body">
+          <p>根据《原油采购合同》第 4 章“付款条件”的约定，付款相关条款如下：</p>
+          <p>1. 付款方式：采用电汇方式支付；</p>
+          <p>2. 付款期限：买方应在收到卖方提交的符合合同约定的发票后 30 个工作日内完成付款；</p>
+          <p>3. 结算币种：采用美元（USD）结算。</p>
+        </div>
+        <button class="jura-ai__refs-toggle" type="button" data-ai="scene" data-scene="qaopen">
+          <span class="jura-ico jura-ico--mask jura-ico--pub-file-text-outline" aria-hidden="true"></span>引用来源（3）<span class="jura-ai__ask-arrow" aria-hidden="true">›</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- ④ 文档问答（展开，文档问答b） -->
+    <section class="jura-ai__scene" data-scene="qaopen" hidden>
+      <div class="jura-ai__q"><p>合同中关于付款条款的具体约定是什么？</p><time>10:28</time></div>
+      <article class="jura-ai__ans">
+        <header class="jura-ai__ans-head">
+          <span class="jura-ai__ans-who">智能助手 · 已完成回答</span>
+          <span class="jura-ai__ans-ref">3 处引用</span>
+        </header>
+        <div class="jura-ai__ans-body">
+          <p>根据《原油采购合同》第 4 章“付款条件”的约定，付款相关条款如下：</p>
+          <p>1. 付款方式：采用电汇方式支付；</p>
+          <p>2. 付款期限：买方应在收到卖方提交的符合合同约定的发票后 30 个工作日内完成付款；</p>
+          <p>3. 结算币种：采用美元（USD）结算。</p>
+        </div>
+        <div class="jura-ai__src">
+          <p class="jura-ai__src-label">引用来源</p>
+          <div class="jura-ai__src-tabs">
+            <button class="jura-ai__src-tab is-active" type="button">1 付款方式</button>
+            <button class="jura-ai__src-tab" type="button">2 付款期限</button>
+            <button class="jura-ai__src-tab" type="button">3 结算币种</button>
+          </div>
+          <div class="jura-ai__src-card">
+            <p class="jura-ai__src-title">4.1 付款方式<span class="jura-ai__src-no">来源 1 / 3</span></p>
+            <p class="jura-ai__src-path">原油采购合同.docx / 第 4 章 付款条件 / 4.1 付款方式：</p>
+            <p class="jura-ai__src-quote"><span class="jura-ai__src-tag">原文摘录</span>（1）本合同项下的货款采用电汇方式支付。</p>
+          </div>
+        </div>
+        <footer class="jura-ai__ans-foot">
+          <button class="jura-ai__linkbtn" type="button">查看全文</button>
+          <button class="jura-ai__linkbtn" type="button">定位原文 <span aria-hidden="true">→</span></button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- ⑤ 多轮对话（对话） -->
+    <section class="jura-ai__scene" data-scene="chat" hidden>
+      <div class="jura-ai__q"><p>生成本周生产运行简报</p><time>10:28</time></div>
+      <article class="jura-ai__ans">
+        <header class="jura-ai__ans-head"><span class="jura-ai__ans-who">本周生产运行简报已生成</span></header>
+        <p class="jura-ai__ans-sum">本周（2024 年 4 月 10 日–4 月 16 日）生产运行简报已生成，全区整体生产稳中有升，日产达成率超计划 2.5%。</p>
+        <div class="jura-ai__file">
+          <span class="jura-ai__file-ico" aria-hidden="true">W</span>
+          <span class="jura-ai__file-meta"><b>本周生产运行简报_20240416.docx</b><em>1.4 MB</em></span>
+          <span class="jura-ai__file-acts"><button class="jura-ai__linkbtn" type="button">预览</button><button class="jura-ai__linkbtn" type="button">下载</button></span>
+        </div>
+      </article>
+      <div class="jura-ai__q"><p>优化当前钻井方案并补充针对性的技术措施</p><time>10:28</time></div>
+      <article class="jura-ai__ans">
+        <header class="jura-ai__ans-head"><span class="jura-ai__ans-who">方案优化建议已生成</span></header>
+        <p class="jura-ai__ans-sum">核心优化内容</p>
+        <ol class="jura-ai__checks">
+          <li>钻井液密度优化<em>密度窗口调整为 1.15–1.25 g/cm³</em></li>
+          <li>防漏失技术措施<em>新增随钻堵漏与随钻封堵组合</em></li>
+          <li>井壁稳定性提升<em>优化套管程序与钻井液性能</em></li>
+        </ol>
+        <footer class="jura-ai__ans-foot">
+          <button class="jura-ai__linkbtn" type="button">查看优化内容</button>
+          <button class="jura-ai__linkbtn" type="button">引用到报告</button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- ⑥ 智能搜索（分析推理） -->
+    <section class="jura-ai__scene" data-scene="search" hidden>
+      <div class="jura-ai__q"><p>对比顺北 11 井与邻井产能与压力差异，并生成 ECharts 可视化图表。</p><time>10:28</time></div>
+      <article class="jura-ai__ans">
+        <header class="jura-ai__ans-head"><span class="jura-ai__ans-who">分析与推理过程</span><span class="jura-ai__ans-ref">3 处引用</span></header>
+        <div class="jura-ai__ans-body">
+          <p>· 数据检索与对象范围关联：检索井包括顺北 11 井、顺北 5 井、顺北 7 井、顺北 1-1 井、顺北 1-2 井在奥陶系一间房组测试数据。</p>
+          <p>· 多维参数比对计算：顺北 11 井测试日产原油 218.6t、天然气 8.52 万 m³、油压 36.8MPa。相较顺北 5 井（186.4t/d）、顺北 7 井（152.0t/d），顺北 11 井日产油高出 17.3%–43.8%，地层压力保持度在区内处于领先水平。</p>
+          <p>· 构造控藏机制提炼：一号走滑断裂带主断裂扭段控制的优质溶蚀缝洞体为顺北 11 井提供了高导流通道与充足弹性溶解气驱能量。</p>
+        </div>
+        <button class="jura-ai__refs-toggle" type="button" data-ai="ask">
+          <span class="jura-ico jura-ico--mask jura-ico--pub-book-outline" aria-hidden="true"></span>生成本周生产运行简报<span class="jura-ai__ask-arrow" aria-hidden="true">›</span>
+        </button>
+      </article>
+    </section>
+<!-- @endfill -->

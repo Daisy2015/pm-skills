@@ -1,0 +1,50 @@
+<!-- JURA-33 智能助手面板（AiPanel）
+     MG 源：AI Assistant 组件集 179:23327（390×980 / FullScreen 1848×980）
+     职责：只做「外壳 + 交互入口 + 输入区」，业务场景由调用方通过 @fill scenes 传入。
+     状态：closed（只剩悬浮球）/ open（默认全屏铺满，z-index 最高）/ narrow（390）
+     交互：左侧收起页签（同对象范围）→ 收起为悬浮球；头部全屏键 → 全屏 / 390 切换。 -->
+<div class="jura-ai-layer" id="jura-ai-layer" hidden></div>
+<aside class="jura-ai" id="jura-ai" hidden role="dialog" aria-label="智能助手" aria-modal="true">
+  <button class="jura-ai__tab" type="button" data-ai="close" aria-label="收起智能助手" data-tip="收起">
+    <span class="jura-ai__tab-arrow" aria-hidden="true"></span>
+  </button>
+
+  <header class="jura-ai__head">
+    <span class="jura-ai__title">智能助手</span>
+    <span class="jura-ai__acts">
+      <button class="jura-ai__iconbtn" type="button" data-ai="new" aria-label="新建对话" data-tip="新建对话">
+        <span class="jura-ico jura-ico--mask jura-ico--pub-plus-outline" aria-hidden="true"></span>
+      </button>
+      <button class="jura-ai__iconbtn" type="button" data-ai="refresh" aria-label="刷新推荐" data-tip="换一批推荐">
+        <span class="jura-ico jura-ico--mask jura-ico--pub-refresh-outline" aria-hidden="true"></span>
+      </button>
+      <button class="jura-ai__iconbtn" type="button" data-ai="expand" aria-label="切换宽度" aria-pressed="true" data-tip="全屏 / 侧栏">
+        <span class="jura-ico jura-ico--mask jura-ico--pub-fullscreen-outline" aria-hidden="true"></span>
+      </button>
+      <button class="jura-ai__iconbtn" type="button" data-ai="close" aria-label="关闭" data-tip="关闭（Esc）">
+        <span class="jura-ico jura-ico--mask jura-ico--pub-close-outline" aria-hidden="true"></span>
+      </button>
+    </span>
+  </header>
+
+  <div class="jura-ai__body" id="jura-ai-body"><!-- @slot scenes --></div>
+
+  <p class="jura-ai__disclaimer">AI 生成内容仅供参考</p>
+
+  <form class="jura-ai__composer" id="jura-ai-compose">
+    <textarea class="jura-ai__input" id="jura-ai-input" rows="1" placeholder="输入问题，可用/唤起技能..." aria-label="向智能助手提问"></textarea>
+    <span class="jura-ai__composer-bar">
+      <button class="jura-ai__iconbtn" type="button" aria-label="添加附件" data-tip="添加附件">
+        <span class="jura-ico jura-ico--mask jura-ico--pub-plus-outline" aria-hidden="true"></span>
+      </button>
+      <span class="jura-ai__composer-right">
+        <button class="jura-ai__iconbtn" type="button" aria-label="语音输入" data-tip="语音输入">
+          <span class="jura-ico jura-ico--mask jura-ico--pub-audio-outline" aria-hidden="true"></span>
+        </button>
+        <button class="jura-ai__send" type="submit" aria-label="发送" data-tip="发送">
+          <span class="jura-ico jura-ico--mask jura-ico--pub-send-solid jura-ico--16" aria-hidden="true"></span>
+        </button>
+      </span>
+    </span>
+  </form>
+</aside>

@@ -1,0 +1,27 @@
+<!-- @defaults {"id":"jura-dialog","title":"对话框标题","desc":"","size":"md","closeLabel":"关闭","boxAttrs":""} -->
+<!-- 公共组件 JURA-10 Dialog · 对话框（结构 + 状态 + 行为齐备）
+     行为由 scripts/ui.js 的 initDialogs() 提供：
+       · 触发：页面上任意元素加 data-dialog-open="<id>"
+       · 关闭：Esc / 点遮罩 / 点 .jura-modal__close / 点 [data-dialog-close]
+       · 打开后焦点进入对话框，关闭后焦点回到触发元素；打开期间背景不滚动
+     插槽：body（正文）、foot（底部按钮组，右对齐） -->
+<div class="jura-modal jura-modal--{{size}}" id="{{id}}" role="dialog" aria-modal="true" aria-labelledby="jura-dialog-title-{{id}}" hidden>
+  <div class="jura-modal__scrim" data-dialog-close aria-hidden="true"></div>
+  <div class="jura-modal__box" tabindex="-1" {{boxAttrs}}>
+    <header class="jura-modal__head">
+      <div class="jura-modal__headtext">
+        <h2 class="jura-modal__title" id="jura-dialog-title-{{id}}">{{title}}</h2>
+        <p class="jura-modal__desc">{{desc}}</p>
+      </div>
+      <button class="jura-modal__close" type="button" data-dialog-close aria-label="{{closeLabel}}">
+        <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-close-outline" aria-hidden="true"></span>
+      </button>
+    </header>
+    <div class="jura-modal__body">
+      <!-- @slot body -->
+    </div>
+    <footer class="jura-modal__foot">
+      <!-- @slot foot -->
+    </footer>
+  </div>
+</div>

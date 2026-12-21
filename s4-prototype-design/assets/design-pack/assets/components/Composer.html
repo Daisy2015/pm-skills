@@ -1,0 +1,74 @@
+<!-- 输入主操作区 Composer · variant=home|chat -->
+<!-- @frag home -->
+<!-- WS-C02 输入主操作区 -->
+<div class="ws-composer-wrap">
+  <div class="ws-composer">
+    <div class="ws-composer__field">
+      <textarea class="ws-composer__input" id="composer-input" rows="2"
+        placeholder="输入问题，可用/唤起技能..."></textarea>
+      <div class="ws-composer__tools">
+        <div class="ws-composer__add" id="btn-add" title="添加附件">
+          <span class="jura-ico jura-ico--mask jura-ico--pub-plus-outline" role="img" aria-label="添加附件"></span>
+        </div>
+        <div class="ws-composer__agent-chip" id="composer-agent" hidden title="已选智能体">
+          <svg class="jura-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/><path d="M9 11h4"/></svg>
+          <span id="composer-agent-name">智能问数</span>
+          <span class="jura-ico jura-ico--mask jura-ico--pub-close-outline ws-composer__agent-close" id="composer-agent-close" role="img" aria-label="取消选择"></span>
+        </div>
+        <div class="ws-composer__tools-right">
+          <span class="jura-ico ws-composer__mic" role="img" aria-label="语音输入"></span>
+          <button class="ws-composer__send" id="btn-send" title="发送" aria-label="发送">
+            <span class="jura-ico ws-send__glyph" aria-hidden="true" data-icon-label="发送"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ws-composer__bar">
+      <button class="ws-chip" data-chip="选择空间">
+        <svg class="jura-ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
+        选择空间
+      </button>
+      <button class="ws-chip" data-chip="选择智能体" id="chip-pick-agent">
+        <svg class="jura-ico" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/></svg>
+        选择智能体
+      </button>
+      <button class="ws-chip ws-chip--filled" data-chip="智能问数" id="chip-agent-now" hidden>
+        <svg class="jura-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/><path d="M9 11h4"/></svg>
+        智能问数
+      </button>
+      <button class="ws-chip" data-chip="选择成果">
+        <svg class="jura-ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+        选择成果
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- @frag chat -->
+<div class="ws-chat__composer">
+  <div class="ws-composer">
+    <textarea class="ws-composer__input" id="chat-input" rows="1" placeholder="输入问题，可用/唤起技能..."></textarea>
+    <div class="ws-composer__pills">
+      <button class="ws-pill">
+        <svg class="jura-ico" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 11v5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-5"/></svg>
+        资源
+      </button>
+      <button class="ws-pill">
+        <svg class="jura-ico" viewBox="0 0 24 24"><path d="M15 6l3 3-8 8H7v-3z"/><path d="M5 20h14"/></svg>
+        附件
+      </button>
+      <button class="ws-pill">
+        <svg class="jura-ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+        技能
+      </button>
+    </div>
+    <div class="ws-composer__tools">
+      <div class="ws-composer__tools-right">
+        <span class="jura-ico ws-composer__mic" role="img" aria-label="语音输入"></span>
+        <button class="ws-composer__send" id="chat-send" title="发送" aria-label="发送">
+          <span class="jura-ico ws-send__glyph" aria-hidden="true" data-icon-label="发送"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

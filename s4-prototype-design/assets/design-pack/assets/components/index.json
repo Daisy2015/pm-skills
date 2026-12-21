@@ -1,0 +1,191 @@
+{
+ "schema": "jura-s4-components/1",
+ "note": "生成页面时实际会引用的组件片段与变体索引。片段在 assets/components/ 与 product/；样式在 styles/；交互脚本在 scripts/。文件名不使用 PW 编号。",
+ "fragments": [
+  "AiPanel.html",
+  "AppSidebar.html",
+  "Avatar.html",
+  "Card.html",
+  "Composer.html",
+  "ConclusionCard.html",
+  "Controls.html",
+  "Dialog.html",
+  "Dropdown.html",
+  "EmptyState.html",
+  "EvidencePanel.html",
+  "Field.html",
+  "FilterBar.html",
+  "ListItem.html",
+  "ModeCard.html",
+  "NavItem.html",
+  "Notice.html",
+  "Pagination.html",
+  "ResGroup.html",
+  "SearchBox.html",
+  "Select.html",
+  "Switch.html",
+  "Tabs.html",
+  "Toast.html",
+  "Worklist.html",
+  "WsDetail.html",
+  "product/AiAssistant.html",
+  "product/AnswerCard.html",
+  "product/CapabilitySection.html",
+  "product/ChatBar.html",
+  "product/ContextMenu.html",
+  "product/HeroBlock.html",
+  "product/MessageBubble.html",
+  "product/ProductSidebar.html",
+  "product/StatusBar.html"
+ ],
+ "variants": [
+  {
+   "variant": "number",
+   "name": "数字输入",
+   "template": "assets/components/Controls.html",
+   "usage": "配置上下界和步长，提交前检查原生 validity。"
+  },
+  {
+   "variant": "password",
+   "name": "密码输入",
+   "template": "assets/components/Controls.html",
+   "usage": "输入值保留；按按钮切换明文和掩码。"
+  },
+  {
+   "variant": "date",
+   "name": "日期",
+   "template": "assets/components/Controls.html",
+   "usage": "原生日历与键盘录入，以 value 读取 ISO 日期。"
+  },
+  {
+   "variant": "time",
+   "name": "时间",
+   "template": "assets/components/Controls.html",
+   "usage": "使用本地时间输入，无时区换算。"
+  },
+  {
+   "variant": "range",
+   "name": "日期范围",
+   "template": "assets/components/Controls.html",
+   "usage": "结束早于开始时给出可见错误并阻止原生表单提交。"
+  },
+  {
+   "variant": "suggest",
+   "name": "可输入建议项",
+   "template": "assets/components/Controls.html",
+   "usage": "传唯一 id 和 option 插槽，允许自由输入；严格枚举用 FormSelect。"
+  },
+  {
+   "variant": "multi",
+   "name": "多选列表",
+   "template": "assets/components/Controls.html",
+   "usage": "传 option；表单用 FormData.getAll 取值。小组选项优先用复选组。"
+  },
+  {
+   "variant": "checks",
+   "name": "复选组",
+   "template": "assets/components/Controls.html",
+   "usage": "插槽传 label + 原生 input type=checkbox，同组同名并给真实 value。"
+  },
+  {
+   "variant": "radios",
+   "name": "单选组",
+   "template": "assets/components/Controls.html",
+   "usage": "插槽传 label + 原生 input type=radio，同组同名并给真实 value。"
+  },
+  {
+   "variant": "search-select",
+   "name": "可搜索单选",
+   "template": "assets/components/Controls.html",
+   "usage": "键入筛选，点选或键盘选择；无匹配有提示，清除查询可恢复。"
+  },
+  {
+   "variant": "file",
+   "name": "通用文件选择",
+   "template": "assets/components/Controls.html",
+   "usage": "调用方指定文件类型、大小与提交处理。Word 专用拖放沿用 Field.html。"
+  },
+  {
+   "variant": "breadcrumb",
+   "name": "面包屑",
+   "template": "assets/components/Controls.html",
+   "usage": "传父级真实链接和 aria-current=\"page\" 的当前页标签。"
+  },
+  {
+   "variant": "steps",
+   "name": "步骤条",
+   "template": "assets/components/Controls.html",
+   "usage": "传 li，当前一步标 aria-current=\"step\"。由业务确认成功后推进。"
+  },
+  {
+   "variant": "tree",
+   "name": "树形目录",
+   "template": "assets/components/Controls.html",
+   "usage": "用嵌套 details/summary 表示分支、a 表示叶子；原生键盘展开，保留真实路由。"
+  },
+  {
+   "variant": "progress",
+   "name": "进度条",
+   "template": "assets/components/Controls.html",
+   "usage": "由任务进度更新 value。"
+  },
+  {
+   "variant": "loading",
+   "name": "加载与骨架",
+   "template": "assets/components/Controls.html",
+   "usage": "仅挂载在加载中；完成后用内容、空态或错误替换。"
+  },
+  {
+   "variant": "error",
+   "name": "错误与重试",
+   "template": "assets/components/Controls.html",
+   "usage": "业务监听 retry 事件重新执行请求，成功后移除错误状态。"
+  },
+  {
+   "variant": "denied",
+   "name": "无权限状态",
+   "template": "assets/components/Controls.html",
+   "usage": "传可访问的返回路由，权限由业务系统判断。"
+  },
+  {
+   "variant": "details",
+   "name": "详情键值列表",
+   "template": "assets/components/Controls.html",
+   "usage": "插槽传 dt/dd，供详情页与审核摘要共用。"
+  },
+  {
+   "variant": "table",
+   "name": "可排序分页表",
+   "template": "assets/components/Controls.html",
+   "usage": "插槽传 thead/tbody；表头 button[data-sort] 开启排序。数字字段写 data-sort=\"number\"。适合本地已加载数据。"
+  },
+  {
+   "variant": "slider",
+   "name": "滑动数值",
+   "template": "assets/components/Controls.html",
+   "usage": "方向键细调，同步显示数值。精确数字录入用 number。"
+  },
+  {
+   "variant": "cascade",
+   "name": "二级级联选择",
+   "template": "assets/components/Controls.html",
+   "usage": "传带 label 的 optgroup；上级变更后下级重新选取，仅提交当前组的值。"
+  },
+  {
+   "variant": "tags",
+   "name": "可编辑标签",
+   "template": "assets/components/Controls.html",
+   "usage": "输入后回车或添加；重复值提示，移除后焦点回输入框。表单同名隐藏字段保存所有值。"
+  }
+ ],
+ "styleOrder": [
+  "components.css",
+  "jura.components.css",
+  "ui.css",
+  "chat.css"
+ ],
+ "scriptOrder": [
+  "ui.js",
+  "controls.js"
+ ]
+}

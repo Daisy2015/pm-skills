@@ -1,0 +1,206 @@
+{
+ "112:7647": {
+  "name": "Color/Surface/Header",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8341"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "412:13574"
+    }
+   }
+  ]
+ },
+ "112:7651": {
+  "name": "Color/Surface/Container",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8344"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "81:8344"
+    }
+   }
+  ]
+ },
+ "112:7652": {
+  "name": "Color/Surface/Card",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8344"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "81:8344"
+    }
+   }
+  ]
+ },
+ "112:7661": {
+  "name": "Color/Text/Secondary",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8351"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "81:8351"
+    }
+   }
+  ]
+ },
+ "112:7663": {
+  "name": "Color/Text/Inverse",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8344"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "81:8344"
+    }
+   }
+  ]
+ },
+ "112:7665": {
+  "name": "Color/Text/Link",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8341"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "412:13574"
+    }
+   }
+  ]
+ },
+ "112:7668": {
+  "name": "Color/Icon/Secondary",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8351"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "81:8351"
+    }
+   }
+  ]
+ },
+ "112:7672": {
+  "name": "Color/Icon/Accent",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8341"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "412:13574"
+    }
+   }
+  ]
+ },
+ "112:7675": {
+  "name": "Color/Border/Subtle",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "106:7682"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "106:7682"
+    }
+   }
+  ]
+ },
+ "112:7679": {
+  "name": "Color/Action/Primary",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8341"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "412:13574"
+    }
+   }
+  ]
+ },
+ "112:7684": {
+  "name": "Color/Status/Error/Foreground",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "106:7715"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "106:7715"
+    }
+   }
+  ]
+ },
+ "112:7685": {
+  "name": "Color/Status/Info/Foreground",
+  "mode": [
+   {
+    "name": "Workspace",
+    "value": {
+     "reference": "81:8341"
+    }
+   },
+   {
+    "name": "Red",
+    "value": {
+     "reference": "412:13588"
+    }
+   }
+  ]
+ }
+}

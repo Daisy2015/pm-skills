@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>参数推荐 · 压裂参数优选</title>
+<!--
+page-spec
+page: P-03
+name: 参数推荐
+functions: FR-003
+task: 设置效果指标权重与推荐样本量，对已选邻井评分并生成压裂参数推荐值与推荐区间
+entry: 由 P-02 下一步或顶部导航进入；返回 P-02，下一步进入 P-04
+roles: 压裂工程师
+capabilities: 未核，仅模拟
+states: 无已选邻井、有效样本不足 3 口、权重非法、未生成、已生成、已生成后条件变更重算
+scenarios: SD-03
+questions: Q02、Q04、Q08
+route: /recommendation
+-->
+<link rel="stylesheet" href="../assets/theme/tokens.css">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/theme/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">压</div>
+      <div>
+        <div class="brand-name">压裂参数优选</div>
+        <div class="brand-sub">FRACTURING PARAMETER OPTIMIZATION</div>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="P-01-home.html">工作台</a>
+      <a href="P-02-neighbor-compare.html">邻井匹配</a>
+      <a href="P-03-recommendation.html">参数推荐</a>
+      <a href="P-04-plan.html">优选方案</a>
+    </nav>
+    <div class="header-meta">
+      <span class="header-well">当前新井：永页1-12HF</span>
+      <span class="sim-badge on-dark"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-main" data-page="/recommendation">
+  <div class="page-head" data-region="标题与已选摘要" data-no-data="true" data-no-data-reason="页面标题与已选邻井摘要，无独立数据项">
+    <div>
+      <div class="breadcrumb"><a href="P-02-neighbor-compare.html">邻井匹配</a> / 参数推荐</div>
+      <h1>参数推荐</h1>
+      <div class="desc" id="selectedSummary">尚未选择邻井</div>
+    </div>
+    <span class="sim-badge"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+  </div>
+
+  <div class="stepper" aria-label="流程步骤">
+    <div class="step done"><span class="step-num">1</span><span class="step-label">新井确认</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step done"><span class="step-num">2</span><span class="step-label">邻井匹配</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step active"><span class="step-num">3</span><span class="step-label">参数推荐</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step"><span class="step-num">4</span><span class="step-label">方案确认</span></div>
+  </div>
+
+  <div class="alert alert-warn mb16 hidden" id="noSelectionCard" role="status">
+    <span class="alert-icon">!</span>
+    <span>尚未选择邻井，请先完成邻井匹配。<a href="P-02-neighbor-compare.html" style="font-weight:500">前往邻井匹配 →</a></span>
+  </div>
+  <div class="alert alert-error mb16 hidden" id="lowSelectionCard" role="alert">
+    <span class="alert-icon">!</span>
+    <span>有效邻井不足 3 口，无法生成推荐。<a href="P-02-neighbor-compare.html" style="font-weight:500">返回调整邻井 →</a></span>
+  </div>
+
+  <div class="workbench">
+    <div class="side-stack">
+      <section class="card" data-region="参数设置区" data-df="DF-006">
+        <div class="card-header">
+          <div class="card-title">参数设置<span class="sub">效果指标权重与推荐样本量</span></div>
+        </div>
+        <div class="card-body">
+          <div class="form-help mb8">三项效果指标权重（%），范围 0–100、步长 5；合计不为 100 时按比例归一化。</div>
+          <div class="weight-row">
+            <label for="wInitial">初期日产油</label>
+            <input class="form-control" id="wInitial" type="number" min="0" max="100" step="5" value="40" data-op="调整初期日产油权重">
+          </div>
+          <div class="weight-row">
+            <label for="wCum">90天累计产油</label>
+            <input class="form-control" id="wCum" type="number" min="0" max="100" step="5" value="35" data-op="调整90天累计产油权重">
+          </div>
+          <div class="weight-row">
+            <label for="wStable">稳产期日产油</label>
+            <input class="form-control" id="wStable" type="number" min="0" max="100" step="5" value="25" data-op="调整稳产期日产油权重">
+          </div>
+          <div class="alert alert-info mt8" id="weightSumHint">权重合计 100%</div>
+          <div class="form-error mt8" id="weightError" role="alert" aria-live="polite"></div>
+          <div class="form-field mt8">
+            <span class="form-label">推荐样本量 <span class="hint">取效果得分前 N 名邻井</span></span>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="topN" value="3" checked data-op="选择Top3"> Top 3</label>
+              <label class="radio-pill"><input type="radio" name="topN" value="5" data-op="选择Top5"> Top 5</label>
+            </div>
+          </div>
+          <div class="btn-row mt16">
+            <button type="button" class="btn btn-primary" id="generateBtn" data-op="生成推荐">生成推荐</button>
+            <button type="button" class="btn btn-ghost" id="resetWeightsBtn" data-op="恢复默认权重">恢复默认权重</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card" id="placeholderCard" data-no-data="true" data-no-data-reason="尚未生成推荐时的操作引导，无业务数据">
+        <div class="card-body">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">◎</div>
+            <h3>尚未生成推荐结果</h3>
+            <p>确认左侧效果指标权重与推荐样本量后，点击「生成推荐」，系统将基于已选邻井的效果得分与施工参数计算 8 项压裂参数的推荐值与推荐区间。</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="resultArea" class="hidden">
+        <section class="card" data-region="样本摘要" data-df="DF-007,DF-011,DF-012,DF-023,DF-024">
+          <div class="card-header">
+            <div class="card-title">样本摘要<span class="sub">仅「可评分」邻井计入有效样本</span></div>
+            <span class="tag tag-blue" id="resultTime">—</span>
+          </div>
+          <div class="card-body">
+            <div class="rec-summary">
+              <div class="rec-kpi"><div class="k-label">有效样本数</div><div class="k-value"><span id="effCount">0</span><small>口</small></div></div>
+              <div class="rec-kpi"><div class="k-label">样本充分性</div><div class="k-value" id="sufficiency">—</div></div>
+              <div class="rec-kpi"><div class="k-label">推荐样本量</div><div class="k-value">Top <span id="topNLabel">3</span></div></div>
+              <div class="rec-kpi"><div class="k-label">入选邻井数</div><div class="k-value"><span id="selectedNeighborCount">0</span><small>口</small></div></div>
+            </div>
+            <div class="mt12">
+              <div class="form-label mb8">入选邻井与得分权重</div>
+              <div class="selected-tags" id="selectedTags"></div>
+            </div>
+            <div class="form-help mt12">有效样本少于 3 口为「不足」，3–5 口为「一般」，6 口及以上为「充分」；推荐依据与区间口径见下方说明。</div>
+          </div>
+        </section>
+
+        <section class="card" data-region="邻井排名表" data-df="DF-009,DF-010,DF-034">
+          <div class="card-header">
+            <div class="card-title">邻井排名<span class="sub">效果得分降序；同分按井距、井号升序</span></div>
+          </div>
+          <div class="card-body flush">
+            <div class="table-wrap">
+              <table class="data-table compact">
+                <thead>
+                  <tr><th style="width:70px">排名</th><th>邻井井号</th><th class="num">井距 <span class="unit">km</span></th><th class="num">效果得分</th><th>评分资格</th></tr>
+                </thead>
+                <tbody id="rankingBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" data-region="参数推荐表" data-df="DF-013,DF-014,DF-015,DF-016,DF-017,DF-018,DF-019,DF-020,DF-021,DF-022">
+          <div class="card-header">
+            <div class="card-title">参数推荐<span class="sub">入选邻井按得分权重加权，区间为入选邻井最小值至最大值</span></div>
+            <span class="sim-badge"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+          </div>
+          <div class="card-body flush">
+            <div class="table-wrap">
+              <table class="data-table rec-table">
+                <thead>
+                  <tr><th>参数</th><th class="num">推荐值</th><th class="num">推荐区间</th><th>单位</th><th>说明</th></tr>
+                </thead>
+                <tbody id="recBody"></tbody>
+              </table>
+            </div>
+            <div class="card-foot" style="border-top:1px solid #edf2f8">
+              <span class="form-help">推荐值四舍五入至参数精度：段数/簇数/总液量/总砂量为整数，其余保留 1 位小数；权重合计不为 100% 时按比例归一化。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" data-region="推荐依据" data-df="DF-032">
+          <div class="card-header"><div class="card-title">推荐依据</div></div>
+          <div class="card-body">
+            <div class="basis-text" id="basisText"></div>
+            <div class="form-help mt8">缺数不评分邻井不参与得分与排名，也不列入推荐依据；数值仅用于演示，不代表平台实测结果。</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-actions mt16" data-region="底部操作" data-no-data="true" data-no-data-reason="页面导航与下一步操作，无业务数据">
+    <div class="left">
+      <button type="button" class="btn" id="prevBtn" data-op="上一步：调整邻井">← 上一步：调整邻井</button>
+    </div>
+    <div class="right">
+      <span class="hint" id="nextHint">生成有效推荐后可形成方案</span>
+      <button type="button" class="btn btn-primary" id="nextBtn" data-op="下一步：形成方案" disabled>下一步：形成方案 →</button>
+    </div>
+  </div>
+</main>
+
+<footer class="app-footer">
+  压裂参数优选原型 · 模拟数据 · 平台待接入<span class="sep">|</span>权重默认值、推荐样本量候选值待平台确认<span class="sep">|</span>演示入口：<a href="index.html">原型首页</a>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var state = PFStore.loadState();
+  var el = function (id) { return document.getElementById(id); };
+  var wInputs = { initialOil: el('wInitial'), cumOil: el('wCum'), stableOil: el('wStable') };
+  var topRadios = document.querySelectorAll('input[name="topN"]');
+
+  function effectiveSelection() {
+    var sel = Array.isArray(state.selection) ? state.selection : [];
+    return PF.getSelected(sel).filter(PF.isScorable);
+  }
+
+  function readWeights() {
+    return {
+      initialOil: wInputs.initialOil.value,
+      cumOil: wInputs.cumOil.value,
+      stableOil: wInputs.stableOil.value
+    };
+  }
+
+  function fillSettings() {
+    var w = state.weights || PF.DEFAULT_WEIGHTS;
+    wInputs.initialOil.value = w.initialOil === undefined ? 40 : w.initialOil;
+    wInputs.cumOil.value = w.cumOil === undefined ? 35 : w.cumOil;
+    wInputs.stableOil.value = w.stableOil === undefined ? 25 : w.stableOil;
+    var n = Number(state.topN) === 5 ? 5 : 3;
+    Array.prototype.forEach.call(topRadios, function (r) { r.checked = Number(r.value) === n; });
+  }
+
+  function updateWeightHint() {
+    var v = PF.validateWeights(readWeights());
+    var hint = el('weightSumHint');
+    el('weightError').textContent = '';
+    if (!v.ok) {
+      if (v.message === '权重合计不能为 0') {
+        hint.className = 'alert alert-error mt8';
+        hint.textContent = '权重合计不能为 0';
+        el('weightError').textContent = '权重合计不能为 0';
+      } else {
+        hint.className = 'alert alert-warn mt8';
+        hint.textContent = '权重需为 0–100 的数值';
+        el('weightError').textContent = '权重需为 0–100 的数值';
+      }
+      return { ok: false, message: v.message };
+    }
+    if (v.sum === 100) {
+      hint.className = 'alert alert-info mt8';
+      hint.textContent = '权重合计 100%';
+    } else {
+      hint.className = 'alert alert-info mt8';
+      hint.textContent = '权重合计 ' + v.sum + '%，将按比例归一化';
+    }
+    return { ok: true };
+  }
+
+  function showError(message) {
+    el('weightError').textContent = message || '';
+  }
+
+  function renderSummary() {
+    var selCount = Array.isArray(state.selection) ? state.selection.length : 0;
+    var eff = effectiveSelection();
+    el('selectedSummary').textContent = selCount === 0
+      ? '尚未选择邻井'
+      : '当前新井：永页1-12HF · 已选邻井 ' + selCount + ' 口 · 可评分 ' + eff.length + ' 口';
+    el('noSelectionCard').classList.toggle('hidden', selCount !== 0);
+    el('lowSelectionCard').classList.toggle('hidden', !(selCount > 0 && eff.length < 3));
+    el('generateBtn').disabled = !(selCount > 0 && eff.length >= 3);
+  }
+
+  function renderResults() {
+    var result = state.result;
+    var show = !!result;
+    el('resultArea').classList.toggle('hidden', !show);
+    el('placeholderCard').classList.toggle('hidden', show);
+    el('nextBtn').disabled = !(show && state.recValid);
+    el('nextHint').textContent = (show && state.recValid) ? '已生成有效推荐，可继续形成方案' : '生成有效推荐后可形成方案';
+    if (!show) return;
+
+    el('resultTime').textContent = '生成时间 ' + result.generatedAt;
+    el('effCount').textContent = result.effectiveSampleCount;
+    el('sufficiency').textContent = result.sampleSufficiency;
+    el('topNLabel').textContent = result.topN;
+    el('selectedNeighborCount').textContent = result.selectedNeighbors.length;
+
+    var tagsHtml = '';
+    var shareMap = {};
+    (result.weightShares || []).forEach(function (s) { shareMap[s.wellId] = s.share; });
+    result.selectedNeighbors.forEach(function (id) {
+      var pct = (shareMap[id] || 0) * 100;
+      tagsHtml += '<span class="tag tag-blue">' + PFUI.escapeHtml(id) + ' · 得分权重 ' + pct.toFixed(1) + '%</span>';
+    });
+    el('selectedTags').innerHTML = tagsHtml;
+
+    var rankHtml = '';
+    result.ranking.forEach(function (r) {
+      rankHtml += '<tr><td>' + r.rank + '</td><td class="well-cell">' + PFUI.escapeHtml(r.wellId) + '</td>' +
+        '<td class="num">' + PF.fmt(r.distanceKm, 1) + '</td>' +
+        '<td class="num"><strong>' + PF.fmt(r.score, 1) + '</strong></td>' +
+        '<td><span class="tag tag-green tag-dot">可评分</span></td></tr>';
+    });
+    el('rankingBody').innerHTML = rankHtml;
+
+    var recHtml = '';
+    PF.PARAM_META.forEach(function (p) {
+      var r = result.recommendations[p.key];
+      var val, range;
+      if (r && r.available) {
+        val = '<span class="rec-value">' + PF.fmt(r.value, p.digits) + '</span>';
+        range = '<span class="rec-range">' + PF.fmt(r.min, p.digits) + ' ~ ' + PF.fmt(r.max, p.digits) + '</span>';
+      } else {
+        val = '<span class="tag tag-red">缺数，未生成推荐</span>';
+        range = '—';
+      }
+      recHtml += '<tr><td>' + p.name + '</td><td class="num">' + val + '</td>' +
+        '<td class="num">' + range + '</td><td>' + p.unit + '</td>' +
+        '<td class="muted">' + (r && r.available ? '入选邻井得分加权；区间取最小–最大' : '该参数在入选邻井中存在缺数') + '</td></tr>';
+    });
+    el('recBody').innerHTML = recHtml;
+    el('basisText').textContent = result.basis;
+  }
+
+  function tryRecompute(fromUserAction) {
+    var wv = updateWeightHint();
+    // 持久化当前输入（即使非法也保留输入，便于用户继续修改）
+    state.weights = readWeights();
+    state.topN = Number((document.querySelector('input[name="topN"]:checked') || {}).value || 3);
+    if (!wv.ok) {
+      state.recValid = false;
+      PFStore.saveState(state);
+      renderResults();
+      return false;
+    }
+    if (!Array.isArray(state.selection) || state.selection.length === 0) {
+      state.recValid = false;
+      PFStore.saveState(state);
+      renderResults();
+      return false;
+    }
+    var eff = effectiveSelection();
+    if (eff.length < 3) {
+      state.recValid = false;
+      PFStore.saveState(state);
+      renderResults();
+      return false;
+    }
+    var out = PF.compute(state.selection, readWeights(), state.topN);
+    if (!out.ok) {
+      showError(out.message);
+      state.recValid = false;
+      PFStore.saveState(state);
+      renderResults();
+      return false;
+    }
+    state.result = out.result;
+    state.recValid = true;
+    state.currentPlan = null;
+    state.weights = { initialOil: Number(readWeights().initialOil), cumOil: Number(readWeights().cumOil), stableOil: Number(readWeights().stableOil) };
+    PFStore.saveState(state);
+    renderResults();
+    if (fromUserAction) PFUI.toast('推荐已更新', 'success');
+    return true;
+  }
+
+  fillSettings();
+  renderSummary();
+  renderResults();
+  updateWeightHint();
+
+  // 首次进入且已有结果时，若权重字段状态有效则允许继续；结果本身不自动重算
+  if (state.result) {
+    var check = PF.validateWeights(readWeights());
+    var effNow = effectiveSelection();
+    state.recValid = !!check.ok && effNow.length >= 3;
+    PFStore.saveState(state);
+    renderResults();
+  }
+
+  el('generateBtn').addEventListener('click', function () {
+    state = PFStore.loadState();
+    var v = updateWeightHint();
+    state.weights = readWeights();
+    state.topN = Number((document.querySelector('input[name="topN"]:checked') || {}).value || 3);
+    if (!v.ok) { showError(v.message || '权重不合法'); return; }
+    var eff = effectiveSelection();
+    if (eff.length < 3) { showError('有效邻井不足 3 口，无法生成推荐'); renderSummary(); return; }
+    var out = PF.compute(state.selection, readWeights(), state.topN);
+    if (!out.ok) { showError(out.message); return; }
+    state.result = out.result;
+    state.recValid = true;
+    state.currentPlan = null;
+    state.weights = { initialOil: Number(readWeights().initialOil), cumOil: Number(readWeights().cumOil), stableOil: Number(readWeights().stableOil) };
+    PFStore.saveState(state);
+    showError('');
+    renderSummary();
+    renderResults();
+    PFUI.toast('推荐已生成', 'success');
+  });
+
+  Object.keys(wInputs).forEach(function (k) {
+    wInputs[k].addEventListener('input', function () {
+      state = PFStore.loadState();
+      if (state.result) {
+        tryRecompute(false);
+        renderSummary();
+      } else {
+        updateWeightHint();
+        state.weights = readWeights();
+        PFStore.saveState(state);
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(topRadios, function (r) {
+    r.addEventListener('change', function () {
+      state = PFStore.loadState();
+      state.topN = Number(r.value);
+      PFStore.saveState(state);
+      if (state.result) {
+        tryRecompute(false);
+        renderSummary();
+      }
+    });
+  });
+
+  el('resetWeightsBtn').addEventListener('click', function () {
+    state = PFStore.loadState();
+    wInputs.initialOil.value = PF.DEFAULT_WEIGHTS.initialOil;
+    wInputs.cumOil.value = PF.DEFAULT_WEIGHTS.cumOil;
+    wInputs.stableOil.value = PF.DEFAULT_WEIGHTS.stableOil;
+    state.weights = PF.clone(PF.DEFAULT_WEIGHTS);
+    PFStore.saveState(state);
+    if (state.result) { tryRecompute(false); }
+    else { updateWeightHint(); }
+    renderSummary();
+    PFUI.toast('已恢复默认权重 40 / 35 / 25', 'success');
+  });
+
+  el('prevBtn').addEventListener('click', function () {
+    window.location.href = 'P-02-neighbor-compare.html';
+  });
+
+  el('nextBtn').addEventListener('click', function () {
+    state = PFStore.loadState();
+    if (!state.result || !state.recValid) { PFUI.toast('请先生成有效推荐', 'error'); return; }
+    var result = state.result;
+    var current = state.currentPlan;
+    if (!current || !current.recommendation || current.recommendation.resultId !== result.resultId) {
+      state.currentPlan = {
+        planId: '',
+        planName: '永页1-12HF 压裂参数优选方案',
+        status: '草稿',
+        adoptedValues: PF.defaultAdoptedValues(result),
+        adjustReason: '',
+        recommendation: PF.clone(result),
+        savedAt: null,
+        confirmedAt: null
+      };
+    }
+    PFStore.saveState(state);
+    window.location.href = 'P-04-plan.html';
+  });
+})();
+</script>
+</body>
+</html>

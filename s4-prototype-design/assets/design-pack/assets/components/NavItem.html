@@ -1,0 +1,10 @@
+<!-- @defaults {"href":"#","icon":"history","label":"导航项","badge":"","active":"","nav":"","current":"","tip":"","route":"","iconFill":""} -->
+<a class="jura-nav__item{{active}}" href="{{href}}"{{route}}{{nav}}{{current}} data-tip="{{label}}" data-tip-when="collapsed">
+  <span class="jura-nav__indicator" aria-hidden="true"></span>
+  <span class="jura-nav__ico" aria-hidden="true">
+    <span class="jura-ico jura-ico--mask jura-nav__icon jura-ico--{{icon}}"></span>
+    <span class="jura-nav__icon-fill">{{iconFill}}</span>
+  </span>
+  <span class="jura-nav__label">{{label}}</span>
+  {{badge}}
+</a>

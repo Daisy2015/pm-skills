@@ -1,0 +1,26 @@
+<!-- @defaults {"placeholder":"搜索井号或井名","actionLabel":"重置","highLabel":"严重","mediumLabel":"中等","pendingLabel":"待确认","doneLabel":"已确认"} -->
+<!-- 筛选条 JURA-37 · 左侧条件 + 中间占位 + 右侧重置；一行控件同档 32 -->
+<div class="jura-filterbar">
+  <div class="jura-filterbar__group">
+    <label class="jura-search">
+      <span class="jura-ico jura-ico--mask jura-ico--pub-search-outline" aria-hidden="true"></span>
+      <input class="jura-search__input" type="search" placeholder="{{placeholder}}" aria-label="{{placeholder}}" />
+    </label>
+    <label class="jura-select-field">
+      <select aria-label="等级" class="jura-input jura-input--sm">
+        <option>全部等级</option><option>{{highLabel}}</option><option>{{mediumLabel}}</option>
+      </select>
+      <span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid" aria-hidden="true"></span>
+    </label>
+    <label class="jura-select-field">
+      <select aria-label="状态" class="jura-input jura-input--sm">
+        <option>全部状态</option><option>{{pendingLabel}}</option><option>{{doneLabel}}</option>
+      </select>
+      <span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid" aria-hidden="true"></span>
+    </label>
+    <button class="jura-chip jura-chip--filter" type="button" aria-pressed="false" data-jura-chip>近 7 天</button>
+    <button class="jura-chip jura-chip--filter" type="button" aria-pressed="false" data-jura-chip>近 30 天</button>
+  </div>
+  <div class="jura-filterbar__spacer"></div>
+  <button class="jura-btn jura-btn--secondary jura-btn--32" type="button" data-filter-reset>{{actionLabel}}</button>
+</div>

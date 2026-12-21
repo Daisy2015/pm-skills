@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="workspace">
+<head>
+<!-- 主题：工作区页面固定 workspace 亮蓝；?theme=red 可切石化红。公司标准（BrandBlue）是全局默认，本入口不需要它 -->
+<script>try{var __t=new URLSearchParams(location.search).get('theme');if(__t){document.documentElement.setAttribute('data-theme',__t);}}catch(e){}</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l3 8 8 1-6 6 2 9-7-5-7 5 2-9-6-6 8-1z' fill='%231769ff'/%3E%3C/svg%3E" />
+<title>JuraWorkSpace · 首页（对话态）— S4 资源包主预览</title>
+<link rel="stylesheet" href="styles/fonts/fonts.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/jura.tokens.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/jura.bridge.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/tones.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/tokens.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/components.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/pages.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/chat.css?v=0.18.1" />
+<link rel="stylesheet" href="styles/jura.components.css?v=0.0.0" />
+<link rel="stylesheet" href="styles/jura.icons.css?v=0.77.0" />
+  <link rel="stylesheet" href="styles/layout.css?v=0.18.1" />
+  <link rel="stylesheet" href="styles/ui.css?v=0.18.1" />
+  <link rel="stylesheet" href="styles/embed.css?v=0" />
+</head>
+<body>
+<div class="ws-app">
+
+  <!-- ============================== WS-C01 侧栏 ============================== -->
+  {{SIDEBAR}}
+
+  <!-- ============================== 主区 ============================== -->
+  <main class="ws-main">
+    <div id="view">
+      {{PAGES}}
+    </div>
+  </main>
+</div>
+
+<!-- 智能辅助区（assistant）为可选区域：页面在 PRD 需要时自行 @include AiAssistant.html；
+     外壳默认不渲染，遵循 03 §11 的“④默认不渲染”规则。 -->
+
+<div class="ws-toast-wrap" id="toast"></div>
+
+<script src="fixtures/capabilities.js?v=0.18.1"></script>
+<script src="fixtures/work-cards.js?v=0.18.1"></script>
+<script src="fixtures/report-doc.js?v=0.18.1"></script>
+<script src="fixtures/agents.js?v=0.18.1"></script>
+<script src="fixtures/market.js?v=0.18.1"></script>
+<script src="scripts/common-controls.js"></script>
+<script src="scripts/ui.js?v=0.18.1"></script>
+<script src="scripts/app.js?v=0.18.1"></script>
+<script src="scripts/interactions.js?v=0.18.1"></script>
+</body>
+</html>

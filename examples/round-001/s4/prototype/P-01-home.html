@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优选工作台首页 · 压裂参数优选</title>
+<!--
+page-spec
+page: P-01
+name: 优选工作台首页
+functions: FR-001、FR-002、FR-003、FR-004
+task: 查看新井基础信息并开始邻井匹配
+entry: 演示入口进入；下一步进入 P-02
+roles: 压裂工程师
+capabilities: 未核，仅模拟
+states: 正常展示；新井数据未接入时为空态
+scenarios: SD-01
+questions: Q01、Q06、Q07
+route: /home
+-->
+<link rel="stylesheet" href="../assets/theme/tokens.css">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/theme/app.css">
+</head>
+<body>
+<header class="app-header" data-region="应用头" data-no-data="true" data-no-data-reason="应用导航，无业务数据">
+  <div class="app-header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">压</div>
+      <div>
+        <div class="brand-name">压裂参数优选</div>
+        <div class="brand-sub">FRACTURING PARAMETER OPTIMIZATION</div>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="P-01-home.html">工作台</a>
+      <a href="P-02-neighbor-compare.html">邻井匹配</a>
+      <a href="P-03-recommendation.html">参数推荐</a>
+      <a href="P-04-plan.html">优选方案</a>
+    </nav>
+    <div class="header-meta">
+      <span class="header-well">当前新井：永页1-12HF</span>
+      <span class="sim-badge on-dark"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-main" data-page="/home">
+  <div class="page-head">
+    <div>
+      <div class="breadcrumb">工作台 / 新井确认</div>
+      <h1>压裂参数优选工作台</h1>
+      <div class="desc">基于同区块、同层位可比邻井的压裂施工参数与压后效果，为新井形成可追溯的压裂参数建议。</div>
+    </div>
+  </div>
+
+  <div class="stepper" aria-label="流程步骤" data-region="流程步骤条" data-no-data="true" data-no-data-reason="流程步骤导航，无业务数据">
+    <div class="step active"><span class="step-num">1</span><span class="step-label">新井确认</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step"><span class="step-num">2</span><span class="step-label">邻井匹配</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step"><span class="step-num">3</span><span class="step-label">参数推荐</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step"><span class="step-num">4</span><span class="step-label">方案确认</span></div>
+  </div>
+
+  <section class="card" data-region="新井信息" data-df="DF-001">
+    <div class="card-header">
+      <div class="card-title">新井信息<span class="sub">新井基础信息 · 仅展示</span></div>
+      <span class="sim-badge"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+    </div>
+    <div class="card-body">
+      <div class="well-hero mb16">
+        <div class="well-avatar" aria-hidden="true">HF</div>
+        <div>
+          <div class="well-hero-title">永页1-12HF</div>
+          <div class="well-hero-sub">永宁区块 · 长7 · 水平井 · 完钻日期 2026-11-20</div>
+        </div>
+        <span class="tag tag-blue tag-dot" style="margin-left:auto">待压裂设计</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-label">新井井号</div><div class="info-value">永页1-12HF</div></div>
+        <div class="info-item"><div class="info-label">区块</div><div class="info-value">永宁区块</div></div>
+        <div class="info-item"><div class="info-label">层位</div><div class="info-value">长7</div></div>
+        <div class="info-item"><div class="info-label">井型</div><div class="info-value">水平井</div></div>
+        <div class="info-item"><div class="info-label">完钻日期</div><div class="info-value">2026-11-20</div></div>
+        <div class="info-item"><div class="info-label">完钻井深</div><div class="info-value">3,850<span class="unit">m</span></div></div>
+        <div class="info-item"><div class="info-label">水平段长</div><div class="info-value">1,800<span class="unit">m</span></div></div>
+        <div class="info-item"><div class="info-label">设计状态</div><div class="info-value">待压裂设计</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" data-region="主操作卡" data-no-data="true" data-no-data-reason="流程说明与主操作入口，无业务数据">
+    <div class="card-body">
+      <div class="hero-action">
+        <div>
+          <h3>第 1 步 · 确认新井信息</h3>
+          <p>新井基础信息用于确定可比邻井的区块与层位基准。确认无误后开始邻井匹配：按最大井距、完钻时间窗与井型筛选可比邻井，并对比施工参数与压后效果。</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="startBtn" data-op="开始邻井匹配">开始邻井匹配 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" data-no-data="true" data-no-data-reason="流程与口径说明，无业务数据">
+    <div class="card-header"><div class="card-title">流程与口径说明</div></div>
+    <div class="card-body">
+      <div class="demo-notes">
+        <div>
+          <strong style="font-size:13px;color:#16305a">四步形成压裂参数优选方案</strong>
+          <ul>
+            <li><strong>新井确认：</strong>读取新井区块、层位、井型与完钻信息。</li>
+            <li><strong>邻井匹配：</strong>硬条件为同区块、同层位，叠加井距、时间窗、井型筛选。</li>
+            <li><strong>参数推荐：</strong>按效果指标加权评分，取前列邻井的施工参数加权形成推荐值与区间。</li>
+            <li><strong>方案确认：</strong>采用值可人工调整并留痕，方案保存、确认、导出与重新优选。</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:#16305a">数据与适用边界</strong>
+          <ul>
+            <li>页面展示的新井、邻井、施工参数与压后效果均为<strong>模拟数据</strong>，平台数据对象与取数方式待确认。</li>
+            <li>效果指标默认权重 40 / 35 / 25，推荐样本量默认 Top 3，可在参数推荐页调整。</li>
+            <li>推荐结果用于辅助工程师判断，不替代专业审查；采用值调整必须填写原因。</li>
+            <li>方案保存在本机浏览器，不跨设备同步；已确认方案只读。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  压裂参数优选原型 · 模拟数据 · 平台待接入<span class="sep">|</span>需求依据：需求文档 / 功能与数据规格 / 需求规格说明书<span class="sep">|</span>演示入口：<a href="index.html">原型首页</a>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('startBtn');
+  btn.addEventListener('click', function () {
+    window.location.href = 'P-02-neighbor-compare.html';
+  });
+})();
+</script>
+</body>
+</html>

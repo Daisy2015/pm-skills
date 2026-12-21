@@ -1,0 +1,12 @@
+{
+  "name": "s4-prototype-design",
+  "version": "2.19.8",
+  "stage": "S4",
+  "roots": {
+    "assets": "assets",
+    "references": "references"
+  },
+  "fileIndex": "FILE-INDEX.json",
+  "fileIndexSha256": "df46915c80e287726a8dd95dd2974904f51311d46d940fa29de7830f99fbbb12",
+  "builtAt": "2026-12-10T17:46:50"
+}

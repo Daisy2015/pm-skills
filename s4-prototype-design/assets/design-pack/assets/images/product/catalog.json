@@ -1,0 +1,1865 @@
+{
+ "schema": "oio-s4-product-assets/1",
+ "product": "juraworkspace",
+ "source": "素材图.zip（设计侧交付，2026-11-27）",
+ "generatedBy": "assets/tools/import_assets.py",
+ "counts": {
+  "total": 113,
+  "agents": 90,
+  "agentsBlue": 45,
+  "agentsRed": 45
+ },
+ "entries": [
+  {
+   "file": "mascot/home-mascot.gif",
+   "sourceName": "Jurassic_Wave_Smooth_Transparent.gif",
+   "size": [
+    384,
+    476
+   ],
+   "mode": "P",
+   "bytes": 4662557,
+   "sha256": "a85ef234c62fbcf2564aa1d2c054f4c9d5d871fc98bcf03dc86b94c17ef86903",
+   "frames": 97,
+   "durationMs": 40,
+   "loop": 0
+  },
+  {
+   "file": "mascot/home-mascot-still.png",
+   "sourceName": "Jurassic_Wave_Smooth_Transparent.gif",
+   "size": [
+    384,
+    476
+   ],
+   "mode": "RGBA",
+   "bytes": 150416,
+   "sha256": "0dd88425cf209e429f7976b15cc7e339f9800666e75e9bc7bbb2ca5ea4bc6497",
+   "note": "静态首帧，prefers-reduced-motion 用"
+  },
+  {
+   "file": "brand/juraworkspace-mark.svg",
+   "sourceName": "JuraWorkSpace_logo.svg",
+   "size": [
+    48.0,
+    48.0
+   ],
+   "mode": "svg",
+   "bytes": 20686,
+   "sha256": "2e43fe6e634bca3cb0e28867517b453f3db37a47e341eecf70fca7f214db21b4",
+   "kind": "brand",
+   "theme": "both",
+   "note": "48×48 品牌标记（SVG，矢量）；字标由 PuHuiTi 排版"
+  },
+  {
+   "file": "sidebar/sidebar-bg-blue@2x.png",
+   "sourceName": "Sidebar Background_Bluex.png",
+   "size": [
+    528,
+    1960
+   ],
+   "mode": "RGBA",
+   "bytes": 346867,
+   "sha256": "d66722b885e46d6089919d983efa1a2733680ff32de25e2489628ccf742a130d",
+   "kind": "surface",
+   "theme": "workspace",
+   "note": "侧栏底色+轨道纹理，2×（264×980 显示）"
+  },
+  {
+   "file": "sidebar/sidebar-bg-red@2x.png",
+   "sourceName": "Sidebar Background_Red.png",
+   "size": [
+    528,
+    1960
+   ],
+   "mode": "RGBA",
+   "bytes": 337352,
+   "sha256": "5b48068405c99d795883c36fdf48f2ff612c64cd845b6977d47b49e81c77a155",
+   "kind": "surface",
+   "theme": "red",
+   "note": "侧栏底色+轨道纹理，2×（264×980 显示）"
+  },
+  {
+   "file": "header/header-bg-1@2x.png",
+   "sourceName": "Header Background-2.png",
+   "size": [
+    1658,
+    200
+   ],
+   "mode": "RGBA",
+   "bytes": 354144,
+   "sha256": "d162e2168c82b830725432ebd6a91edf717ba82bd3311eedf127aa44aac6c6fd",
+   "kind": "surface",
+   "theme": "workspace",
+   "note": "管理型页头背景 1658×200"
+  },
+  {
+   "file": "header/header-bg-2@2x.png",
+   "sourceName": "Header Background-3.png",
+   "size": [
+    1658,
+    200
+   ],
+   "mode": "RGBA",
+   "bytes": 183472,
+   "sha256": "75e6dc0285644bb6ce1aeafc9d69e742608b4858562528969c1e054f64cdb524",
+   "kind": "surface",
+   "theme": "workspace",
+   "note": "管理型页头背景 1658×200"
+  },
+  {
+   "file": "header/header-bg-3@2x.png",
+   "sourceName": "Header Background.png",
+   "size": [
+    1658,
+    200
+   ],
+   "mode": "RGBA",
+   "bytes": 239372,
+   "sha256": "a2d8cd6fccde6938a3780c6f6482ff8e7d20ab85c55c1232e1febbd05dfd4582",
+   "kind": "surface",
+   "theme": "workspace",
+   "note": "管理型页头背景 1658×200"
+  },
+  {
+   "file": "empty/data-resources-empty@2x.png",
+   "sourceName": "data-resources-empty@2x.png",
+   "size": [
+    320,
+    200
+   ],
+   "mode": "RGBA",
+   "bytes": 35113,
+   "sha256": "f5644b462f9aca32279205281efe7b1f7f503db0a1a3523d28b4a04680ba958a",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "面板空态"
+  },
+  {
+   "file": "empty/local-resources-empty@2x.png",
+   "sourceName": "local-resources-empty@2x.png",
+   "size": [
+    320,
+    200
+   ],
+   "mode": "RGBA",
+   "bytes": 30321,
+   "sha256": "46b89ab6722d6ec086dfdaf87f3b445da0f4e1cf214ed5d6bbbc822270d2ef67",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "面板空态"
+  },
+  {
+   "file": "empty/object-scope-empty@2x.png",
+   "sourceName": "object-scope-empty@2x.png",
+   "size": [
+    318,
+    200
+   ],
+   "mode": "RGBA",
+   "bytes": 33458,
+   "sha256": "35c8c16f7404b5c78e272fdd9686619e6f05ffd25374b13507b0af8963d47fd1",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "面板空态"
+  },
+  {
+   "file": "empty/output-results-empty@2x.png",
+   "sourceName": "output-results-empty@2x.png",
+   "size": [
+    320,
+    200
+   ],
+   "mode": "RGBA",
+   "bytes": 30812,
+   "sha256": "5b55982af147415e52a55a5290f22e30fa60c8d552b89027f01e81627feeb387",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "面板空态"
+  },
+  {
+   "file": "illustration/report-review-checklist@2x.png",
+   "sourceName": "报告审核清单与质量检查-1@2x.png",
+   "size": [
+    2238,
+    2812
+   ],
+   "mode": "RGBA",
+   "bytes": 2279458,
+   "sha256": "4a00c7a52989f3757dbbc3d92906f7c21f35a1b641b737e579e99fc3610ce6a8",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "页面区域插图"
+  },
+  {
+   "file": "illustration/doc-qa-trustable-answer@2x.png",
+   "sourceName": "文档问答与可信答案-2@2x.png",
+   "size": [
+    2238,
+    2812
+   ],
+   "mode": "RGBA",
+   "bytes": 2293131,
+   "sha256": "6e579ad0bcdf86545b3949dfff055d38bf84daee81df4519b9df73a446faba61",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "页面区域插图"
+  },
+  {
+   "file": "illustration/smart-chart-insight@2x.png",
+   "sourceName": "智能图表数据洞察-4@2x.png",
+   "size": [
+    2238,
+    2812
+   ],
+   "mode": "RGBA",
+   "bytes": 2021478,
+   "sha256": "7c106aa404b6e999d66a1f7ff7ef027e8f1dbb79accf1d62fc57edc39c469ff6",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "页面区域插图"
+  },
+  {
+   "file": "illustration/smart-search-source@2x.png",
+   "sourceName": "智能搜索与来源文档@2x.png",
+   "size": [
+    2236,
+    2814
+   ],
+   "mode": "RGBA",
+   "bytes": 2282021,
+   "sha256": "7c825179e56b7490933c1ade77f3a7741781e5827e011c6c6ca55ab60e3cbe13",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "页面区域插图"
+  },
+  {
+   "file": "illustration/smart-presentation-preview@2x.png",
+   "sourceName": "智能演示文稿预览-3@2x.png",
+   "size": [
+    2236,
+    2814
+   ],
+   "mode": "RGBA",
+   "bytes": 2482361,
+   "sha256": "b7db2028c6e903a22354a29f64cf105bf0c5b03e55f22e955757e0f46267e4b4",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "页面区域插图"
+  },
+  {
+   "file": "agents/gat-001-general-module-red.png",
+   "sourceName": "GAT-001 通用模块 General Module,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 113163,
+   "sha256": "8a38e58e42d162126cf22014b4fe1fbad9312cbe41b8959754e8eff7ad12b70e",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "GAT-001",
+   "nameZh": "通用模块",
+   "nameEn": "General Module",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-001-general-module-blue.png",
+   "sourceName": "GAT-001 通用模块 General Module,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 135529,
+   "sha256": "b6648b5ba98e573233100cae6a094da20cf1e6f9ebb83d97650ebebd6f755017",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "GAT-001",
+   "nameZh": "通用模块",
+   "nameEn": "General Module",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-002-document-knowledge-red.png",
+   "sourceName": "GAT-002 文档知识 Document Knowledge,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 119606,
+   "sha256": "db03b6d039c06e1b6b3c283bc603260b967ae8667e34fda7c2506285d4dbe887",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "GAT-002",
+   "nameZh": "文档知识",
+   "nameEn": "Document Knowledge",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-002-document-knowledge-blue.png",
+   "sourceName": "GAT-002 文档知识 Document Knowledge,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 139289,
+   "sha256": "d00b7fe4fff6341aee62d4bf5cfe81bd1f575e9e4c81b86418c835674daac6ba",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "GAT-002",
+   "nameZh": "文档知识",
+   "nameEn": "Document Knowledge",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-003-data-analysis-red.png",
+   "sourceName": "GAT-003 数据分析 Data Analysis,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 121134,
+   "sha256": "6a0d238469c5e0c89fad51838a185fd1b0c84d2e9cfe6644ffb8d62bbf517587",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "GAT-003",
+   "nameZh": "数据分析",
+   "nameEn": "Data Analysis",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-003-data-analysis-blue.png",
+   "sourceName": "GAT-003 数据分析 Data Analysis,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 147123,
+   "sha256": "998fb21255d05860b22eed27b1da3c40f3aee7669bd271108e945ea9a0e42d70",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "GAT-003",
+   "nameZh": "数据分析",
+   "nameEn": "Data Analysis",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-004-workflow-collaboration-red.png",
+   "sourceName": "GAT-004 流程协同 Workflow Collaboration,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 120303,
+   "sha256": "e96a50fc58af255a37c5d1df3c7c04d0e1f86c6dcac27c484775a140967a8231",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "GAT-004",
+   "nameZh": "流程协同",
+   "nameEn": "Workflow Collaboration",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-004-workflow-collaboration-blue.png",
+   "sourceName": "GAT-004 流程协同 Workflow Collaboration,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 142780,
+   "sha256": "eef9f438e430918cbaafc087c397ef7db8d331a50d7485d425d69e5d02b732f9",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "GAT-004",
+   "nameZh": "流程协同",
+   "nameEn": "Workflow Collaboration",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-005-tool-assistant-red.png",
+   "sourceName": "GAT-005 工具助手 Tool Assistant,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 128009,
+   "sha256": "e967009a407fd443949c09b2cc130f52a2f13e7deb78b56dc19cca7af667b747",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "GAT-005",
+   "nameZh": "工具助手",
+   "nameEn": "Tool Assistant",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/gat-005-tool-assistant-blue.png",
+   "sourceName": "GAT-005 工具助手 Tool Assistant,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 146574,
+   "sha256": "b030896ddcb8505faae0294aa107a5c67947972c284e1c6ef3c08a4af4d6062b",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "GAT-005",
+   "nameZh": "工具助手",
+   "nameEn": "Tool Assistant",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-001-smart-query-red.png",
+   "sourceName": "JA-001 智能问数 Smart Query,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 153628,
+   "sha256": "5d0193b9c6b53d95f0b2a28221d44bc9c355cd690aa789181a517aa28e8a567e",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-001",
+   "nameZh": "智能问数",
+   "nameEn": "Smart Query",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-001-smart-query-blue.png",
+   "sourceName": "JA-001 智能问数 Smart Query,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 148299,
+   "sha256": "9d87d37dcd67634f9cab45b8282ed73addba94a8459659428c51cd7e60f91958",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-001",
+   "nameZh": "智能问数",
+   "nameEn": "Smart Query",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-002-smart-report-red.png",
+   "sourceName": "JA-002 智能报告 Smart Report,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 106013,
+   "sha256": "d1cd79bf13fa97e30f7adee309725f35781e40477b388bfbad89f0ca5905f256",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-002",
+   "nameZh": "智能报告",
+   "nameEn": "Smart Report",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-002-3d-blue.png",
+   "sourceName": "JA-002-smart-report-3d-transparent.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 110137,
+   "sha256": "326da47cad81411c4dcfdcf671829efbe2e3fa6b907b47202b3f10646b7fab04",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-002",
+   "nameZh": "智能报告",
+   "nameEn": "Smart Report",
+   "category": "通用能力",
+   "note": "3D 透明版（蓝色主题）"
+  },
+  {
+   "file": "agents/ja-003-smart-visualization-red.png",
+   "sourceName": "JA-003 智能成图 Smart Visualization,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 149074,
+   "sha256": "5fc120b5aec215b346e166df709775b0c6b0bd198ceb0ca1d2d0e22a20af9c9d",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-003",
+   "nameZh": "智能成图",
+   "nameEn": "Smart Visualization",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-003-smart-visualization-blue.png",
+   "sourceName": "JA-003 智能成图 Smart Visualization,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 147252,
+   "sha256": "36b2f4c3a283d221f42df56c101e65a0363e563c5a372ec92b2d80833737ccad",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-003",
+   "nameZh": "智能成图",
+   "nameEn": "Smart Visualization",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-004-single-well-diagnosis-red.png",
+   "sourceName": "JA-004 单井产量诊断 Single Well Diagnosis,开发生产,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 160335,
+   "sha256": "a0d4d9bcd7c21e3b612c00741b09d68739676e5ae8897a055e731a59bb827728",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-004",
+   "nameZh": "单井产量诊断",
+   "nameEn": "Single Well Diagnosis",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-004-single-well-diagnosis-blue.png",
+   "sourceName": "JA-004 单井产量诊断 Single Well Diagnosis,开发生产,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 134602,
+   "sha256": "1947ad95a7ac13f3e04f9ac6e231517ecc6fc6605fb4265d655a3d2b27c81cec",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-004",
+   "nameZh": "单井产量诊断",
+   "nameEn": "Single Well Diagnosis",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-005-exploration-target-evaluation-red.png",
+   "sourceName": "JA-005  勘探目标评价 Exploration Target Evaluation,勘探评价,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 142351,
+   "sha256": "2ad34360b1b2c66240b893261a677ee41a68d60e9c7667daf12fded45fb83351",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-005",
+   "nameZh": "勘探目标评价",
+   "nameEn": "Exploration Target Evaluation",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-005-exploration-target-evaluation-blue.png",
+   "sourceName": "JA-005  勘探目标评价 Exploration Target Evaluation,勘探评价,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 143549,
+   "sha256": "45c76bd1da42961c253d1f9883b572b4d32342b82baca6bd7dec46fd83836cbc",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-005",
+   "nameZh": "勘探目标评价",
+   "nameEn": "Exploration Target Evaluation",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-006-exploration-planning-red.png",
+   "sourceName": "JA-006 勘探部署 Exploration Planning,勘探评价,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 121662,
+   "sha256": "e6aa23951ec29516a40c6dc89ab9d8fe017b8c2ad3450b561ca32834f94ac6d9",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-006",
+   "nameZh": "勘探部署",
+   "nameEn": "Exploration Planning",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-006-exploration-planning-blue.png",
+   "sourceName": "JA-006 勘探部署 Exploration Planning,勘探评价,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 130215,
+   "sha256": "af2376bf1e4e8fec8d3d9b593a332dd0bb68a3c815bd9d3c9d0fcc2132ef4024",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-006",
+   "nameZh": "勘探部署",
+   "nameEn": "Exploration Planning",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-007-target-optimization-red.png",
+   "sourceName": "JA-007 目标优选 Target Optimization,勘探评价,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 127511,
+   "sha256": "80c6eb6669cd616defc776fa35cd60be7d11a888a5e8af831739a57fa6088a65",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-007",
+   "nameZh": "目标优选",
+   "nameEn": "Target Optimization",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-007-target-optimization-blue.png",
+   "sourceName": "JA-007 目标优选 Target Optimization,勘探评价,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 137730,
+   "sha256": "808f61acc2b8c26e8c106b84bb52f83f7c56752ff8da1ce0dc9aab1d1949c337",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-007",
+   "nameZh": "目标优选",
+   "nameEn": "Target Optimization",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-008-trap-evaluation-red.png",
+   "sourceName": "JA-008 圈闭评价 Trap Evaluation,勘探评价,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 113765,
+   "sha256": "cec39f6be83a6b5b7c0ed4cc9aad7e6392b3c13be2f02eb2f440a652ca44c217",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-008",
+   "nameZh": "圈闭评价",
+   "nameEn": "Trap Evaluation",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-008-trap-evaluation-blue.png",
+   "sourceName": "JA-008 圈闭评价 Trap Evaluation,勘探评价,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 135374,
+   "sha256": "b867185257e1d8c9daf8ce7fa3c0c336a314a10018f5a76106830de05467138a",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-008",
+   "nameZh": "圈闭评价",
+   "nameEn": "Trap Evaluation",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-009-reserve-prediction-red.png",
+   "sourceName": "JA-009 储量规模预测 Reserve Prediction,勘探评价,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 125146,
+   "sha256": "164ba4343b4017e073ad3fc22217cf3cd0a4b7a073eb4a6d56dbafda11b766b5",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-009",
+   "nameZh": "储量规模预测",
+   "nameEn": "Reserve Prediction",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-009-reserve-prediction-blue.png",
+   "sourceName": "JA-009 储量规模预测 Reserve Prediction,勘探评价,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 155180,
+   "sha256": "4b379649566b36f45d1cf4e8cd458259c55dffb668e06072383174e54b86757d",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-009",
+   "nameZh": "储量规模预测",
+   "nameEn": "Reserve Prediction",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-010-exploration-risk-evaluation-red.png",
+   "sourceName": "JA-010 风险勘探评价 Exploration Risk Evaluation,勘探评价,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 123880,
+   "sha256": "2ee6510cd3c09960b66ae80c4da9cc6a4a2f3b68548e55d673cccb4129bb330f",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-010",
+   "nameZh": "风险勘探评价",
+   "nameEn": "Exploration Risk Evaluation",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-010-exploration-risk-evaluation-blue.png",
+   "sourceName": "JA-010 风险勘探评价 Exploration Risk Evaluation,勘探评价,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 125266,
+   "sha256": "138525b1f607953dbd6a2ed1ff3d87f5e6b9110afdaecfefdde8f4ca5861eaba",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-010",
+   "nameZh": "风险勘探评价",
+   "nameEn": "Exploration Risk Evaluation",
+   "category": "勘探评价"
+  },
+  {
+   "file": "agents/ja-011-stratigraphic-correlation-red.png",
+   "sourceName": "JA-011 地层对比 Stratigraphic Correlation,地质研究,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 155253,
+   "sha256": "d583d5222dbacc74a370efde88c06eab7bbc6aa2d43d66e24fb3cf90791c4fd3",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-011",
+   "nameZh": "地层对比",
+   "nameEn": "Stratigraphic Correlation",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-011-stratigraphic-correlation-blue.png",
+   "sourceName": "JA-011 地层对比 Stratigraphic Correlation,地质研究,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 173482,
+   "sha256": "de95ab2a3825a2bfdc1c31871eeac3c212d7a070a652c5a97dd5149ebd4b7baf",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-011",
+   "nameZh": "地层对比",
+   "nameEn": "Stratigraphic Correlation",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-012-structural-interpretation-red.png",
+   "sourceName": "JA-012 构造解释 Structural Interpretation,地质研究,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 130220,
+   "sha256": "a95c31807f058418ecf9cc8c72069e9ecafdd4fdce26e00e8812edbcf429a0ff",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-012",
+   "nameZh": "构造解释",
+   "nameEn": "Structural Interpretation",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-012-structural-interpretation-blue.png",
+   "sourceName": "JA-012 构造解释 Structural Interpretation,地质研究,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 142214,
+   "sha256": "522955c0f16439b1f477a35a47cd0f2b9d686061471a1ae398069efd9402a89a",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-012",
+   "nameZh": "构造解释",
+   "nameEn": "Structural Interpretation",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-013-sedimentary-facies-analysis-red.png",
+   "sourceName": "JA-013 沉积相分析 Sedimentary Facies Analysis,地质研究,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 143759,
+   "sha256": "0313c9720bf809677b4073d8164c91ea5c58d71653221ecc3ad693ef294d5264",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-013",
+   "nameZh": "沉积相分析",
+   "nameEn": "Sedimentary Facies Analysis",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-013-sedimentary-facies-analysis-blue.png",
+   "sourceName": "JA-013 沉积相分析 Sedimentary Facies Analysis,地质研究,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 170582,
+   "sha256": "a74d15e03c42d795f00811f1cf8c1a559ea99058b4b6415717d00cd28f69104e",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-013",
+   "nameZh": "沉积相分析",
+   "nameEn": "Sedimentary Facies Analysis",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-014-reservoir-evaluation-red.png",
+   "sourceName": "JA-014 储层评价 Reservoir Evaluation,地质研究,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 133415,
+   "sha256": "a7085c86febe4d1462d90ba391ffaf2c2f2f08bb6dc734d78a5cce88aac5002d",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-014",
+   "nameZh": "储层评价",
+   "nameEn": "Reservoir Evaluation",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-014-reservoir-evaluation-blue.png",
+   "sourceName": "JA-014 储层评价 Reservoir Evaluation,地质研究,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 163403,
+   "sha256": "61843b95b53f26036b54bee14c9c7d7bbe69f87e1a0b5746967f60ea32b14460",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-014",
+   "nameZh": "储层评价",
+   "nameEn": "Reservoir Evaluation",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-015-geological-modeling-red.png",
+   "sourceName": "JA-015 地质建模 Geological Modeling,地质研究,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 115792,
+   "sha256": "567563d59e1ce823ac55e56c8ca82579a055a4ea20188d1afdd7ed64885e9d53",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-015",
+   "nameZh": "地质建模",
+   "nameEn": "Geological Modeling",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-015-geological-modeling-blue.png",
+   "sourceName": "JA-015 地质建模 Geological Modeling,地质研究,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 141378,
+   "sha256": "16468415a88b0c6a3f8e42df0dae20e5bdfa379352d541427ee218541ca4a721",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-015",
+   "nameZh": "地质建模",
+   "nameEn": "Geological Modeling",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-016-integrated-geology-red.png",
+   "sourceName": "JA-016 地质综合研究 Integrated Geology,地质研究,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 160735,
+   "sha256": "12082eb9c42f542198552b2165a9c468aff4447aa61f428a0bf89010d3ada09d",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-016",
+   "nameZh": "地质综合研究",
+   "nameEn": "Integrated Geology",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-016-integrated-geology-blue.png",
+   "sourceName": "JA-016 地质综合研究 Integrated Geology,地质研究,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 174124,
+   "sha256": "d13eefcf7d7dd8675b03c78c0a88d6e7b0bf5e2033592134475a3344eed91a54",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-016",
+   "nameZh": "地质综合研究",
+   "nameEn": "Integrated Geology",
+   "category": "地质研究"
+  },
+  {
+   "file": "agents/ja-017-logging-interpretation-red.png",
+   "sourceName": "JA-017 测井解释 Logging Interpretation,测录井解释,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 104504,
+   "sha256": "176ce9b61dbaf4c7b10c07a8989260241c71e66534db529d4cd678c629d07539",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-017",
+   "nameZh": "测井解释",
+   "nameEn": "Logging Interpretation",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-017-logging-interpretation-blue.png",
+   "sourceName": "JA-017 测井解释 Logging Interpretation,测录井解释,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 123912,
+   "sha256": "733c9e2e429b9e23f0b75599195b8297729c20d5eceb6c0be69211483fbdaaf8",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-017",
+   "nameZh": "测井解释",
+   "nameEn": "Logging Interpretation",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-018-mud-logging-interpretation-red.png",
+   "sourceName": "JA-018 录井解释 Mud Logging Interpretation,测录井解释,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 123295,
+   "sha256": "6a88667b16d2822de8cce0aff9590d47bdc613e0d9e0ec4b600e92dd40bee7af",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-018",
+   "nameZh": "录井解释",
+   "nameEn": "Mud Logging Interpretation",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-018-mud-logging-interpretation-blue.png",
+   "sourceName": "JA-018 录井解释 Mud Logging Interpretation,测录井解释,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 153804,
+   "sha256": "80e2e72bc0dec6a17cc2ec898907ed1fc1370757376ef6f1849b6af386053339",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-018",
+   "nameZh": "录井解释",
+   "nameEn": "Mud Logging Interpretation",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-019-lithology-recognition-red.png",
+   "sourceName": "JA-019 岩性识别 Lithology Recognition,测录井解释,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 190580,
+   "sha256": "24b9b55a74c8f526f0112fe3a278835f54dbd9015c9b69e1647a5ce0930bf62a",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-019",
+   "nameZh": "岩性识别",
+   "nameEn": "Lithology Recognition",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-019-lithology-recognition-blue.png",
+   "sourceName": "JA-019 岩性识别 Lithology Recognition,测录井解释,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 213644,
+   "sha256": "85a7fbc692ca89f5a11793401a4000eb644dfaea46035c535df6614c2b2bed08",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-019",
+   "nameZh": "岩性识别",
+   "nameEn": "Lithology Recognition",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-020-oil-gas-show-analysis-red.png",
+   "sourceName": "JA-020 油气显示分析 Oil & Gas Show Analysis,测录井解释,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 124720,
+   "sha256": "355faecf5044f626a71a9871f2df29f7686af121b1c1dfc9b546fb07ec5b73cf",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-020",
+   "nameZh": "油气显示分析",
+   "nameEn": "Oil & Gas Show Analysis",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-020-oil-gas-show-analysis-blue.png",
+   "sourceName": "JA-020 油气显示分析 Oil & Gas Show Analysis,测录井解释,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 140702,
+   "sha256": "fcbbca0d5659aa4164554fa74d0b27e7b4735f68d1b3038d8caff7d8bb94b8da",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-020",
+   "nameZh": "油气显示分析",
+   "nameEn": "Oil & Gas Show Analysis",
+   "category": "测录井解释"
+  },
+  {
+   "file": "agents/ja-021-drilling-design-red.png",
+   "sourceName": "JA-021  钻井设计 Drilling Design,钻井工程,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 143698,
+   "sha256": "92d78985ab260cb010324140126f1bd4a836a6f028b64a9398a3f886f44f6763",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-021",
+   "nameZh": "钻井设计",
+   "nameEn": "Drilling Design",
+   "category": "钻井工程"
+  },
+  {
+   "file": "agents/ja-021-drilling-design-blue.png",
+   "sourceName": "JA-021  钻井设计 Drilling Design,钻井工程,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 155940,
+   "sha256": "945dbd36a4d383438c77f9458a4534e17eb5ae0f01d66861cbf7e520f85df945",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-021",
+   "nameZh": "钻井设计",
+   "nameEn": "Drilling Design",
+   "category": "钻井工程"
+  },
+  {
+   "file": "agents/ja-022-drilling-optimization-red.png",
+   "sourceName": "JA-022 钻井参数优化 Drilling Optimization,钻井工程,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 126513,
+   "sha256": "1330bb527a543132cd5c499afa68634984d3c2465239bcfa2945ff8ab8e585a0",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-022",
+   "nameZh": "钻井参数优化",
+   "nameEn": "Drilling Optimization",
+   "category": "钻井工程"
+  },
+  {
+   "file": "agents/ja-022-drilling-optimization-blue.png",
+   "sourceName": "JA-022 钻井参数优化 Drilling Optimization,钻井工程,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 141523,
+   "sha256": "4a4570dae2f171a5e40755cee65f50e8aad98a7fe7db0232f6d3cb98d2026dec",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-022",
+   "nameZh": "钻井参数优化",
+   "nameEn": "Drilling Optimization",
+   "category": "钻井工程"
+  },
+  {
+   "file": "agents/ja-023-drilling-risk-analysis-red.png",
+   "sourceName": "JA-023 钻井风险分析 Drilling Risk Analysis,钻井工程,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 123557,
+   "sha256": "ea659d82c1609e46c4740c4875853841356d988afa0d0a96e110e07a94d149d5",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-023",
+   "nameZh": "钻井风险分析",
+   "nameEn": "Drilling Risk Analysis",
+   "category": "钻井工程"
+  },
+  {
+   "file": "agents/ja-023-drilling-risk-analysis-blue.png",
+   "sourceName": "JA-023 钻井风险分析 Drilling Risk Analysis,钻井工程,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 137546,
+   "sha256": "f60f0523ce4f5a825c255e0f01244bd70e7f82d5f2f794868ebcd59aeb35da04",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-023",
+   "nameZh": "钻井风险分析",
+   "nameEn": "Drilling Risk Analysis",
+   "category": "钻井工程"
+  },
+  {
+   "file": "agents/ja-024-completion-design-red.png",
+   "sourceName": "JA-024 完井设计 Completion Design,完井裂压,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 136115,
+   "sha256": "ff1e3a9fbb9fdb8ceda2808a2b1ba7b76cb45ef8e3f14f344dbd45a720915cb3",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-024",
+   "nameZh": "完井设计",
+   "nameEn": "Completion Design",
+   "category": "完井裂压"
+  },
+  {
+   "file": "agents/ja-024-completion-design-blue.png",
+   "sourceName": "JA-024 完井设计 Completion Design,完井裂压,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 168022,
+   "sha256": "9e436de9c2e0d1e8e066d9358fb6a1a98b3c676716384f75a0bbad710769ab68",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-024",
+   "nameZh": "完井设计",
+   "nameEn": "Completion Design",
+   "category": "完井裂压"
+  },
+  {
+   "file": "agents/ja-025-fracturing-optimization-red.png",
+   "sourceName": "JA-025 压裂方案优化 Fracturing Optimization,完井裂压,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 145927,
+   "sha256": "fcb43943aefd8d3ea4d5856f1fe55fc5b4dfc20cd77e48792853f1d10395f93a",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-025",
+   "nameZh": "压裂方案优化",
+   "nameEn": "Fracturing Optimization",
+   "category": "完井裂压"
+  },
+  {
+   "file": "agents/ja-025-fracturing-optimization-blue.png",
+   "sourceName": "JA-025 压裂方案优化 Fracturing Optimization,完井裂压,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 170036,
+   "sha256": "c83879c61dba7974c27e3742821e513b50cdeef7ad6ee16035ee2f95e40cf9b4",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-025",
+   "nameZh": "压裂方案优化",
+   "nameEn": "Fracturing Optimization",
+   "category": "完井裂压"
+  },
+  {
+   "file": "agents/ja-026-production-enhancement-red.png",
+   "sourceName": "JA-026 增产措施分析 Production Enhancement,完井裂压,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 148883,
+   "sha256": "f1392f9116460938ed8e99254be6add71824919f47cc5137ed34651f91b39c26",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-026",
+   "nameZh": "增产措施分析",
+   "nameEn": "Production Enhancement",
+   "category": "完井裂压"
+  },
+  {
+   "file": "agents/ja-026-production-enhancement-blue.png",
+   "sourceName": "JA-026 增产措施分析 Production Enhancement,完井裂压,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 136706,
+   "sha256": "e5ea8aee19fc69cfa141c57002e109d7f1784254a1498a327f77ff380e2927da",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-026",
+   "nameZh": "增产措施分析",
+   "nameEn": "Production Enhancement",
+   "category": "完井裂压"
+  },
+  {
+   "file": "agents/ja-027-production-analysis-red.png",
+   "sourceName": "JA-027 生产分析 Production Analysis,开发生产,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 125544,
+   "sha256": "fbedf89557d8c00f6fd77df3c2f796034441410b7252fab4d4b0487a551ab4b7",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-027",
+   "nameZh": "生产分析",
+   "nameEn": "Production Analysis",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-027-production-analysis-blue.png",
+   "sourceName": "JA-027 生产分析 Production Analysis,开发生产,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 127031,
+   "sha256": "0e5beaf94afe12adb7587ab18eb705667596076f482a8b18645252f83ab993d8",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-027",
+   "nameZh": "生产分析",
+   "nameEn": "Production Analysis",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-028-production-forecast-red.png",
+   "sourceName": "JA-028 产能预测 Production Forecast,开发生产,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 93385,
+   "sha256": "76d85af53a51cca4c0931c9919fd41ab21e435fd7b6f3fba201fe5eae4d7deea",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-028",
+   "nameZh": "产能预测",
+   "nameEn": "Production Forecast",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-028-production-forecast-blue.png",
+   "sourceName": "JA-028 产能预测 Production Forecast,开发生产,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 98808,
+   "sha256": "6f0575bf35b9eff0873ebc2e25c505a661abadebf0df5366ff0681f1ec334875",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-028",
+   "nameZh": "产能预测",
+   "nameEn": "Production Forecast",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-029-development-optimization-red.png",
+   "sourceName": "JA-029 开发方案优化 Development Optimization |,开发生产,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 120780,
+   "sha256": "c67186f8bfbbf4a42ea1419ae08af9aab371f7c9612bd52629cfb82c6fc93c06",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-029",
+   "nameZh": "开发方案优化",
+   "nameEn": "Development Optimization |",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-029-development-optimization-blue.png",
+   "sourceName": "JA-029 开发方案优化 Development Optimization |,开发生产,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 127487,
+   "sha256": "7ce3b52a8489149d906a79a23ede5032ac67f3a3650ab8db8cc2f806720377ea",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-029",
+   "nameZh": "开发方案优化",
+   "nameEn": "Development Optimization |",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-030-reservoir-performance-red.png",
+   "sourceName": "JA-030 动态分析 Reservoir Performance,开发生产,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 132222,
+   "sha256": "e4cce1ee677da6c94455726ee90f8db4417c0c696c70e5489b822eee3cc63274",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-030",
+   "nameZh": "动态分析",
+   "nameEn": "Reservoir Performance",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-030-reservoir-performance-blue.png",
+   "sourceName": "JA-030 动态分析 Reservoir Performance,开发生产,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 136912,
+   "sha256": "bb6f72391c2a6bfb2dd80327b274a5cede8340f34bf4025117647baf212fbfa4",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-030",
+   "nameZh": "动态分析",
+   "nameEn": "Reservoir Performance",
+   "category": "开发生产"
+  },
+  {
+   "file": "agents/ja-031-reservoir-assessment-red.png",
+   "sourceName": "JA-031 油藏评价 Reservoir Assessment,油藏工程,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 165312,
+   "sha256": "15e4509331ff53260a944e0be01bcb9d573f5b5d530770038d6ee4f61291837c",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-031",
+   "nameZh": "油藏评价",
+   "nameEn": "Reservoir Assessment",
+   "category": "油藏工程"
+  },
+  {
+   "file": "agents/ja-031-reservoir-assessment-blue.png",
+   "sourceName": "JA-031 油藏评价 Reservoir Assessment,油藏工程,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 168759,
+   "sha256": "da567902135fa0fcc9647d194991a589c48b2e3b8c467fe26fe5892207fc0e05",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-031",
+   "nameZh": "油藏评价",
+   "nameEn": "Reservoir Assessment",
+   "category": "油藏工程"
+  },
+  {
+   "file": "agents/ja-032-injection-production-optimization-red.png",
+   "sourceName": "JA-032 注采优化 Injection Production Optimization,油藏工程,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 123615,
+   "sha256": "d5579ecb240426bf71c0639af6024e653bbc83dc9decfdb3cff7d43e3fc09e72",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-032",
+   "nameZh": "注采优化",
+   "nameEn": "Injection Production Optimization",
+   "category": "油藏工程"
+  },
+  {
+   "file": "agents/ja-032-injection-production-optimization-blue.png",
+   "sourceName": "JA-032 注采优化 Injection Production Optimization,油藏工程,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 146202,
+   "sha256": "640b746d8b33931421a263c7b42a992f588788645b8428d2d01e880cd4f4690c",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-032",
+   "nameZh": "注采优化",
+   "nameEn": "Injection Production Optimization",
+   "category": "油藏工程"
+  },
+  {
+   "file": "agents/ja-033-remaining-oil-analysis-red.png",
+   "sourceName": "JA-033 剩余油分析 Remaining Oil Analysis,油藏工程,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 124717,
+   "sha256": "4a7861e2cbe6faf9de03535bd13e941e9c74aa75e60bbb7a846673148d3c2269",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-033",
+   "nameZh": "剩余油分析",
+   "nameEn": "Remaining Oil Analysis",
+   "category": "油藏工程"
+  },
+  {
+   "file": "agents/ja-033-remaining-oil-analysis-blue.png",
+   "sourceName": "JA-033 剩余油分析 Remaining Oil Analysis,油藏工程,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 129948,
+   "sha256": "11963d53d5e4e70c6b77f04ff29518707c438c984fe148a33440a08421b900ea",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-033",
+   "nameZh": "剩余油分析",
+   "nameEn": "Remaining Oil Analysis",
+   "category": "油藏工程"
+  },
+  {
+   "file": "agents/ja-034-equipment-diagnosis-red.png",
+   "sourceName": "JA-034 设备诊断 Equipment Diagnosis,生产运行,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 136411,
+   "sha256": "b70c5df5007ee097e82b77d9f49012a5609468226a2fd18687a02a0c86593bce",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-034",
+   "nameZh": "设备诊断",
+   "nameEn": "Equipment Diagnosis",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-034-equipment-diagnosis-blue.png",
+   "sourceName": "JA-034 设备诊断 Equipment Diagnosis,生产运行,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 147242,
+   "sha256": "fcce1931f658ad43a6d9ad55928e0b1812b5582116ed408639d19b4383399cf9",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-034",
+   "nameZh": "设备诊断",
+   "nameEn": "Equipment Diagnosis",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-035-predictive-maintenance-red.png",
+   "sourceName": "JA-035 设备预测维护 Predictive Maintenance,生产运行,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 147211,
+   "sha256": "ded562349c86b3bc3e7a46b0e3362128efc95fbf759043194dbb2a535f2ba222",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-035",
+   "nameZh": "设备预测维护",
+   "nameEn": "Predictive Maintenance",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-035-predictive-maintenance-blue.png",
+   "sourceName": "JA-035 设备预测维护 Predictive Maintenance,生产运行,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 132706,
+   "sha256": "b11fc0721f905b882133a4a66980fcdc8b841156164bdf069ef238828deff02f",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-035",
+   "nameZh": "设备预测维护",
+   "nameEn": "Predictive Maintenance",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-036-safety-risk-red.png",
+   "sourceName": "JA-036 安全风险识别 Safety Risk,生产运行,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 137187,
+   "sha256": "02087e0fd4ec64098679c25029c948ff4398a5ddedec9bd92cb5e3892bf36521",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-036",
+   "nameZh": "安全风险识别",
+   "nameEn": "Safety Risk",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-036-safety-risk-blue.png",
+   "sourceName": "JA-036 安全风险识别 Safety Risk,生产运行,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 134950,
+   "sha256": "7b46d47fcefbd9778e4dd5adfc78415484074eaccbb6106b693977a72d14ddcc",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-036",
+   "nameZh": "安全风险识别",
+   "nameEn": "Safety Risk",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-037-environmental-compliance-red.png",
+   "sourceName": "JA-037 环保合规检查 Environmental Compliance,生产运行,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 137166,
+   "sha256": "c1d7529b966cb0e851ab422341eeaf1c929588b4670d19963ef87b96c3a21a81",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-037",
+   "nameZh": "环保合规检查",
+   "nameEn": "Environmental Compliance",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-037-environmental-compliance-blue.png",
+   "sourceName": "JA-037 环保合规检查 Environmental Compliance,生产运行,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 141321,
+   "sha256": "8e516bd12ccb869435991f9bb4c6ebfc68e574dbe959809ba24e8121c662cdad",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-037",
+   "nameZh": "环保合规检查",
+   "nameEn": "Environmental Compliance",
+   "category": "生产运行"
+  },
+  {
+   "file": "agents/ja-038-business-analysis-red.png",
+   "sourceName": "JA-038 经营分析 Business Analysis,其他更多,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 130338,
+   "sha256": "d6a739785cf3b9c5a1dd68f58415aa62c68e7e7fabbcd7bdbf82444c0431aa89",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-038",
+   "nameZh": "经营分析",
+   "nameEn": "Business Analysis",
+   "category": "其他更多"
+  },
+  {
+   "file": "agents/ja-038-business-analysis-blue.png",
+   "sourceName": "JA-038 经营分析 Business Analysis,其他更多,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 137148,
+   "sha256": "fd50d45d98efd69fe793e37c3d67a62f6068778bad5eec6c97678285cf4f941c",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-038",
+   "nameZh": "经营分析",
+   "nameEn": "Business Analysis",
+   "category": "其他更多"
+  },
+  {
+   "file": "agents/ja-039-report-verification-red.png",
+   "sourceName": "JA-039 报告校核 Report Verification,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 129150,
+   "sha256": "0c71c072dbae590e61eec77e513f3dc2db55d615542279aed7c9b2511b2c53ee",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-039",
+   "nameZh": "报告校核",
+   "nameEn": "Report Verification",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-039-report-verification-blue.png",
+   "sourceName": "JA-039 报告校核 Report Verification,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 139144,
+   "sha256": "6e0b5e630fc4d7dfaa625b71be567f60c623b349c79c2dd75e0d16a2f15bd168",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-039",
+   "nameZh": "报告校核",
+   "nameEn": "Report Verification",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-040-document-q-a-red.png",
+   "sourceName": "JA-040 文档问答 Document Q&A,通用能力,红色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 143414,
+   "sha256": "8a6f0e3c23ea19a3abb1a2b5fc8a54df18377b9a8b23c5f7c670789b0d8dad49",
+   "kind": "agent-icon",
+   "theme": "red",
+   "agentId": "JA-040",
+   "nameZh": "文档问答",
+   "nameEn": "Document Q&A",
+   "category": "通用能力"
+  },
+  {
+   "file": "agents/ja-040-document-q-a-blue.png",
+   "sourceName": "JA-040 文档问答 Document Q&A,通用能力,蓝色.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "bytes": 158088,
+   "sha256": "24048a2a28e2b43a48a6fa7d8508d5e9ffe1a074df097bce034f5a8e5050d809",
+   "kind": "agent-icon",
+   "theme": "workspace",
+   "agentId": "JA-040",
+   "nameZh": "文档问答",
+   "nameEn": "Document Q&A",
+   "category": "通用能力"
+  },
+  {
+   "file": "icons-cards/cap-smart-query.png",
+   "sourceName": "ja-001-smart-query-blue.png",
+   "kind": "agent-icon-trimmed",
+   "derivedFrom": "agents/ja-001-smart-query-blue.png",
+   "size": [
+    388,
+    401
+   ],
+   "mode": "RGBA",
+   "bytes": 147950,
+   "sha256": "241564a52f0ce051db247076ae1f5427382e5d7e5ac28be8204e3332002b5fbb",
+   "note": "裁到 ink（源图留白不等），页面按 height 52 显示"
+  },
+  {
+   "file": "icons-cards/cap-smart-report.png",
+   "sourceName": "ja-002-3d-blue.png",
+   "kind": "agent-icon-trimmed",
+   "derivedFrom": "agents/ja-002-3d-blue.png",
+   "size": [
+    329,
+    351
+   ],
+   "mode": "RGBA",
+   "bytes": 107966,
+   "sha256": "a9e74a0960f3f8c8f0ed0aa5f589678c082a492e97d80f491eabc63b1485bde5",
+   "note": "裁到 ink（源图留白不等），页面按 height 52 显示"
+  },
+  {
+   "file": "icons-cards/cap-report-verify.png",
+   "sourceName": "ja-039-report-verification-blue.png",
+   "kind": "agent-icon-trimmed",
+   "derivedFrom": "agents/ja-039-report-verification-blue.png",
+   "size": [
+    451,
+    463
+   ],
+   "mode": "RGBA",
+   "bytes": 141807,
+   "sha256": "713ca86a053cd4e8c45ba279496b5c9d58f38437716a42afd0f78ca79804a2a8",
+   "note": "裁到 ink（源图留白不等），页面按 height 52 显示"
+  },
+  {
+   "file": "icons-cards/cap-smart-viz.png",
+   "sourceName": "ja-003-smart-visualization-blue.png",
+   "kind": "agent-icon-trimmed",
+   "derivedFrom": "agents/ja-003-smart-visualization-blue.png",
+   "size": [
+    370,
+    391
+   ],
+   "mode": "RGBA",
+   "bytes": 145915,
+   "sha256": "1e8e81a1da9b9ac4db1badfd356d2f0bc13165df99c524559f56a386af437c8a",
+   "note": "裁到 ink（源图留白不等），页面按 height 52 显示"
+  },
+  {
+   "file": "illustration/smart-report-drilling-design@2x.png",
+   "sourceName": "智能钻井报告设计-5@2x.png",
+   "size": [
+    2238,
+    2810
+   ],
+   "mode": "RGBA",
+   "bytes": 2191280,
+   "sha256": "b40d81a1f775336add69969ec6043158030a131d6f0f9d6ddb202351c2b02c3b",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "智能报告空态插画（设计侧原始 PNG，430×540 显示）"
+  },
+  {
+   "file": "illustration/smart-report-writing-zh@3x.png",
+   "sourceName": "MasterGo 1132:98850 @3x",
+   "size": [
+    1292,
+    1620
+   ],
+   "mode": "RGBA",
+   "bytes": 1269943,
+   "sha256": "c685c92ad467117ac773c401736b85bee80906ebe597bb6bb6f1368484ca270a",
+   "kind": "illustration",
+   "theme": "both",
+   "note": "中文本地化版（画板内文字已压入图），备用"
+  }
+ ]
+}

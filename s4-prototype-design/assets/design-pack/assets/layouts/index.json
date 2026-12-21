@@ -1,0 +1,628 @@
+{
+  "schema": "oio-s4-layouts/1",
+  "updatedAt": "2026-12-03T19:20:00+08:00",
+  "purpose": "公共布局层（Layout 层）：跨产品复用的页面骨架。新页面先在这里选骨架，选不到才用产品层，再没有才重新设计。",
+  "source": "JuraWorkSpace - V4.2 / file 193434043737060 / page 544:23326",
+  "ids": {
+    "family": "L-A 首页型 / L-B 会话型 / L-C 工作空间型 / L-D 管理型",
+    "instance": "L-<family><序号>，如 L-A1；同一骨架的不同状态用 -state 后缀",
+    "note": "新登记一律追加，不改已有 id；废弃的标 status=deprecated 并写 replacedBy"
+  },
+  "geometry": {
+    "sidebar": 264,
+    "contentColumn": [
+      1158,
+      1160
+    ],
+    "topBar": 64,
+    "statusBar": 56,
+    "card": [
+      271,
+      261
+    ],
+    "cardGap": 25,
+    "canvas": [
+      1920,
+      1080
+    ]
+  },
+  "fallback": {
+    "order": [
+      "common",
+      "product",
+      "redesign"
+    ],
+    "meaning": {
+      "common": "公共层已有同骨架 → 直接采用，不改结构",
+      "product": "公共层没有 → 先找该产品自己的页面（assets/<产品>/pages）",
+      "redesign": "两层都没有 → 按整体风格新设计，必须登记为新产品件并写设计理由"
+    },
+    "rule": "assets/design-system/S4-RULES.md R11"
+  },
+  "layouts": [
+    {
+      "id": "L-A1",
+      "name": "新建会话（默认态）",
+      "family": "L-A",
+      "module": "智能助手 / 入口",
+      "size": [
+        1920,
+        880
+      ],
+      "source": {
+        "fileId": "193434043737060",
+        "nodeId": "1329:024829"
+      },
+      "screenshot": "home-1329-024829.webp",
+      "shell": {
+        "type": "HomeShell",
+        "statue": "default",
+        "leftSidebar": true,
+        "header": false,
+        "aiIcon": false
+      },
+      "skeleton": [
+        "侧栏 264（logo / 导航 4 项 / 历史分组 / 用户区）",
+        "主区居中内容列 1160",
+        "吉祥物 98×126",
+        "主标题 Display/H1 32/600/40",
+        "副标题 Product/Body LG 16/22 两行",
+        "输入卡 1158×150（工具行 + 上下文胶囊行）",
+        "「通用智能体能力」标题 + 能力卡 4×271×261（gap 25）"
+      ],
+      "slots": [
+        "hero",
+        "composer",
+        "capability-grid"
+      ],
+      "components": [
+        "WS-01 ProductSidebar",
+        "WS-12 HeroBlock",
+        "WS-02 Composer",
+        "WS-13 CapabilitySection",
+        "WS-05 CapabilityCard"
+      ],
+      "whenToUse": "产品入口 / 任务发起 / 能力导航；主体是「选一个能力开始」而不是「看一份结果」",
+      "status": "implemented",
+      "implementedAt": "preview#/home",
+      "impl": "assets/layouts/templates/page-home.html",
+      "template": "page-home",
+      "implModules": [
+        "hero",
+        "composer",
+        "cards"
+      ],
+      "implPages": {
+        "home": "hero composer cards"
+      },
+      "implNote": "首页骨架：欢迎语 → 输入区 → 能力卡；内容列受 --content-w（1160）约束并居中（R40）",
+      "updatedAt": "2026-12-03T16:10:00+08:00"
+    },
+    {
+      "id": "L-A2",
+      "name": "新建会话（已选智能体）",
+      "family": "L-A",
+      "module": "智能助手 / 入口",
+      "size": [
+        1920,
+        880
+      ],
+      "source": {
+        "fileId": "193434043737060",
+        "nodeId": "1329:024830"
+      },
+      "screenshot": "home-agent-selected-1329-024830.webp",
+      "shell": {
+        "type": "HomeShell",
+        "statue": "default",
+        "leftSidebar": true,
+        "header": false
+      },
+      "skeleton": [
+        "与 L-A1 同构，仅状态差异",
+        "输入卡内出现智能体胶囊 108×28（左 576..683）",
+        "下方胶囊行中项由「选择智能体」变为填充态",
+        "能力卡选中：2px Color/Border/Focus 描边 + Surface/Hover 底",
+        "提问实例文字变 Color/Text/Link，右侧出现 14px 对勾"
+      ],
+      "slots": [
+        "hero",
+        "composer",
+        "capability-grid"
+      ],
+      "components": [
+        "WS-04 AgentChip",
+        "WS-05 CapabilityCard(selected)"
+      ],
+      "whenToUse": "L-A1 的选中态；不要单独拿来当另一种骨架",
+      "status": "implemented",
+      "implementedAt": "preview#/home/agent-selected",
+      "derivedFrom": "L-A1"
+    },
+    {
+      "id": "L-B1",
+      "name": "会话页（连续对话 + 回答卡）",
+      "family": "L-B",
+      "module": "智能助手 / 对话",
+      "size": [
+        1920,
+        1016
+      ],
+      "source": {
+        "fileId": "193434043737060",
+        "nodeId": "1329:048887"
+      },
+      "screenshot": "chat-1329-048887.webp",
+      "shell": {
+        "type": "WorkspaceShell",
+        "statue": "AI FullScreen",
+        "leftSidebar": true,
+        "header": false,
+        "aiAssistant": false,
+        "documentToolbar": false,
+        "runtimeStatus": true
+      },
+      "skeleton": [
+        "侧栏 264",
+        "顶栏 64（标题 20/600 + 右上 3 个图标）",
+        "消息流：用户气泡 200×44（紫→蓝渐变，右对齐）+ 时间戳 11 右对齐",
+        "回答卡 1158 宽（卡头 15 + 内框 + 说明 + 操作行 33 + 卡脚 4 图标）",
+        "输入区 108（输入行 + 三枚 pill 20 高 + 麦克风 + 发送 40×40）",
+        "状态栏 56（可追溯徽标 24 + 证据链与运行状态 + 最近事件 + 右侧核验/运行状态）"
+      ],
+      "slots": [
+        "topbar",
+        "message-stream",
+        "composer",
+        "statusbar"
+      ],
+      "components": [
+        "WS-06 ChatBar",
+        "WS-07 MessageBubble",
+        "WS-08 AnswerCard",
+        "WS-02 Composer.chat",
+        "WS-09 StatusBar"
+      ],
+      "whenToUse": "连续交互、需要展示推理过程与证据链的场景",
+      "status": "implemented",
+      "implementedAt": "preview#/chat",
+      "impl": "assets/layouts/templates/page-chat.html",
+      "template": "page-chat",
+      "implModules": [
+        "head",
+        "thread",
+        "composer",
+        "evi"
+      ],
+      "implPages": {
+        "chat": [
+          "head",
+          "thread",
+          "composer",
+          "evi"
+        ]
+      },
+      "implNote": "对话骨架：顶栏 → 消息流（内容列 960 居中）→ 输入区 → 证据条 36；B2 多一个更多菜单浮层",
+      "updatedAt": "2026-12-03T16:10:00+08:00"
+    },
+    {
+      "id": "L-B2",
+      "name": "会话页 + 更多菜单",
+      "family": "L-B",
+      "module": "智能助手 / 对话",
+      "size": [
+        1920,
+        1016
+      ],
+      "source": {
+        "fileId": "193434043737060",
+        "nodeId": "1329:048888"
+      },
+      "screenshot": "chat-menu-1329-048888.webp",
+      "shell": {
+        "type": "WorkspaceShell",
+        "statue": "AI FullScreen",
+        "runtimeStatus": true
+      },
+      "skeleton": [
+        "与 L-B1 同构",
+        "右上三点按钮下方浮出菜单 178×176（4×44）",
+        "菜单项：重命名 / 置顶聊天 / 保存对话 / Delete（危险色）"
+      ],
+      "slots": [
+        "topbar",
+        "message-stream",
+        "composer",
+        "statusbar",
+        "popover"
+      ],
+      "components": [
+        "WS-10 ContextMenu"
+      ],
+      "whenToUse": "会话的次级操作；任何页面右上「…」都复用这套菜单几何",
+      "status": "implemented",
+      "implementedAt": "preview#/chat/menu",
+      "derivedFrom": "L-B1",
+      "impl": "assets/layouts/templates/page-chat.html",
+      "template": "page-chat",
+      "implModules": [
+        "head",
+        "thread",
+        "composer",
+        "evi",
+        "menu"
+      ],
+      "implPages": {
+        "chat": [
+          "head",
+          "thread",
+          "composer",
+          "evi",
+          "menu"
+        ]
+      },
+      "implNote": "对话骨架：顶栏 → 消息流（内容列 960 居中）→ 输入区 → 证据条 36；B2 多一个更多菜单浮层",
+      "updatedAt": "2026-12-03T16:10:00+08:00"
+    },
+    {
+      "id": "L-D1",
+      "name": "工作空间管理（我的工作）",
+      "family": "L-D",
+      "module": "管理型 / 列表页",
+      "size": [
+        1920,
+        1080
+      ],
+      "source": {
+        "fileId": "193434043737060",
+        "nodeId": "1043:220120"
+      },
+      "d2c": "_incoming/d2c/work/03-00-01-Workspace-Management-State=Default.html",
+      "screenshot": "board-l-d.webp",
+      "shell": {
+        "type": "HomeShell",
+        "statue": "default",
+        "leftSidebar": true,
+        "header": true,
+        "aiIcon": false
+      },
+      "tone": "navy",
+      "skeleton": [
+        "侧栏 264（同 L-A/L-B 外壳）",
+        "Page Header 200：padding 40/32，插画 Header-Background 1658×200 绝对右对齐，标题 Display/H1 32/600/40，描述 Body LG 16/22 gap 12",
+        "Header 底部：Tabs（我创建的 / 我参与的 / 全部）项高 56、间距 24、激活 3px 下划线 + CTA「+ 新增工作空间」151×48",
+        "工具栏 88：搜索 360×46 + 类型下拉 188×46 + 排序下拉 140×46 + 右端视图切换 84×42（项 38×34）",
+        "内容区 padding 0 32 32 + 卡片网格 repeat(3,1fr) gap 20（列宽 517）",
+        "分页 40：上一页 / 1 / 2 / 下一页，按钮 40×40"
+      ],
+      "slots": [
+        "page-header",
+        "tabs",
+        "cta",
+        "toolbar",
+        "card-grid",
+        "pager"
+      ],
+      "components": [
+        "WS-01 ProductSidebar",
+        "WS-14 WorkspaceCard"
+      ],
+      "whenToUse": "管理型列表：要在一屏里浏览/筛选/分页一批同类实体（工作空间、智能体、成果），主体是「列表与筛选」而不是「发起任务」",
+      "status": "implemented",
+      "implementedAt": "preview/pages/04-work.html（#/work）",
+      "metrics": {
+        "screenshot": "_probe/ld1.png",
+        "cardSize": [
+          517,
+          164
+        ],
+        "gridColumns": 3,
+        "note": "卡片宽由栅格列宽推导，不再写死 544；高度 min 164，随描述 1–2 行浮动"
+      },
+      "impl": "assets/layouts/templates/page-list.html",
+      "template": "page-list",
+      "implModules": [
+        "bg"
+      ],
+      "implPages": {
+        "work": "bg",
+        "agents": ""
+      },
+      "implNote": "页头 / 工具栏 / 网格 / 分页三行骨架；贴边版本（work）带背景插画，内缩版本（agents）不带",
+      "updatedAt": "2026-12-03T15:20:00+08:00"
+    },
+    {
+      "id": "L-C1",
+      "name": "智能报告首页（空状态）",
+      "family": "L-C",
+      "module": "工作空间型 / 文档工作台",
+      "size": [
+        1920,
+        1080
+      ],
+      "source": {
+        "fileId": "193434043737060",
+        "nodeId": "1043:227950"
+      },
+      "d2c": "_incoming/d2c/report/smart-report.html",
+      "screenshot": "board-report.webp",
+      "shell": {
+        "type": "WorkspaceShell",
+        "statue": "default",
+        "leftSidebar": true,
+        "header": true,
+        "aiIcon": true,
+        "documentToolbar": false,
+        "runtimeStatus": false
+      },
+      "tone": "neutral",
+      "skeleton": [
+        "图标轨 72：顶部 padding 16，logo 48（r12）+ 4 个导航项 48×48（gap 8，图标 20，激活 #EAF3FF + 3×32 指示条）",
+        "顶栏 64（白）：返回 36×36 + 类型图标 44×44（#EAF3FF r8）+ 标题 18/700/24 + 草稿徽标 h22 + 来源提示 12/18；中段上下文条 722（智能报告 + 对象下拉 + 模板下拉）；右侧 分享/导出/收起",
+        "主体 980 = 资源面板 276（白，组头 48、搜索 h32、树行 h28）+ 大纲 300（#FBFCFE，头 52、条目 h32、底栏 48）+ 画布 1272",
+        "画布空状态：主体 1080×540 gap 70，插画 430×540 | 信息列 580（徽标 h30 + 标题 32/600/40 + 说明 14/22 + 三卡 134 + CTA h48 r999）",
+        "右下角浮动 AI 按钮 52（白圆 + 44 图）"
+      ],
+      "slots": [
+        "icon-rail",
+        "report-header",
+        "context-bar",
+        "resource-tree",
+        "outline",
+        "canvas-empty",
+        "ai-fab"
+      ],
+      "components": [
+        "WS-01 ProductSidebar",
+        "JURA-03 Tag",
+        "JURA-04 Button"
+      ],
+      "whenToUse": "文档工作台：左侧选资源、中间看结构、右侧写正文的三栏式任务台；空状态先给「从资料开始」的引导，有内容时切换为编辑器",
+      "status": "implemented",
+      "implementedAt": "preview/pages/05-report.html（#/report）",
+      "metrics": {
+        "full": 5.01,
+        "rail": 2.44,
+        "head": 6.88,
+        "res": 6.76,
+        "outline": 5.18,
+        "canvas": 4.57
+      },
+      "geometry": {
+        "rail": 72,
+        "head": 64,
+        "res": 276,
+        "outline": 300,
+        "canvas": 1272,
+        "body": 980,
+        "empty": [
+          1080,
+          540
+        ],
+        "illustration": [
+          430,
+          540
+        ],
+        "aiFab": 52
+      },
+      "discrepancy": [
+        "顶栏标题字体（普惠体 3.0）与画板 Inter 混排字宽差 3–9px",
+        "资源树组头图标为近似件，画板另有专属 icon",
+        "空状态插画为 D2C 1x 导出，2x 屏偏软"
+      ],
+      "gaps": [
+        "RP-01 资源树未抽契约（树行/搜索/组头目前写在 pages.css）",
+        "RP-02 章节大纲未抽契约",
+        "组头图标为近似件"
+      ],
+      "impl": "assets/layouts/templates/page-workarea.html",
+      "implModules": [
+        "res",
+        "outline",
+        "canvas",
+        "worklist",
+        "docbar",
+        "evi"
+      ],
+      "implPages": {
+        "report": "res outline canvas docbar evi",
+        "diagnose": "res canvas evi"
+      },
+      "implNote": "工作区骨架：head 跨满宽；body = 资源面板 276 | 大纲 300 | 画布 | 清单 400（按 modules 显示）；证据条 36 固定页底、横穿除左轨整宽。已换装：/report、/diagnose；待换装：/judge、/report/outline。docbar = 文档工具条 40，可选模块，出现时横跨 outline+content 两列、位于它们上方（.pw__stage > .pw__docbar + .pw__stage-row）；内容来自页面 @fill docbar。",
+      "template": "assets/layouts/templates/page-workarea.html",
+      "updatedAt": "2026-12-03T15:45:00+08:00",
+      "implPending": {
+        "judge": "仍手写 .rp-*，视觉已与模板一致（evi 36 由 CSS 统一）",
+        "report/outline": "仍手写，待补右预览后换装"
+      }
+    },
+    {
+      "id": "L-E1",
+      "name": "智能体市场（我的智能体）",
+      "family": "L-E",
+      "module": "智能体 / 市场",
+      "size": [
+        1920,
+        1460
+      ],
+      "source": {
+        "fileId": "193434043737060",
+        "nodeId": "1132:416062"
+      },
+      "screenshot": "market-1132-416062.webp",
+      "shell": {
+        "type": "HomeShell",
+        "statue": "default",
+        "leftSidebar": true,
+        "header": true,
+        "aiIcon": true
+      },
+      "skeleton": [
+        "侧栏 264",
+        "内容列 1160 居中（x 512→1672）",
+        "页头 200（标题 + 描述 + 背景插画 + 右上「新增」）",
+        "页签行（我参与的 / 我创建的 / 全部）",
+        "我的收藏：标题行（星标图标 + 更多›）+ 横排 4 卡",
+        "为你推荐 / 最近上新：两栏并列，各 3 卡 + 换一换/更多",
+        "全部智能体：标题 + 右侧搜索；左分类筛选 180 + 右分组网格 4 列（按领域分组，组标题带计数）"
+      ],
+      "impl": "assets/layouts/templates/page-market.html",
+      "template": "page-market",
+      "implModules": [
+        "fav",
+        "recs",
+        "all"
+      ],
+      "implPages": {
+        "agents": "fav recs all"
+      },
+      "implPending": {},
+      "implNote": "模板已建（收藏架 / 双栏推荐 / 左筛选右分组网格三模块）；页面迁移放 P3。卡片栅格：收藏 4 列、推荐两栏、分组网格 4 列，间距均 25（--spacing-gap-card）。",
+      "updatedAt": "2026-12-03T16:35:00+08:00",
+      "gaps": [
+        "筛选分类项的选中态样式未定",
+        "卡片悬停交互待统一（见 _plan/layout-followups.md）"
+      ],
+      "status": "implemented",
+      "whenToUse": "市场型：一页里同时有「精选/推荐/上新」多个货架，以及「左分类筛选 + 右按领域分组」的全量区；主体是浏览与收藏，不是发起任务",
+      "components": [
+        "WS-01 ProductSidebar",
+        "WS-14 WorkspaceCard",
+        "JURA-22 Tabs",
+        "WS-28 SearchBox",
+        "JURA-03 Icon"
+      ],
+      "implementedAt": "2026-12-03",
+      "slots": [
+        "page-header",
+        "tabs",
+        "favorites",
+        "recommend",
+        "latest",
+        "all-filter",
+        "all-groups"
+      ]
+    },
+    {
+      "id": "L-F1",
+      "name": "配置页（列表 + 表单 + 版本历史）",
+      "family": "L-F",
+      "module": "配置 / 规则管理",
+      "size": [
+        1920,
+        1080
+      ],
+      "source": {
+        "kind": "invented",
+        "note": "技能内新建的配置页骨架：R002 随钻 PRD §9.1 P-04 要求「列表 + 表单 + 版本历史」三块同屏，现有 page-list 装不下；无 MG 画板可对。"
+      },
+      "skeleton": [
+        "页头：标题 + 说明 + 右侧动作（保存草稿 / 发布）",
+        "左列表 320（规则名 + 当前版本 + 状态）",
+        "中表单（flex，可滚）：阈值 / 窗口 / 持续 / 等级 / 适用范围",
+        "右版本历史 280（只读，选中版本高亮）"
+      ],
+      "slots": [
+        "head",
+        "list",
+        "form",
+        "history"
+      ],
+      "components": [
+        "JURA-37 FilterBar",
+        "JURA-08 Switch",
+        "JURA-36 Timeline",
+        "JURA-10 Modal"
+      ],
+      "whenToUse": "需要「选中一条配置 → 改它 → 看它的历史」三块同屏的配置类页面；只有列表没有编辑的用 page-list",
+      "status": "implemented",
+      "impl": "assets/layouts/templates/page-config.html",
+      "template": "page-config",
+      "implModules": [
+        "list",
+        "form",
+        "history"
+      ],
+      "implPages": {},
+      "implPending": {
+        "drill/rules": "list form history"
+      },
+      "implNote": "左 320 / 中自适应 / 右 280；≤1439 收窄为 280+240，≤1199 历史区折到底部整宽",
+      "updatedAt": "2026-12-03T18:24:00+08:00",
+      "shell": {
+        "type": "Custom",
+        "note": "技能内新建，无 MG shell"
+      },
+      "screenshot": null
+    },
+    {
+      "id": "L-G1",
+      "name": "产品型作业页（独立产品外壳 + 满宽作业区）",
+      "family": "L-G",
+      "module": "独立产品 / 岗位作业面",
+      "size": [
+        1440,
+        900
+      ],
+      "source": {
+        "kind": "frozen-sample",
+        "note": "以定稿页 /drill/live 为唯一依据；存档见 assets/design-system/reference/（源码 + 1440/全页截图）"
+      },
+      "skeleton": [
+        "顶栏 56：产品名 + 一级导航 + 右侧上下文/状态",
+        "左二级导航 200（可选）：分组 + 导航项 + 角标",
+        "主区满宽：面包屑 → 标题/副标题+状态 → 工具条 → 提示条(可选) → 指标带(4-6) → 作业区(主列 + 侧列 320)"
+      ],
+      "slots": [
+        "nav",
+        "acts",
+        "hero",
+        "aside",
+        "main"
+      ],
+      "components": [
+        "JURA-12 Tag",
+        "JURA-34 CurveTrack",
+        "JURA-36 Timeline",
+        "JURA-37 FilterBar"
+      ],
+      "whenToUse": "PRD 说的是独立产品/作业系统、有自己的产品名与一级导航、岗位每天开着看的页面；工作区内的一页用 page-workarea / page-list",
+      "status": "implemented",
+      "impl": "assets/layouts/templates/page-app.html",
+      "template": "page-app",
+      "implModules": [
+        "hero",
+        "aside"
+      ],
+      "implPages": {
+        "drill/live": "hero aside",
+        "drill/identify": "hero aside",
+        "drill/alert": "hero aside"
+      },
+      "implPending": {},
+      "implNote": "P-01 已按此模板重建（公司主题 + 满宽 + 5 指标 + 轨迹/风险两列 + 8 道曲线）；P-02~P-07 也将落在此模板上。",
+      "screenshot": "drill-live-1440.webp",
+      "updatedAt": "2026-12-03T19:45:00+08:00"
+    }
+  ],
+  "skeletonsDefined": [
+    {
+      "family": "L-C",
+      "name": "工作空间型（Workspace Shell）",
+      "status": "implemented",
+      "note": "L-C1 已落地：图标轨 72 + 顶栏 64 + 资源面板 276 / 大纲 300 / 画布 1272 + 空状态 1080×540；来源帧 1043:227950",
+      "implemented": [
+        "L-C1"
+      ]
+    },
+    {
+      "family": "L-D",
+      "name": "管理型（Management Shell）",
+      "status": "implemented",
+      "note": "L-D1 已落地：Page Header 200 + Tabs + CTA 151×48 + 工具栏 88 + 3 列卡片网格 + 分页 40；来源帧 1043:220120",
+      "implemented": [
+        "L-D1"
+      ]
+    }
+  ]
+}

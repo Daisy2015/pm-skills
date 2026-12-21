@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="workspace">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>独立页 · S4 预览</title>
+<link rel="stylesheet" href="styles/fonts/fonts.css?v=0" />
+<link rel="stylesheet" href="styles/jura.tokens.css?v=0" />
+<link rel="stylesheet" href="styles/jura.bridge.css?v=0" />
+<link rel="stylesheet" href="styles/tones.css?v=0" />
+<link rel="stylesheet" href="styles/tokens.css?v=0" />
+<link rel="stylesheet" href="styles/components.css?v=0" />
+<link rel="stylesheet" href="styles/pages.css?v=0" />
+<link rel="stylesheet" href="styles/chat.css?v=0" />
+<link rel="stylesheet" href="styles/jura.components.css?v=0" />
+<link rel="stylesheet" href="styles/jura.icons.css?v=0" />
+<link rel="stylesheet" href="styles/layout.css?v=0" />
+<link rel="stylesheet" href="styles/ui.css?v=0" />
+<link rel="stylesheet" href="styles/embed.css?v=0" />
+</head>
+<body>
+<!-- 独立页：不含导航、不含五区；页面自己声明需要的区域 -->
+<div class="ws-app ws-app--bare">
+  <main class="ws-main">
+    <div id="view">
+      {{PAGES}}
+    </div>
+  </main>
+</div>
+<div class="ws-toast-wrap" id="toast"></div>
+<script src="scripts/controls.js"></script>
+<script src="scripts/ui.js"></script>
+</body>
+</html>

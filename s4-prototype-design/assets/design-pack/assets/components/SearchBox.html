@@ -1,0 +1,19 @@
+<!-- @defaults {"id":"jura-search","placeholder":"搜索","aria":"搜索"} -->
+<!-- 搜索框 SearchBox · 两个尺寸变体
+     variant=panel   面板内 32 高（前置放大镜，jura-search）
+     variant=toolbar 工具条 46 高（jura-searchbox） -->
+<!-- @frag panel -->
+<!-- 公共组件 WS-28 SearchBox（variant=panel）· 面板内检索框（32 高，前置放大镜）
+     variant=toolbar 见 SearchBox.html variant=toolbar（工具条 360×46） -->
+<label class="jura-search">
+  <span class="jura-ico jura-ico--mask jura-ico--pub-search-outline" aria-hidden="true"></span>
+  <input class="jura-search__input" id="{{id}}" type="search" placeholder="{{placeholder}}" aria-label="{{aria}}" autocomplete="off" />
+</label>
+
+<!-- @frag toolbar -->
+<!-- 公共组件 WS-28 SearchBox（variant=toolbar）· 工具条大搜索框（360×46）
+     与 variant=panel 同一组件，只是尺寸档不同（46 vs 32） -->
+<div class="jura-searchbox">
+  <span class="jura-ico jura-ico--mask jura-ico--pub-search-outline" aria-hidden="true"></span>
+  <input class="jura-searchbox__input" type="search" id="{{id}}" placeholder="{{placeholder}}" aria-label="{{aria}}" />
+</div>

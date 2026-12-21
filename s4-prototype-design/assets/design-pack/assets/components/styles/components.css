@@ -1,0 +1,608 @@
+/* ==========================================================================
+   JuraWorkSpace · 组件层（WS-C01 侧栏 / WS-C02 输入主操作 / WS-C05 能力卡 / WS-C13 Toast）
+   基准：MasterGo V4.2 / 1329:024829
+   规则：组件只暴露变量与结构，不写业务文案；文案由 pages 层或数据注入
+   ========================================================================== */
+
+/* ---------------------------------------------------------- WS-C01 侧栏
+   基准（MasterGo）：
+     展开 990:80783  State=Expanded  264×1080  padding 16  content 232
+     折叠 990:81807  State=Collapsed  72×1080  padding 16/0  nav 48
+     导航项 357:14870/357:14902  232×48  padding-x 16  gap 12  radius 12
+     历史项 1329:80328/1329:80641 232×38  padding 8/16  radius 8
+   交互（无特别说明处按 Ant Design / Element Plus 惯例）：
+     折叠切换 220ms；hover 底色；focus-visible 焦点环；折叠态 tooltip 延时 200ms
+   -------------------------------------------------------------------------- */
+.ws-sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  height: 100%;
+  padding: var(--pad-shell);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--sidebar-bg-grad);
+  /* 右边线用 inset 阴影画：保证 264 宽度下内容列仍是 232（用 border 会吃掉 1px）*/
+  box-shadow: inset -1px 0 0 var(--line);
+  overflow: hidden;
+  transition: width .22s cubic-bezier(.4, 0, .2, 1), flex-basis .22s cubic-bezier(.4, 0, .2, 1),
+              padding .22s cubic-bezier(.4, 0, .2, 1), background .22s linear;
+}
+
+/* 品牌行：logo 48 + 字标 + 收起键，padding-bottom 16（MasterGo 990:80786）*/
+.ws-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-component);
+  padding-bottom: var(--pad-shell);
+  flex: none;
+}
+.ws-brand__name {
+  font-family: Inter, var(--font-sans);
+  font-size: var(--fs-brand);      /* 18 */
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -.2px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  transition: opacity .16s linear;
+}
+.ws-brand__collapse {
+  margin-left: auto;
+  width: 32px; height: 32px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; padding: 0;
+  border-radius: var(--radius-input);   /* 8（MasterGo 容器 344 radius 8；DS 无 8 档别名，取 Input 8）*/
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background .15s, color .15s, opacity .15s;
+}
+/* 导航：列 + 8 间距（MasterGo Navigation Menu gap 8）*/
+.ws-nav { display: flex; flex-direction: column; gap: var(--gap-nav); flex: none; }
+
+.ws-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-compact);
+  height: var(--nav-h);
+  padding: 0 var(--nav-pad-x);
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  font-size: var(--fs-nav);        /* 16 */
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+/* 悬停与选中同底色（MG 历史项 hover 1329:80641 就是 #EAF3FF）；
+   两者靠「描边 + 指示条 + 品牌色文字」区分，避免只差一层浅灰看不出反馈 */
+.ws-nav__item:hover { background: var(--hover-tint); color: var(--text-1); }
+.ws-nav__item.is-active {
+  background: var(--brand-weak);
+  border-color: var(--color-border-selected);
+  color: var(--brand);
+}
+.ws-nav__item:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* 选中指示条 3×32（MasterGo 357:14905 Active Indicator）*/
+.ws-nav__indicator {
+  position: absolute;
+  left: -1px; top: 9px;           /* MG 357:14905：left 0 / top 10（-1/+? 抵掉 1px 透明边框）*/
+  width: 3px; height: 32px;
+  border-radius: var(--radius-tag);
+  background: var(--brand);
+  opacity: 0;
+  transform: scaleY(.4);
+  transition: opacity .15s, transform .18s cubic-bezier(.4, 0, .2, 1);
+}
+.ws-nav__item.is-active .ws-nav__indicator { opacity: 1; transform: none; }
+
+.ws-nav__icon-fill {
+  display: none;
+  position: absolute;                 /* 与描边图标同一落点，避免选中时位移 */
+  left: 16px; top: 50%;
+  transform: translateY(-50%);
+  width: 16px; height: 16px;
+  margin: 0;
+}
+.ws-nav__icon-fill > svg { width: 100%; height: 100%; display: block; }
+.ws-nav__item.is-active .ws-nav__icon { visibility: hidden; }
+.ws-nav__item.is-active .ws-nav__icon-fill { display: block; }
+
+.ws-nav__icon {
+  width: 16px; height: 16px;
+  flex: 0 0 16px;
+  margin: 0 var(--spacing-gap-field);                    /* 占满 20 的图标位（MasterGo icon 20），墨迹仍 16 */
+  display: block;
+  color: inherit;
+  transition: color .15s;
+}
+
+/* 历史会话 */
+.ws-history {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: var(--spacing-gap-compact);                 /* 导航底 296 → 分隔线 311（MasterGo 实测）*/
+  padding-top: var(--spacing-padding-card);
+  border-top: 1px solid var(--line); /* 分隔线横跨 232 内容宽（设计稿 x16..247）*/
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: opacity .14s linear;
+}
+.ws-history::-webkit-scrollbar { width: 4px; }
+.ws-history::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--radius-selectionbox); }
+
+/* 历史会话是「标题」，不是可点条目：无 hover 底、无焦点、无指针 */
+.ws-history__head {
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-padding-compact) var(--pad-shell);
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-1);
+  cursor: default;
+}
+.ws-history__head .jura-ico { width: 20px; height: 20px; flex: none; }
+
+.ws-history__group {
+  padding: var(--spacing-padding-compact) var(--pad-shell) 0;
+  font-size: var(--fs-cap);
+  line-height: 21px;
+  color: var(--text-3);
+}
+.ws-history__list { display: flex; flex-direction: column; }
+
+.ws-history__item {
+  position: relative;
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  height: 38px;
+  padding: var(--spacing-padding-compact) var(--pad-shell);
+  border-radius: var(--radius-input);
+  font-size: var(--fs-sub);
+  line-height: 22px;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s;
+}
+.ws-history__item:hover { background: var(--hover-tint); }
+.ws-history__item:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+.ws-history__title { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+/* 图标槽常驻（保留宽度，文本不位移），只做透明度淡入 —— 避免 hover 抖动 */
+.ws-history__item > .jura-ico:not(.ws-history__more) {
+  width: 16px; height: 16px; flex: none;
+  opacity: 0;
+  transition: opacity .12s linear;
+}
+.ws-history__item:hover > .jura-ico:not(.ws-history__more),
+.ws-history__item:focus-within > .jura-ico:not(.ws-history__more) { opacity: 1; }
+.ws-history__more {
+  position: absolute; top: 50%; right: var(--pad-shell);
+  width: 16px; height: 16px;
+  margin-top: calc(-1 * var(--spacing-gap-component));
+  color: var(--text-3);
+  opacity: 0;
+  transition: opacity .12s;
+}
+.ws-history__more.jura-ico--pub-pushpin-outline { right: calc(var(--pad-shell) + 22px); }
+.ws-history__item:hover .ws-history__more,
+.ws-history__item:focus-within .ws-history__more { opacity: 1; }
+.ws-history__item:hover .ws-history__title { padding-right: var(--spacing-padding-page); }
+
+/* 账户区（MasterGo 990:80809）*/
+.ws-user {
+  margin-top: auto;
+  display: flex; align-items: center; gap: var(--pad-shell);
+  padding-top: var(--pad-shell);
+  border-top: 1px solid var(--line);
+  flex: none;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.ws-user:hover .ws-user__avatar { box-shadow: 0 0 0 2px var(--color-surface-hover), 0 0 0 4px var(--color-border-default); }
+.ws-user__avatar {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-tag);
+  background: var(--brand);            /* MasterGo 990:80810 纯品牌蓝 #1769FF，不是渐变 */
+  color: var(--color-text-inverse);
+  font-family: Inter, var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  transition: box-shadow .15s;
+}
+.ws-user__meta { min-width: 0; flex: 1 1 auto; transition: opacity .14s linear; }
+.ws-user__name { font-family: Inter, var(--font-sans); font-size: var(--fs-body); font-weight: 700; line-height: 20px; color: var(--text-1); }
+.ws-user__role { font-family: Inter, var(--font-sans); font-size: var(--fs-2xs); line-height: 18px; color: var(--text-3); }
+.ws-user__chevron { width: 16px; height: 16px; flex: none; color: var(--text-3); transition: transform .15s; }
+
+/* ---------------- 折叠态 tooltip（Ant Design 手感：hover 200ms 出现，跟随元素）*/
+.ws-tip {
+  position: fixed;
+  z-index: var(--z-layer);
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--color-text-primary) 92%, transparent);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-cap);
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .14s ease, transform .14s ease;
+}
+.ws-tip.is-on { opacity: 1; transform: none; }
+
+/* ------------------------------------------------- WS-C02 输入主操作区 */
+.ws-composer {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  box-shadow: var(--shadow-input);
+  overflow: hidden;
+}
+
+.ws-composer__field {
+  position: relative;
+  height: 108px;
+  box-sizing: border-box;
+  padding: var(--spacing-padding-component) var(--spacing-padding-section) 0;
+}
+.ws-composer__input {
+  width: 100%; height: 46px;
+  border: 0; outline: 0; resize: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sub);
+  line-height: 22px;
+  color: var(--text-1);
+  padding: 0;
+}
+.ws-composer__input::placeholder { color: var(--text-4); }
+
+.ws-composer__tools {
+  position: absolute;
+  left: 22px; right: 10px; bottom: 10px;
+  height: 36px;
+  display: flex; align-items: center;
+}
+.ws-composer__add {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-2);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ws-composer__add:hover { background: var(--color-surface-table-header); }
+.ws-composer__tools-right { margin-left: auto; display: flex; align-items: center; gap: var(--spacing-gap-section); }
+.ws-composer__tools-right .ws-composer__mic {
+  width: 14px; height: 18px;             /* 设计稿 ink 13×18 @1591,356 */
+  position: relative; top: -1px;
+  background: var(--text-3);             /* = Text/Tertiary */
+  -webkit-mask: url("../../icons/public/audio_outline.svg") center / contain no-repeat;
+  mask: url("../../icons/public/audio_outline.svg") center / contain no-repeat;
+  cursor: pointer;
+}
+.ws-composer__send {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-card);   /* 设计稿实测 36×36 / r=10（= Radius/Card）*/
+  background-image: linear-gradient(90deg, var(--color-ai-accent), var(--color-action-primary));
+  border: 0;
+  color: var(--color-text-inverse);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background .15s, opacity .15s;
+}
+.ws-composer__send:hover { background: var(--brand-hover); }
+/* 首页发送键：设计稿 bbox (1624,347)，flex 落点 (1625,348) → 反向补 1px */
+.ws-hero .ws-composer__send { position: relative; top: -1px; left: -1px; }
+
+.ws-composer__bar {
+  height: 41px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-sub);
+  display: flex; align-items: center;
+  gap: var(--spacing-gap-page);
+  padding: 0 var(--spacing-padding-section) 0 var(--spacing-padding-page);
+}
+.ws-chip {
+  display: flex; align-items: center; gap: var(--spacing-gap-field);
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+  cursor: pointer;
+  background: none; border: 0; padding: 0;
+  font-family: var(--font-sans);
+}
+.ws-chip:hover { color: var(--brand); }
+.ws-chip:hover .jura-ico { color: var(--brand); }
+.ws-chip .jura-ico { width: 16px; height: 16px; color: var(--text-2); }
+
+/* ---------------------------------------------------- WS-C05 能力卡片 */
+.ws-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--card-w));
+  gap: var(--gap-card);
+}
+
+.ws-cap-card {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  box-sizing: border-box;
+  padding: var(--spacing-padding-container) var(--spacing-padding-container) 0 var(--spacing-padding-section);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: box-shadow .18s, border-color .18s, transform .18s;
+}
+.ws-cap-card:hover {
+  border-color: color-mix(in srgb, var(--brand) 20%, var(--color-surface-card));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand) 10%, transparent);
+  transform: translateY(-2px);
+}
+.ws-cap-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.ws-cap-card__icon { height: 48px; width: auto; display: block; margin: var(--spacing-gap-field) 0 0 var(--spacing-gap-component); }
+.ws-cap-card__tag {
+  position: absolute;
+  top: 19px; right: 19px;
+  height: 24px;
+  padding: 0 var(--spacing-padding-compact);
+  border-radius: var(--radius-component);
+  background: var(--brand-weak);
+  color: var(--brand);
+  font-size: var(--fs-tiny);
+  line-height: 24px;
+}
+.ws-cap-card__title {
+  margin: var(--spacing-gap-section) 0 0;
+  font-size: var(--fs-card-t);
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.ws-cap-card__desc {
+  margin: var(--spacing-gap-component) 0 0;
+  font-size: var(--fs-tiny);
+  line-height: 22px;
+  color: var(--text-3);
+  height: 49px;
+  overflow: hidden;
+}
+.ws-cap-card__rule { height: 1px; background: var(--line-weak); margin: var(--spacing-gap-component) 0 0; }
+.ws-cap-card__label { margin: var(--spacing-gap-compact) 0 0; font-size: var(--fs-tiny); color: var(--text-3); line-height: 12px; }
+.ws-cap-card__example { margin: var(--spacing-gap-section) 0 0; font-size: var(--fs-sub); color: var(--text-2); line-height: 14px; }
+
+/* ------------------------------------------------------------ WS-C13 Toast */
+.ws-toast-wrap {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: var(--spacing-gap-component);
+  z-index: var(--z-tooltip); pointer-events: none;
+}
+.ws-toast {
+  background: color-mix(in srgb, var(--color-text-primary) 90%, transparent);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-tiny);
+  line-height: 20px;
+  padding: var(--spacing-padding-compact) var(--spacing-padding-card);
+  border-radius: var(--radius-component);
+  box-shadow: var(--shadow-pop);
+  animation: ws-toast-in .18s ease-out;
+}
+@keyframes ws-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------ 通用图标 */
+.jura-ico {
+  width: 18px; height: 18px;
+  display: block;
+  flex: 0 0 auto;
+  color: currentColor;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jura-ico.is-fill { fill: currentColor; stroke: none; }
+img.jura-ico { object-fit: contain; }
+
+/* 发送箭头：用 DS 纸飞机位图做遮罩，颜色取按钮前景（可随主题变白/变色） */
+.ws-send__glyph {
+  width: 13px; height: 11px;      /* 字形从设计稿按 1:1 像素提取（含抗锯齿）*/
+  background: currentColor;
+  -webkit-mask: url("../../images/product/icon-send.png") center / 100% 100% no-repeat;
+  mask: url("../../images/product/icon-send.png") center / 100% 100% no-repeat;
+  margin: var(--spacing-gap-field) 0 0 var(--spacing-gap-field);
+}   /* 位图图标：颜色已烘焙在 PNG 内（等于 Icon/Secondary 灰蓝），不随主题 */
+
+/* --------------------------------------------------------------------------
+   [hidden] 兜底
+   组件类普遍声明了 display:flex/grid，会覆盖 UA 样式表里 [hidden]{display:none}，
+   导致 hidden 属性失效（对话页、智能体胶囊都踩过）。统一在此提高优先级。
+   -------------------------------------------------------------------------- */
+[hidden] { display: none !important; }
+
+/* ---------------- DS 图标（SVG 掩膜，颜色取 currentColor → 随主题） */
+.jura-ico--mask{display:inline-block;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;flex:none}
+.ws-nav__item.is-active{color:var(--brand)}
+.jura-ico--pub-pushpin-outline{width:var(--ico-size,16px);height:var(--ico-size,16px);-webkit-mask-image:url("../../icons/public/pushpin_outline.svg");mask-image:url("../../icons/public/pushpin_outline.svg")}
+
+/* ---------------- WS-C14 WorkspaceCard 工作空间卡 ----------------
+   几何真值：dev cloud-smart-web 4.8.0 · workspaceManagement/index.vue
+     .workspace-card → min-height 164 / 圆角 12 / 描边 1
+     .card-body → padding 16 16 8、gap 12；.card-footer → 高 52、上描边
+     .card-title → 18/26 700；.card-tag → 高 24、padding 0 8、圆角 999、13/21
+   视觉真值仍为 DS：颜色/字体/圆角/阴影全走 token */
+.ws-wscard {
+  display: flex;
+  flex-direction: column;
+  min-height: 164px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ws-wscard:hover,
+.ws-wscard:focus-visible {
+  border-color: var(--color-border-selected);
+  box-shadow: var(--shadow-card);
+  outline: none;
+}
+.ws-wscard__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-gap-compact);
+  padding: var(--spacing-padding-card) var(--spacing-padding-card) var(--spacing-padding-compact);
+}
+.ws-wscard__icon {
+  width: 64px; height: 64px;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brand-weak);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.ws-wscard__icon img { width: 64px; height: 64px; object-fit: cover; }
+.ws-wscard__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-gap-field); }
+.ws-wscard__title-row { display: flex; align-items: center; gap: var(--spacing-gap-component); }
+.ws-wscard__title {
+  flex: 1; min-width: 0;
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: var(--type-font-size-lg);  /* 18，组件 Workspace Title */
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--text-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* 置顶图钉（画板卡片右上角，替换组件里的三点） */
+.ws-wscard__pin {
+  width: 16px; height: 16px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; padding: 0; background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color .15s;
+}
+.ws-wscard__pin:hover { color: var(--brand); }
+.ws-wscard__pin[aria-pressed="true"] { color: var(--brand); }
+.ws-wscard__more {
+  width: 16px; height: 16px; flex: none;
+  border: 0; padding: 0;
+  background: var(--text-3);
+  -webkit-mask: url("../../icons/public/more_outline.svg") center / contain no-repeat;
+  mask: url("../../icons/public/more_outline.svg") center / contain no-repeat;
+  opacity: .75;
+  cursor: pointer;
+}
+.ws-wscard__more:hover { opacity: 1; }
+.ws-wscard__desc {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: var(--fs-sub);             /* 14 */
+  line-height: 22px;
+  color: var(--text-3);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+.ws-wscard__tags { display: flex; align-items: center; gap: var(--spacing-gap-field); padding: var(--spacing-padding-input-vertical) 0 0; min-width: 0; }
+.ws-wscard__tag {
+  height: 24px; padding: 0 var(--spacing-padding-compact);
+  display: inline-flex; align-items: center; gap: var(--spacing-gap-field);
+  background: var(--color-surface-page);   /* Surface/Page #eff4fa */
+  color: var(--color-text-secondary);      /* 标签文字不随 tone，恒为中性次级 */
+  font-size: var(--fs-tiny);               /* 13 */
+  line-height: 21px;
+  white-space: nowrap;
+  min-width: 0;
+  border-radius: var(--radius-component);
+}
+.ws-wscard__foot {
+  margin-top: auto;
+  flex: none;
+  height: 52px;
+  padding: 0 var(--spacing-padding-card);
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.ws-wscard__owner { display: flex; align-items: center; gap: var(--spacing-gap-component); min-width: 0; }
+.ws-wscard__avatar {
+  width: 24px; height: 24px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-tag);
+  background: var(--brand);
+  color: var(--color-text-inverse);
+  font-family: var(--font-latin);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  line-height: 14px;
+}
+.ws-wscard__name { font-family: var(--font-latin); font-size: var(--fs-sub); line-height: 22px; color: var(--text-1); }
+.ws-wscard__date { font-family: var(--font-latin); font-size: var(--fs-sub); line-height: 22px; color: var(--text-3); }
+
+/* ==========================================================================
+   智能助手悬浮球 .ai-fab（全站统一，2026-11-27 定稿）
+   规格：默认位置全站一致 —— right 24px / bottom 178px（与智能报告页同一位置，
+        每页都用同一组值，切页不会跳）；
+        48×48 圆形按钮；用户可拖拽，拖后位置记在 localStorage，换页保持；
+        图片取资源库 assets/ai-assistant.png（智能助手）。
+   用法：<button class="ai-fab" aria-label="AI 助手"><img src="assets/ai-assistant.png" width="48" height="48" alt=""></button>
+   其它页面若出现智能悬浮助手，一律复用 .ai-fab，不要各自写定位。
+   ========================================================================== */
+.ai-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 178px;              /* 与智能报告页一致，全站统一（用户 2026-11-27 定） */
+  z-index: var(--z-sticky);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle, var(--line));
+  border-radius: var(--radius-tag);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  cursor: grab;
+  touch-action: none;          /* 触摸拖动时不要滚页面 */
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.ai-fab:hover { transform: translateY(-1px) scale(1.04); }
+.ai-fab:active { transform: scale(1); }
+.ai-fab:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.ai-fab img { display: block; width: 48px; height: 48px; border-radius: var(--radius-tag); object-fit: cover; }
+/* 助手只出现在「详情/编辑」态：智能报告的空状态（默认首页）不显示，
+   生成稿之后（.is-created）才出现；单井诊断页属于详情页，常显 */
+.ws-page--report:not(.is-created) .ai-fab { display: none; }
+.ai-fab.is-dragging { cursor: grabbing; transition: none; transform: none; }
+.ai-fab.is-dragging:hover { transform: none; }
+
+/* ===== 2026-11-30 从打包备份回填：CSS 事故丢失的规则 ===== */
+.ws-wscard__tag span:not(.jura-ico) {overflow: hidden; text-overflow: ellipsis;}
+.ws-wscard__tag .jura-ico {width: 16px; height: 16px; flex: none;}
+.ws-wscard__tags .ws-wscard__dot {margin: 0 var(--spacing-gap-component);}
+.ws-wscard__dot {width: 3px; height: 3px; border-radius: 50%; background: var(--text-3); flex: none;}
+
+/* ============================================================================

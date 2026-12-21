@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>邻井匹配与对比 · 压裂参数优选</title>
+<!--
+page-spec
+page: P-02
+name: 邻井匹配与对比
+functions: FR-001、FR-002
+task: 按条件筛选可比邻井并勾选纳入对比与推荐的邻井
+entry: 由 P-01 或顶部导航进入；返回 P-01，下一步进入 P-03
+roles: 压裂工程师
+capabilities: 未核，仅模拟
+states: 筛选校验错误、无命中空态、缺数不评分、已选不足 3 口、正常
+scenarios: SD-02
+questions: Q02、Q03、Q06、Q07
+route: /neighbor-compare
+-->
+<link rel="stylesheet" href="../assets/theme/tokens.css">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/theme/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">压</div>
+      <div>
+        <div class="brand-name">压裂参数优选</div>
+        <div class="brand-sub">FRACTURING PARAMETER OPTIMIZATION</div>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="P-01-home.html">工作台</a>
+      <a href="P-02-neighbor-compare.html">邻井匹配</a>
+      <a href="P-03-recommendation.html">参数推荐</a>
+      <a href="P-04-plan.html">优选方案</a>
+    </nav>
+    <div class="header-meta">
+      <span class="header-well">当前新井：永页1-12HF</span>
+      <span class="sim-badge on-dark"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-main" data-page="/neighbor-compare">
+  <div class="page-head">
+    <div>
+      <div class="breadcrumb"><a href="P-01-home.html">工作台</a> / 邻井匹配</div>
+      <h1>邻井匹配与对比</h1>
+      <div class="desc">当前新井：永页1-12HF（永宁区块 · 长7 · 水平井）。同区块、同层位为硬条件，可再按最大井距、完钻时间窗与井型筛选。</div>
+    </div>
+  </div>
+
+  <div class="stepper" aria-label="流程步骤">
+    <div class="step done"><span class="step-num">1</span><span class="step-label">新井确认</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step active"><span class="step-num">2</span><span class="step-label">邻井匹配</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step"><span class="step-num">3</span><span class="step-label">参数推荐</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step"><span class="step-num">4</span><span class="step-label">方案确认</span></div>
+  </div>
+
+  <section class="card" data-region="筛选条件区" data-df="DF-005">
+    <div class="card-header">
+      <div class="card-title">筛选条件<span class="sub">修改后需点击「应用筛选」生效</span></div>
+      <span class="tag tag-gray">筛选基准：永页1-12HF</span>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="blockInput">区块 <span class="hint">同区块硬条件，不可编辑</span></label>
+          <input class="form-control" id="blockInput" type="text" value="永宁区块" readonly>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="formationInput">层位 <span class="hint">同层位硬条件，不可编辑</span></label>
+          <input class="form-control" id="formationInput" type="text" value="长7" readonly>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="distanceInput">最大井距 <span class="hint">km，0.5–5.0</span></label>
+          <input class="form-control" id="distanceInput" type="number" min="0.5" max="5" step="0.5" value="3.0" data-op="最大井距">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="windowSelect">完钻时间窗</label>
+          <select class="form-control" id="windowSelect" data-op="完钻时间窗">
+            <option value="1">近 1 年（2025-12-16 起）</option>
+            <option value="2">近 2 年（2024-12-16 起）</option>
+            <option value="3" selected>近 3 年（2023-12-16 起）</option>
+            <option value="5">近 5 年（2021-12-16 起）</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="typeSelect">井型</label>
+          <select class="form-control" id="typeSelect" data-op="井型">
+            <option value="水平井" selected>水平井</option>
+            <option value="直井">直井</option>
+            <option value="全部">全部</option>
+          </select>
+        </div>
+        <div class="form-field" style="justify-content:flex-end">
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="applyBtn" data-op="应用筛选">应用筛选</button>
+            <button type="button" class="btn" id="resetBtn" data-op="重置条件">重置条件</button>
+          </div>
+        </div>
+      </div>
+      <div id="filterError" class="form-error mt8" role="alert" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="card" data-region="统计条" data-df="DF-002,DF-033">
+    <div class="card-body" style="padding:14px 20px">
+      <div class="stat-bar">
+        <div class="stats">
+          <span class="stat">符合条件 <strong id="hitCount">0</strong> 口</span>
+          <span class="stat-divider" aria-hidden="true"></span>
+          <span class="stat">已纳入 <strong id="selectedCount">0</strong> 口</span>
+          <span class="stat-divider" aria-hidden="true"></span>
+          <span class="stat" id="windowHint">筛选口径：最大井距 3.0 km · 近 3 年 · 水平井</span>
+        </div>
+        <span class="tag tag-blue" id="selectionTip">已选不少于 3 口可进入参数推荐</span>
+      </div>
+      <div id="lowAlert" class="alert alert-warn mt12 hidden" role="status">
+        <span class="alert-icon">!</span>
+        <span id="lowAlertText">已纳入可评分邻井不足 3 口，无法生成推荐，请继续勾选。</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" data-region="邻井对比表" data-df="DF-002,DF-003,DF-004,DF-034">
+    <div class="card-header">
+      <div class="card-title">邻井对比表<span class="sub">表头全选仅作用于可评分邻井；缺数不评分邻井不可勾选</span></div>
+      <span class="sim-badge"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+    </div>
+    <div class="card-body flush">
+      <div class="table-wrap" id="tableWrap">
+        <table class="data-table compact" aria-label="邻井对比表">
+          <thead>
+            <tr class="group-head">
+              <th colspan="5">基本信息</th>
+              <th colspan="8">压裂施工参数</th>
+              <th colspan="4">压后效果指标</th>
+              <th colspan="1">评分</th>
+            </tr>
+            <tr>
+              <th style="width:42px"><input type="checkbox" class="checkbox" id="checkAll" aria-label="全选可评分邻井" data-op="全选邻井"></th>
+              <th>邻井井号</th>
+              <th class="num">井距 <span class="unit">km</span></th>
+              <th>完钻日期</th>
+              <th>井型</th>
+              <th class="num">段数 <span class="unit">段</span></th>
+              <th class="num">簇数 <span class="unit">簇</span></th>
+              <th class="num">簇间距 <span class="unit">m</span></th>
+              <th class="num">施工排量 <span class="unit">m³/min</span></th>
+              <th class="num">总液量 <span class="unit">m³</span></th>
+              <th class="num">总砂量 <span class="unit">t</span></th>
+              <th class="num">平均砂比 <span class="unit">%</span></th>
+              <th class="num">前置液比例 <span class="unit">%</span></th>
+              <th class="num">初期日产油 <span class="unit">t/d</span></th>
+              <th class="num">90天累计产油 <span class="unit">t</span></th>
+              <th class="num">稳产期日产油 <span class="unit">t/d</span></th>
+              <th class="num">返排率 <span class="unit">%</span></th>
+              <th>评分资格</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">∅</div>
+        <h3>当前条件未匹配到可比邻井</h3>
+        <p>可放宽井距、时间窗或井型后重试。筛选条件已保留。</p>
+        <button type="button" class="btn" id="emptyResetBtn" data-op="重置条件">重置条件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-actions" data-region="底部操作" data-no-data="true" data-no-data-reason="页面导航与下一步操作，无业务数据">
+    <div class="left">
+      <button type="button" class="btn" id="prevBtn" data-op="上一步">← 上一步：新井确认</button>
+    </div>
+    <div class="right">
+      <span class="hint" id="nextHint">已纳入可评分邻井不少于 3 口后可进入参数推荐</span>
+      <button type="button" class="btn btn-primary" id="nextBtn" data-op="下一步：生成推荐" disabled>下一步：生成推荐 →</button>
+    </div>
+  </div>
+</main>
+
+<footer class="app-footer">
+  压裂参数优选原型 · 模拟数据 · 平台待接入<span class="sep">|</span>同区块同层位为硬条件；井距口径与压后效果统计口径待确认<span class="sep">|</span>演示入口：<a href="index.html">原型首页</a>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var state = PFStore.loadState();
+  var el = function (id) { return document.getElementById(id); };
+  var distanceInput = el('distanceInput'), windowSelect = el('windowSelect'), typeSelect = el('typeSelect');
+
+  function scorableIds(rows) {
+    return rows.filter(PF.isScorable).map(function (r) { return r.wellId; });
+  }
+
+  function initIfNeeded() {
+    if (!Array.isArray(state.selection)) {
+      state.filter = PF.clone(PF.DEFAULT_FILTER);
+      var rows = PF.filterNeighbors(state.filter);
+      state.selection = scorableIds(rows);
+      state.result = null;
+      state.recValid = false;
+      PFStore.saveState(state);
+    }
+  }
+
+  function fillInputs() {
+    distanceInput.value = Number(state.filter.maxDistanceKm).toFixed(1);
+    windowSelect.value = String(state.filter.windowYears);
+    typeSelect.value = state.filter.wellType;
+  }
+
+  function paramsCells(n) {
+    var html = '';
+    PF.PARAM_META.forEach(function (p) {
+      var v = n.frac[p.key];
+      html += '<td class="num">' + (v === null || v === undefined ? '—' : PF.fmt(v, p.digits)) + '</td>';
+    });
+    return html;
+  }
+  function metricCells(n) {
+    var html = '';
+    PF.EFFECT_META.forEach(function (m) {
+      var v = n.effect[m.key];
+      html += '<td class="num">' + PF.fmtMetric(v, m.digits) + '</td>';
+    });
+    html += '<td class="num">' + PF.fmtMetric(n.effect.flowbackRate, 1) + '</td>';
+    return html;
+  }
+
+  function renderTable() {
+    var rows = PF.filterNeighbors(state.filter);
+    var body = el('tableBody');
+    var sel = state.selection || [];
+    body.innerHTML = '';
+    rows.forEach(function (n) {
+      var scorable = PF.isScorable(n);
+      var checked = scorable && sel.indexOf(n.wellId) >= 0;
+      var tr = document.createElement('tr');
+      if (checked) tr.className = 'row-selected';
+      if (!scorable) tr.className = 'row-disabled';
+      tr.innerHTML =
+        '<td><input type="checkbox" class="checkbox row-check" data-id="' + PFUI.escapeHtml(n.wellId) + '" ' +
+        (checked ? 'checked ' : '') + (scorable ? '' : 'disabled ') + 'aria-label="选择 ' + PFUI.escapeHtml(n.wellId) + '" data-op="勾选邻井"></td>' +
+        '<td class="well-cell">' + PFUI.escapeHtml(n.wellId) + '</td>' +
+        '<td class="num">' + PF.fmt(n.distanceKm, 1) + '</td>' +
+        '<td>' + n.completionDate + '</td>' +
+        '<td>' + n.wellType + '</td>' +
+        paramsCells(n) + metricCells(n) +
+        '<td>' + (scorable ? '<span class="tag tag-green tag-dot">可评分</span>' : '<span class="tag tag-gray">缺数不评分</span>') + '</td>';
+      body.appendChild(tr);
+    });
+    el('tableWrap').classList.toggle('hidden', rows.length === 0);
+    el('emptyState').classList.toggle('hidden', rows.length !== 0);
+    var scorableRows = rows.filter(PF.isScorable);
+    var selCount = scorableIds(rows).filter(function (id) { return sel.indexOf(id) >= 0; }).length;
+    el('hitCount').textContent = rows.length;
+    el('selectedCount').textContent = selCount;
+    el('windowHint').textContent = '筛选口径：最大井距 ' + PF.fmt(state.filter.maxDistanceKm, 1) + ' km · 近 ' +
+      state.filter.windowYears + ' 年 · ' + state.filter.wellType;
+    el('lowAlert').classList.toggle('hidden', !(rows.length > 0 && selCount < 3));
+    el('nextBtn').disabled = !(selCount >= 3);
+    el('nextHint').textContent = selCount >= 3 ? '已纳入 ' + selCount + ' 口可评分邻井，可进入参数推荐' : '已纳入可评分邻井不足 3 口，无法生成推荐';
+    var all = scorableRows.length > 0 && scorableRows.every(function (r) { return sel.indexOf(r.wellId) >= 0; });
+    var some = scorableRows.some(function (r) { return sel.indexOf(r.wellId) >= 0; });
+    el('checkAll').checked = all;
+    el('checkAll').indeterminate = !all && some;
+    el('checkAll').disabled = scorableRows.length === 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.row-check'), function (cb) {
+      var on = sel.indexOf(cb.getAttribute('data-id')) >= 0;
+      cb.checked = on;
+      var tr = cb.closest('tr');
+      if (tr) tr.classList.toggle('row-selected', on);
+    });
+  }
+
+  function clearResult() {
+    state.result = null;
+    state.recValid = false;
+    state.currentPlan = null;
+  }
+
+  function validateDraft() {
+    var raw = distanceInput.value;
+    var d = Number(raw);
+    if (raw === '' || isNaN(d) || d <= 0 || d > 5) return { ok: false, message: '最大井距需大于 0 且不超过 5.0 km' };
+    var w = Number(windowSelect.value);
+    if ([1, 2, 3, 5].indexOf(w) < 0) return { ok: false, message: '完钻时间窗取值非法' };
+    var t = typeSelect.value;
+    if (['水平井', '直井', '全部'].indexOf(t) < 0) return { ok: false, message: '井型取值非法' };
+    return { ok: true, cond: { maxDistanceKm: d, windowYears: w, wellType: t } };
+  }
+
+  function applyFilter(cond) {
+    state.filter = cond;
+    var rows = PF.filterNeighbors(cond);
+    state.selection = scorableIds(rows);
+    clearResult();
+    PFStore.saveState(state);
+    renderTable();
+  }
+
+  function applyDraft() {
+    var v = validateDraft();
+    el('distanceInput').classList.remove('invalid');
+    if (!v.ok) {
+      el('filterError').textContent = v.message;
+      if (v.message.indexOf('最大井距') === 0) { el('distanceInput').classList.add('invalid'); el('distanceInput').focus(); }
+      return;
+    }
+    el('filterError').textContent = '';
+    applyFilter(v.cond);
+    PFUI.toast('筛选已应用：符合条件 ' + el('hitCount').textContent + ' 口', 'success');
+  }
+
+  function resetFilter() {
+    distanceInput.value = PF.DEFAULT_FILTER.maxDistanceKm.toFixed(1);
+    windowSelect.value = String(PF.DEFAULT_FILTER.windowYears);
+    typeSelect.value = PF.DEFAULT_FILTER.wellType;
+    el('filterError').textContent = '';
+    el('distanceInput').classList.remove('invalid');
+    applyFilter(PF.clone(PF.DEFAULT_FILTER));
+  }
+
+  window.PFShim = { state: state };
+  state = PFStore.loadState();
+  window.PFShim.state = state;
+  initIfNeeded();
+  fillInputs();
+  renderTable();
+
+  el('applyBtn').addEventListener('click', applyDraft);
+  el('resetBtn').addEventListener('click', function () { resetFilter(); PFUI.toast('已重置为默认条件', 'success'); });
+  el('emptyResetBtn').addEventListener('click', function () { resetFilter(); });
+  el('prevBtn').addEventListener('click', function () { window.location.href = 'P-01-home.html'; });
+  el('nextBtn').addEventListener('click', function () {
+    state = PFStore.loadState();
+    if (!Array.isArray(state.selection)) state.selection = [];
+    var rows = PF.filterNeighbors(state.filter);
+    var valid = rows.filter(PF.isScorable).map(function (r) { return r.wellId; });
+    var sel = state.selection.filter(function (id) { return valid.indexOf(id) >= 0; });
+    if (sel.length < 3) { PFUI.toast('有效邻井不足 3 口，无法生成推荐', 'error'); return; }
+    state.selection = sel;
+    PFStore.saveState(state);
+    window.location.href = 'P-03-recommendation.html';
+  });
+  el('checkAll').addEventListener('change', function () {
+    state = PFStore.loadState();
+    var rows = PF.filterNeighbors(state.filter);
+    var ids = scorableIds(rows);
+    state.selection = el('checkAll').checked ? ids : [];
+    clearResult();
+    PFStore.saveState(state);
+    renderTable();
+  });
+  el('tableBody').addEventListener('change', function (e) {
+    var target = e.target;
+    if (!target || !target.classList || !target.classList.contains('row-check')) return;
+    state = PFStore.loadState();
+    var rows = PF.filterNeighbors(state.filter);
+    var ids = scorableIds(rows);
+    var id = target.getAttribute('data-id');
+    var sel = (state.selection || []).filter(function (x) { return ids.indexOf(x) >= 0; });
+    if (target.checked) {
+      if (sel.indexOf(id) < 0) sel.push(id);
+    } else {
+      sel = sel.filter(function (x) { return x !== id; });
+    }
+    state.selection = sel;
+    clearResult();
+    PFStore.saveState(state);
+    renderTable();
+  });
+
+  // 当从其他页返回时，按已应用条件回填输入（草稿编辑不持久化）
+  fillInputs();
+  renderTable();
+})();
+</script>
+</body>
+</html>

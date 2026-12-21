@@ -1,0 +1,42 @@
+<!-- WS-32 WsDetail · 工作空间详情悬浮层（Top 面板按钮展开，四列字段 + 描述 + 底部提示；绝对定位悬浮在正文之上，Floating 投影）-->
+      <section class="jura-wsdetail" id="rp-wsdetail" aria-label="工作空间详情" hidden>
+        <dl class="jura-wsdetail__grid">
+          <div class="jura-wsdetail__cell">
+            <dt>空间成员</dt>
+            <dd class="jura-wsdetail__members">
+              <span class="jura-wsdetail__avatars">
+                <i class="jura-avatar">李</i><i class="jura-avatar">王</i><i class="jura-avatar">张</i><i class="jura-avatar jura-avatar--more">+2</i>
+              </span>
+              <span class="jura-wsdetail__v">5 名成员 · 2 名管理员</span>
+            </dd>
+          </div>
+          <div class="jura-wsdetail__cell">
+            <dt>负责人</dt>
+            <dd class="jura-wsdetail__owner"><i class="jura-avatar jura-avatar--brand">李</i><span class="jura-wsdetail__v">李工</span></dd>
+          </div>
+          <div class="jura-wsdetail__cell">
+            <dt>我的权限</dt>
+            <dd class="jura-wsdetail__chips"><span class="jura-chip jura-chip--sm jura-chip--brand">可编辑</span><span class="jura-chip jura-chip--sm jura-chip--brand">可核校</span></dd>
+          </div>
+          <div class="jura-wsdetail__cell">
+            <dt>关联对象</dt>
+            <dd class="jura-wsdetail__obj"><span class="jura-ico jura-ico--mask jura-ico--pub-scan-outline" aria-hidden="true"></span>北海油田4区块</dd>
+          </div>
+          <div class="jura-wsdetail__cell"><dt>创建时间</dt><dd class="jura-wsdetail__v">2026-07-12 09:30</dd></div>
+          <div class="jura-wsdetail__cell"><dt>最近更新</dt><dd class="jura-wsdetail__v">2026-11-05 16:42</dd></div>
+          <div class="jura-wsdetail__cell jura-wsdetail__cell--tags">
+            <dt>标签</dt>
+            <dd class="jura-wsdetail__tags"><span class="jura-tag">合同校核</span><span class="jura-tag">采购</span><span class="jura-tag">框架协议</span></dd>
+          </div>
+        </dl>
+        <div class="jura-wsdetail__desc">
+          <dt class="jura-wsdetail__k">空间描述</dt>
+          <p>面向采购合同、商务招投标标书及履约条款的合同校核空间，支持规则比对、问题定位与整改闭环。</p>
+        </div>
+        <footer class="jura-wsdetail__foot">
+          <span class="jura-wsdetail__hint">该展开状态会按空间记忆，刷新页面后保持</span>
+          <button class="jura-wsdetail__close" type="button" data-rp="wsdetail-close">
+            收起详情<span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid jura-ico--rotate-180 jura-wsdetail__caret" aria-hidden="true"></span>
+          </button>
+        </footer>
+      </section>

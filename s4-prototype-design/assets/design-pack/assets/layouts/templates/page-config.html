@@ -1,0 +1,35 @@
+<!-- @defaults {"title":"配置标题","subtitle":"一句话说明这块配置管什么","listTitle":"列表","historyTitle":"版本历史","modules":"list form history"} -->
+<!-- 模板 page-config · 配置页（左列表 + 中表单 + 右版本历史）
+     用于「一屏内同时看列表、看表单、看历史」的配置类页面（如随钻预警规则配置 P-04）。
+     三个模块各自独立开关：list / form / history，默认全开。
+     槽位：head（页头右侧动作）· list（左列表内容）· form（中表单）· history（右历史）
+     位置归模板、内容归页面：@fill 里不要写 position:absolute / 负 margin（R42）。
+-->
+<section class="pcfg" data-modules="{{modules}}">
+  <header class="pcfg__head" data-zone="head">
+    <div class="pcfg__head-text">
+      <h1 class="pcfg__title">{{title}}</h1>
+      <p class="pcfg__sub">{{subtitle}}</p>
+    </div>
+    <div class="pcfg__head-actions">
+      <!-- @slot head -->
+    </div>
+  </header>
+  <div class="pcfg__body">
+    <aside class="pcfg__list" data-zone="res">
+      <div class="pcfg__panel-head">{{listTitle}}</div>
+      <div class="pcfg__panel-body">
+        <!-- @slot list -->
+      </div>
+    </aside>
+    <main class="pcfg__form" data-zone="content">
+      <!-- @slot form -->
+    </main>
+    <aside class="pcfg__history">
+      <div class="pcfg__panel-head">{{historyTitle}}</div>
+      <div class="pcfg__panel-body">
+        <!-- @slot history -->
+      </div>
+    </aside>
+  </div>
+</section>

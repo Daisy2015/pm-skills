@@ -1,0 +1,148 @@
+{
+  "$schema": "jura-theme-matrix/1",
+  "note": "主题矩阵：声明每套主题可以改哪些变量组、已经改了哪些值。门禁用它防止「改了 workspace 忘了 cnpc」。 本轮只按 workspace 主题调；cnpc 与公司默认的几何/密度差异留到后续，机制已就位。",
+  "tokensFile": "assets/variables/theme/tokens.css",
+  "themes": [
+    {
+      "id": "default",
+      "label": "公司标准（默认）",
+      "selector": ":root"
+    },
+    {
+      "id": "workspace",
+      "label": "工作区（亮蓝）",
+      "selector": "[data-theme=\"workspace\"]"
+    },
+    {
+      "id": "cnpc",
+      "label": "石化（Red）",
+      "selector": "[data-theme=\"red\"]"
+    }
+  ],
+  "groups": [
+    {
+      "id": "color",
+      "prefix": "--color-",
+      "overridable": true,
+      "note": "语义色，主换肤手段"
+    },
+    {
+      "id": "palette",
+      "prefix": "--palette-",
+      "overridable": true,
+      "note": "色阶；换品牌时整体替换"
+    },
+    {
+      "id": "type",
+      "prefix": "--type-",
+      "overridable": true,
+      "note": "字号/行高/字重；主题可改字号档但不得少于白名单"
+    },
+    {
+      "id": "size",
+      "prefix": "--size-",
+      "overridable": true,
+      "note": "控件高度；高密度主题可整体降一档"
+    },
+    {
+      "id": "radius",
+      "prefix": "--radius-",
+      "overridable": true,
+      "note": "cnpc 计划：整体小一档（component 6→4，card 10→8）"
+    },
+    {
+      "id": "spacing",
+      "prefix": "--spacing-",
+      "overridable": true,
+      "note": "语义间距（padding-*/gap-*）"
+    },
+    {
+      "id": "space",
+      "prefix": "--space-",
+      "overridable": true,
+      "note": "间距标尺；主题改标尺等于整体改密度，须谨慎"
+    },
+    {
+      "id": "effect",
+      "prefix": "--effect-",
+      "overridable": true,
+      "note": "投影；深色主题通常要减弱"
+    },
+    {
+      "id": "border",
+      "prefix": "--border-",
+      "overridable": true,
+      "note": "描边粗细/颜色"
+    },
+    {
+      "id": "motion",
+      "prefix": "--motion-",
+      "overridable": true,
+      "note": "动效时长"
+    },
+    {
+      "id": "layout",
+      "prefix": "--layout-",
+      "overridable": true,
+      "note": "页面结构尺寸（空态留白、助手宽度等）"
+    }
+  ],
+  "deltas": {
+    "default": {},
+    "workspace": {
+      "--color-surface-header": "#1769ff",
+      "--color-status-info": "#1769ff",
+      "--color-border-focus": "#3482ff",
+      "--color-surface-selected": "#eaf3ff",
+      "--color-surface-iconbackground": "#eaf3ff",
+      "--color-text-link": "#1769ff",
+      "--color-icon-accent": "#1769ff",
+      "--color-border-selected": "#8dbaff",
+      "--color-action-primary": "#1769ff",
+      "--color-status-info-background": "#eaf3ff",
+      "--color-action-primary-hover": "#0049c8",
+      "--color-action-primary-pressed": "#073da1"
+    },
+    "cnpc": {
+      "--color-surface-header": "#cc0000",
+      "--color-status-info": "#1769ff",
+      "--color-border-focus": "#e30613",
+      "--color-surface-selected": "#fee0e2",
+      "--color-surface-iconbackground": "#fff1f2",
+      "--color-surface-hover": "#f7f8fa",
+      "--color-surface-table-header": "#f7f8fa",
+      "--color-surface-page": "#f5f7fa",
+      "--color-surface-tag": "#f5f7fa",
+      "--color-text-link": "#cc0000",
+      "--color-icon-accent": "#cc0000",
+      "--color-border-selected": "#fd9ba0",
+      "--color-action-primary": "#cc0000",
+      "--color-status-info-foreground": "#0d63ae",
+      "--color-status-info-background": "#f7f8fa",
+      "--color-action-primary-hover": "#a60000",
+      "--color-action-primary-pressed": "#810101"
+    }
+  },
+  "plannedDeltas": {
+    "cnpc": [
+      {
+        "group": "radius",
+        "intent": "圆角整体小一档：--radius-component 6→4、--radius-card 10→8、--radius-input 8→6"
+      },
+      {
+        "group": "effect",
+        "intent": "投影减弱：--effect-shadow-default 12→8 模糊、透明度 0.12→0.10"
+      },
+      {
+        "group": "spacing",
+        "intent": "石化场景信息更密：--spacing-padding-page 32→24、--spacing-gap-section 24→20"
+      }
+    ]
+  },
+  "rules": [
+    "主题块里出现的变量必须属于 groups 声明过的组，且该组 overridable 为 true。",
+    "任何与 :root 不同的值必须登记进 deltas.<theme>，否则门禁失败（防止漏改另一套主题）。",
+    "deltas 里登记的值必须与主题块实际值一致，改完忘更新同样失败。",
+    "新增主题：先在 themes 加一条、在 deltas 加空对象，再往 tokens 里加块。"
+  ]
+}

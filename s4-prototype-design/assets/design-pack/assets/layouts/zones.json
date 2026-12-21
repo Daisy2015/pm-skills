@@ -1,0 +1,318 @@
+{
+  "schema": "jura.zones/1",
+  "updatedAt": "2026-11-27",
+  "purpose": "智能体页面的五区布局模板：外壳与区域位置一次定死，后续 PRD 提到五区概念时，只允许在既定区域内更换内容，不允许调整布局。",
+  "source": {
+    "prd": "_incoming/prd/PAGE-MAP.md（PRD V1.3 §6.1 运行页五区）",
+    "shell": "MG 1043:141147（智能报告 L-C1）",
+    "pages": [
+      "assets/pages/05-report.html",
+      "assets/pages/06-diagnose.html",
+      "assets/pages/07-judge.html",
+      "assets/pages/08-outline.html"
+    ]
+  },
+  "tokens": {
+    "--zone-rail": "72px",
+    "--zone-head": "64px",
+    "--zone-panel": "276px",
+    "--zone-content": "960px",
+    "--zone-evi": "36px",
+    "--zone-evi-open": "300px",
+    "--zone-list": "400px"
+  },
+  "shell": [
+    {
+      "id": "rail",
+      "marker": "rail",
+      "role": "图标轨（当前由公共侧栏 JURA-31 提供，收起态 72）",
+      "geometry": {
+        "width": 72,
+        "fullHeight": true,
+        "expandedWidth": 264
+      },
+      "fixed": [
+        "宽度：收起 72 / 展开 264",
+        "位置：最左（由外壳装配，页面内不得重复声明）",
+        "四项导航 + 账号区"
+      ],
+      "open": [
+        "图标字形的替换（须来自公共图标库）"
+      ],
+      "providedBy": "assets/components/AppSidebar.html"
+    },
+    {
+      "id": "head",
+      "marker": "head",
+      "role": "顶栏（承载 A 区）",
+      "geometry": {
+        "height": 64
+      },
+      "fixed": [
+        "高度 64",
+        "顺序：返回 → 40px 智能体图标 → 标题+状态徽标 → 说明 → 上下文胶囊 → 右侧动作"
+      ],
+      "open": [
+        "标题文案",
+        "状态徽标文案与色调",
+        "说明行内容",
+        "胶囊内的范围/参数",
+        "右侧动作项"
+      ]
+    },
+    {
+      "id": "res",
+      "marker": "res",
+      "role": "对象范围面板（外壳，所有智能体共用）",
+      "geometry": {
+        "width": 276,
+        "collapsible": true,
+        "handleAt": "面板右缘"
+      },
+      "groups": [
+        "scope",
+        "data",
+        "local",
+        "output"
+      ],
+      "accordion": true,
+      "defaultOpen": "data",
+      "fixed": [
+        "宽度 276",
+        "左侧位置",
+        "四个栏目（对象范围 / 数据资源 / 本地资源 / 输出成果）",
+        "手风琴：一次只展开一组，默认展开数据资源",
+        "折叠把手贴面板右缘，收起后贴图标轨"
+      ],
+      "open": [
+        "每个栏目里的条目",
+        "条目上的状态标记（如「缺」）"
+      ]
+    },
+    {
+      "id": "content",
+      "marker": "content",
+      "role": "主内容（承载 C 区，E 区动作条在其底部）",
+      "geometry": {
+        "maxWidth": 960,
+        "centered": true
+      },
+      "fixed": [
+        "内容列限宽 960 并居中",
+        "动作条固定在内容列底部"
+      ],
+      "open": [
+        "区域内卡片数量与字段"
+      ]
+    },
+    {
+      "id": "side",
+      "marker": "side",
+      "role": "右侧副栏（承载 B 区）：装文档大纲（300）或今日清单（400）",
+      "geometry": {
+        "width": 400,
+        "widths": {
+          "outline": 300,
+          "list": 400
+        },
+        "side": "right",
+        "collapsible": true,
+        "source": "MG 1043:342389 问题清单（400）/ 1043:141147 文档大纲（300）"
+      },
+      "fixed": [
+        "宽度：大纲 300 / 清单 400",
+        "位于主内容右侧",
+        "收起图标在标题右侧",
+        "收起后主区吞并宽度并出现恢复钮",
+        "清单结构：头 52 + 搜索 + 两个筛选 + 批量操作行 + 卡片列表"
+      ],
+      "open": [
+        "卡片内的字段与文案",
+        "筛选维度与排序规则",
+        "卡片上的状态角标"
+      ]
+    },
+    {
+      "id": "evi",
+      "marker": "evi",
+      "role": "证据链与运行状态（承载 D 区 + E 区留痕）",
+      "geometry": {
+        "barHeight": 36,
+        "panelHeight": "内容自适应（上限 300 / 42vh）",
+        "position": "bottom",
+        "panelHeightRule": "height:auto + max-height，不写死"
+      },
+      "fixed": [
+        "高度 36",
+        "固定在内容区底部",
+        "证据只能放这里，不再另开右侧证据栏",
+        "向上展开",
+        "展开高度随内容变化，不写死（只设上限）"
+      ],
+      "open": [
+        "证据分组与条目"
+      ]
+    }
+  ],
+  "zoneMap": {
+    "A": {
+      "name": "任务与范围",
+      "slot": "head",
+      "mayChange": [
+        "任务名",
+        "范围与参数",
+        "状态徽标",
+        "说明行"
+      ],
+      "mustNotChange": [
+        "顶栏高度",
+        "壳层顺序",
+        "智能体图标尺寸（40）"
+      ]
+    },
+    "B": {
+      "name": "清单与分流",
+      "slot": "side",
+      "mayChange": [
+        "清单条目",
+        "分流维度（严重/待确认/超期…）",
+        "组内排序"
+      ],
+      "mustNotChange": [
+        "位于右侧",
+        "宽度 300（大纲）/ 400（清单）",
+        "收起方式"
+      ]
+    },
+    "C": {
+      "name": "结论",
+      "slot": "content",
+      "mayChange": [
+        "结论字段与文案",
+        "依据表格",
+        "警告带内容"
+      ],
+      "mustNotChange": [
+        "限宽 960 居中",
+        "动作条必须在内容列底部"
+      ]
+    },
+    "D": {
+      "name": "证据区",
+      "slot": "evi",
+      "mayChange": [
+        "证据条目",
+        "分组名",
+        "缺口/补测的表达"
+      ],
+      "mustNotChange": [
+        "只能出现在底部证据链",
+        "底条高度 36",
+        "向上展开"
+      ]
+    },
+    "E": {
+      "name": "动作与留痕",
+      "slot": "content（动作条）+ evi（留痕计数）",
+      "mayChange": [
+        "动作按钮集合（确认/改判/挂起…）",
+        "留痕条目"
+      ],
+      "mustNotChange": [
+        "动作条位置",
+        "留痕入口固定在底条右端"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "route": "/report",
+      "file": "assets/pages/05-report.html",
+      "zoneMap": {
+        "A": "head",
+        "B": "list（文档大纲）",
+        "C": "content（报告正文）",
+        "D": "evi",
+        "E": "content 底部（文档动作）"
+      },
+      "status": "implemented"
+    },
+    {
+      "route": "/diagnose",
+      "file": "assets/pages/06-diagnose.html",
+      "zoneMap": {
+        "A": "head",
+        "B": "list（今日清单）",
+        "C": "content（单井结论）",
+        "D": "evi",
+        "E": "content 底部动作条 + evi 右端留痕"
+      },
+      "status": "implemented"
+    }
+  ],
+  "changePolicy": {
+    "allowed": [
+      "区域内内容与文案",
+      "区域内条目/字段的增删",
+      "图标字形（须来自资源库）",
+      "区域内的视觉细节（颜色/字号走变量）"
+    ],
+    "forbidden": [
+      "新增/删除五区中的任一区",
+      "改动区域位置与尺寸",
+      "把证据区挪出底部证据链",
+      "为单个智能体另建一套外壳"
+    ],
+    "review": "需要改外壳时，先改本文件与 tokens 里的 --zone-*，再同步所有已实现页面，然后跑 assets/tools/check_zones.py",
+    "railNote": "数据区 rail 已上收为公共侧栏组件；页面里出现 data-zone=\"rail\" 即为重复导航，门禁会拦。"
+  },
+  "naming": {
+    "说明": "三层命名，别混用：业务区（PRD 用）/ 区位（代码 data-zone 用）/ 槽位（模板 @fill 用）",
+    "业务区": {
+      "A": "任务与范围",
+      "B": "清单与分流",
+      "C": "结论",
+      "D": "证据区",
+      "E": "动作与留痕"
+    },
+    "区位": [
+      "rail",
+      "head",
+      "res",
+      "content",
+      "side",
+      "evi"
+    ],
+    "槽位": {
+      "page-workarea": {
+        "res": "res",
+        "outline": "side",
+        "canvas": "content",
+        "worklist": "side",
+        "evi": "evi"
+      },
+      "page-list": {
+        "header": "head",
+        "tools": "content",
+        "body": "content"
+      },
+      "page-home": {
+        "hero": "content",
+        "composer": "content",
+        "cards": "content"
+      },
+      "page-chat": {
+        "head": "head",
+        "thread": "content",
+        "composer": "content",
+        "evi": "evi"
+      },
+      "page-market": {
+        "fav": "content",
+        "recs": "content",
+        "all": "content"
+      }
+    },
+    "规则": "data-zone 只允许 6 个区位名；模板槽位名不进 data-zone。`side` 是右副栏，宽度按内容取 300（大纲）或 400（清单）"
+  }
+}

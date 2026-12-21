@@ -1,0 +1,51 @@
+<!-- @defaults {"id":"jura-side","name":"产品名","logoInner":"<span class=\"jura-ico jura-ico--mask jura-ico--20 jura-ico--pub-book-outline\"></span>","logoClass":"","collapseIcon":"pub-panel-left-outline","collapseTip":"收起侧栏","userTip":"账号与设置","userInitial":"","userName":"用户名","userRole":"岗位","userAttrs":"","asideAttrs":"","hasSecondary":"","divider":"1"} -->
+<aside class="jura-side" id="{{id}}" data-collapsed="false" aria-label="主导航"{{asideAttrs}}>
+  <div class="jura-side__brand">
+    <span class="jura-side__logo{{logoClass}}" aria-hidden="true">{{logoInner}}</span>
+    <span class="jura-side__name">{{name}}</span>
+    <button class="jura-side__collapse" type="button" id="{{id}}-toggle" data-tip="{{collapseTip}}" data-tip-alt="展开侧栏" data-tip-focus="off" aria-label="{{collapseTip}}" aria-expanded="true" aria-controls="{{id}}">
+      <span class="jura-side__collapsemask" aria-hidden="true"></span>
+      <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--{{collapseIcon}} jura-side__collapseico" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav class="jura-nav" aria-label="主导航">
+    <!-- @slot nav -->
+  </nav>
+
+  <div class="jura-side__secondary">
+    <!-- @slot secondary -->
+  </div>
+
+  <!-- 底部：个人信息 + 设置菜单（R32） -->
+  <div class="jura-side__user"{{userAttrs}}>
+    <button class="jura-side__userbtn" type="button" id="{{id}}-user" data-tip="{{userTip}}" aria-haspopup="menu" aria-expanded="false" aria-controls="{{id}}-usermenu">
+      <span class="jura-avatar jura-avatar--brand">{{userInitial}}</span>
+      <span class="jura-side__userinfo">
+        <span class="jura-side__username">{{userName}}</span>
+        <span class="jura-side__userrole">{{userRole}}</span>
+      </span>
+      <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-caret-down-solid jura-side__userchevron" aria-hidden="true"></span>
+    </button>
+
+    <div class="jura-side__menu" id="{{id}}-usermenu" role="menu" aria-labelledby="{{id}}-user" hidden>
+      <div class="jura-side__menuid" role="presentation">
+        <span class="jura-side__menuname">{{userName}}</span>
+        <span class="jura-side__menurole">{{userRole}}</span>
+      </div>
+      <button class="jura-side__menuitem" type="button" role="menuitem" data-user-act="profile">
+        <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-team-outline" aria-hidden="true"></span>个人设置
+      </button>
+      <button class="jura-side__menuitem" type="button" role="menuitem" data-user-act="prefs">
+        <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-edit-outline" aria-hidden="true"></span>偏好设置
+      </button>
+      <button class="jura-side__menuitem" type="button" role="menuitem" data-user-act="help">
+        <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-info-circle-outline" aria-hidden="true"></span>帮助与反馈
+      </button>
+      <div class="jura-side__menusep" role="separator"></div>
+      <button class="jura-side__menuitem jura-side__menuitem--danger" type="button" role="menuitem" data-user-act="signout">
+        <span class="jura-ico jura-ico--mask jura-ico--16 jura-ico--pub-arrowleft-outline" aria-hidden="true"></span>退出登录
+      </button>
+    </div>
+  </div>
+</aside>

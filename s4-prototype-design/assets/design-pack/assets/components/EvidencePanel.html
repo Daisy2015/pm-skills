@@ -1,0 +1,13 @@
+<!-- @defaults {"id":"rp-evi-panel","bodyId":"rp-evi-cols","noteId":"rp-evi-note","aria":"证据链视图","label1":"数据来源","label2":"输出文件","label3":"运行日志","note":"6 项来源 · 全部已核验"} -->
+<!-- JURA-29 EvidencePanel · 证据链面板（三视图页签 + 计数说明 + 内容体）
+     页签由 click 委托切换（interactions.js 的 setEviTab），内容体由 renderEvidence() 填充表格。
+     id 默认沿用 rp-evi-panel / rp-evi-cols / rp-evi-note，页面可覆盖。 -->
+<div class="jura-evi__panel" id="{{id}}" hidden>
+  <div class="jura-evi__tabs" role="tablist" aria-label="{{aria}}">
+    <button class="jura-evi__tab is-active" type="button" role="tab" aria-selected="true" data-evi-tab="sources">{{label1}}</button>
+    <button class="jura-evi__tab" type="button" role="tab" aria-selected="false" data-evi-tab="outputs">{{label2}}</button>
+    <button class="jura-evi__tab" type="button" role="tab" aria-selected="false" data-evi-tab="logs">{{label3}}</button>
+    <span class="jura-evi__tabsnote" id="{{noteId}}">{{note}}</span>
+  </div>
+  <div class="jura-evi__body" id="{{bodyId}}" role="tabpanel"></div>
+</div>

@@ -1,0 +1,318 @@
+/* ==========================================================================
+   JuraWorkSpace · 对话页（WS-L07）
+   基准：MasterGo V4.2 / 1329:048887（Conversation, 1920×1016）
+        MasterGo V4.2 / 1329:048888（Renaming, 同一布局 + 会话菜单）
+   外层：JuraWorkspace 外壳 · type=WorkspaceShell statue=AI FullScreen
+   规则：只引用产品层变量（tokens.css），不写字面量色值
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ 外壳 */
+.ws-main--chat { display: flex; flex-direction: column; overflow: hidden; }
+/* 对话页需要撑满可视高度：主区里还有一层 #view 包裹，必须把它也变成纵向 flex */
+.ws-main--chat > #view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+
+.ws-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+/* ---------------------------------------------------------------- 顶栏 */
+.ws-chat__bar {
+  flex: 0 0 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-padding-container) 0 var(--spacing-padding-container);
+  border-bottom: 1px solid var(--line);
+  box-sizing: border-box;
+}
+.ws-chat__title {
+  margin: 0;
+  font-size: var(--fs-card-t);
+  line-height: 28px;
+  font-weight: 500;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ws-chat__actions { margin-left: auto; display: flex; align-items: center; gap: var(--spacing-gap-section); }
+
+/* .jura-icon-btn 已收编到 assets/components/styles/jura.components.css（公共层唯一实现） */
+
+/* -------------------------------------------------------------- 消息区 */
+.ws-chat__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-padding-hero) 0 0;
+}
+.ws-chat__scroll::-webkit-scrollbar { width: 6px; }
+.ws-chat__scroll::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-selectionbox); }
+
+.ws-chat__col { width: var(--content-w); margin: 0 auto; }
+
+/* 用户气泡 */
+.ws-bubble-row { display: flex; justify-content: flex-end; }
+.ws-bubble {
+  max-width: 70%;
+  height: 44px;
+  padding: 0 var(--spacing-padding-card);
+  display: flex; align-items: center;
+  border-radius: var(--radius-card);
+  background: var(--brand-gradient);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-sub);
+  line-height: 22px;
+}
+.ws-bubble-time {
+  text-align: right;
+  margin-top: var(--spacing-gap-component);
+  font-size: var(--fs-tiny);
+  line-height: 14px;
+  color: var(--text-3);
+}
+
+/* 助手回答卡 */
+.ws-answer {
+  margin-top: var(--spacing-gap-compact);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-padding-component) var(--spacing-padding-card) var(--spacing-padding-card) var(--spacing-padding-card);
+}
+.ws-answer__head {
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  height: 20px;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-1);
+}
+.ws-answer__head .jura-ico { width: 16px; height: 16px; color: var(--brand); }
+
+.ws-answer__box {
+  margin-top: var(--spacing-gap-compact);
+  border: 1px solid var(--line);
+  padding: var(--spacing-padding-component) var(--spacing-padding-card) var(--spacing-padding-page);
+  background: var(--surface);
+  border-radius: var(--radius-input);
+}
+.ws-answer__list {
+  margin: 0; padding: 0; list-style: none;
+  /* 设计稿 1329:048887 中列表文本被收在约 280px 的窄列里（其余 800px 留白），
+     属设计稿自身的排版缺陷，按「结构 1:1」先忠实还原，宽度提成变量便于一键改回整栏 */
+  max-width: var(--answer-list-w, 286px);
+}
+.ws-answer__list li {
+  position: relative;
+  padding-left: var(--spacing-padding-compact);
+  font-size: var(--fs-tiny);
+  line-height: 21px;
+  color: var(--text-2);
+}
+.ws-answer__list li + li { margin-top: var(--spacing-gap-field); }
+.ws-answer__list li::before {
+  content: "·";
+  position: absolute; left: 0; top: 0;
+  color: var(--text-2);
+}
+.ws-answer__list li.is-empty::before { content: "·"; }
+
+.ws-answer__para {
+  /* 34px 为设计稿实测（列表末行 → 段落的距离）；--font-metric-fix 补偿普惠体 2.0 与 3.0 的换行差异，装正版 3.0 后置 0 即可 */
+  margin: calc(var(--spacing-padding-container) + var(--font-metric-fix, 17px)) 0 0;
+  font-size: var(--fs-tiny);
+  line-height: 21px;
+  color: var(--text-2);
+}
+.ws-answer__note {
+  margin: var(--spacing-gap-compact) 0 0;
+  font-size: var(--fs-tiny);
+  line-height: 21px;
+  color: var(--text-2);
+}
+
+.ws-answer__action {
+  margin-top: var(--spacing-gap-compact);
+  width: 100%;
+  height: 33px;
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid var(--line);
+  background: var(--surface-sub);
+  font-family: var(--font-sans);
+  font-size: var(--fs-tiny);
+  color: var(--text-2);
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--radius-component);
+}
+.ws-answer__action .ws-answer__chevron { margin-left: auto; color: var(--text-3); }
+.ws-answer__foot .jura-ico { width: 14px; height: 14px; cursor: pointer; }
+.ws-answer__foot .jura-ico:hover { color: var(--brand); }
+
+/* -------------------------------------------------------------- 输入区 */
+.ws-chat__composer { flex: 0 0 auto; padding: 0 0 0 0; }
+.ws-chat__composer .ws-composer {
+  width: var(--content-w);
+  margin: 0 auto;
+  height: 108px;
+  position: relative;
+  padding: var(--spacing-padding-card) var(--spacing-padding-section) 0;
+}
+.ws-chat__composer .ws-composer__input { height: 24px; }
+.ws-composer__pills {
+  position: absolute;
+  left: 20px; bottom: 14px;
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+}
+.ws-pill {
+  display: flex; align-items: center; gap: var(--spacing-gap-field);
+  height: 20px;
+  padding: 0 var(--spacing-padding-compact);
+  background: color-mix(in srgb, var(--color-surface-table-header) 70%, transparent);
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-tiny);
+  color: var(--text-3);
+  cursor: pointer;
+  border-radius: var(--radius-component);
+}
+.ws-statusbar__badge {
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  height: 24px; padding: 0 var(--spacing-padding-input-vertical) 0 var(--spacing-padding-compact);
+  border: 1px solid var(--badge-line);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: var(--fs-cap);   /* 吸附 DS 字号刻度最小档 13（原设计 10px，用户 m02650 决定吸附）*/
+  line-height: 1;
+  border-radius: var(--radius-component);
+}
+.ws-statusbar__badge .jura-ico { width: 11px; height: 11px; }
+.ws-statusbar__title { color: var(--text-2); }
+.ws-statusbar__event {
+  color: var(--text-3);
+  margin-left: var(--spacing-gap-component); padding-left: var(--spacing-padding-component);
+  border-left: 1px solid var(--line);
+  line-height: 12px;
+}
+.ws-statusbar__right { margin-left: auto; display: flex; align-items: center; gap: var(--spacing-gap-component); }
+.ws-statusbar__right .jura-ico { width: 13px; height: 13px; }
+.ws-statusbar__ok { display: flex; align-items: center; gap: var(--spacing-gap-field); color: var(--text-2); }
+.ws-statusbar__dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-status-success-foreground);
+}
+
+/* -------------------------------------------------------------- 会话菜单 */
+.ws-menu {
+  position: absolute;
+  top: 64px; right: 58px;
+  width: 178px;
+  padding: 0;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-pop);
+  z-index: var(--z-sticky);
+  overflow: hidden;
+}
+.ws-menu__item {
+  display: flex; align-items: center; gap: var(--spacing-gap-compact);
+  height: 44px;
+  padding: 0 var(--spacing-padding-section);
+  font-size: var(--fs-sub);
+  color: var(--text-1);
+  cursor: pointer;
+  background: none; border: 0; width: 100%;
+  font-family: var(--font-sans);
+  text-align: left;
+}
+.ws-menu__item:hover { background: var(--color-surface-table-header); }
+.ws-menu__item .jura-ico { width: 16px; height: 16px; color: var(--text-2); }
+.ws-menu__item--danger { color: var(--color-status-warning-foreground); }
+.ws-menu__item--danger .jura-ico { color: var(--color-status-warning-foreground); }
+
+/* -------------------------------------------------- 首页 · 已选智能体态 */
+.ws-composer__agent-chip {
+  display: flex; align-items: center; gap: 0;
+  height: 28px;
+  padding: 0 var(--spacing-padding-compact) 0 var(--spacing-padding-component);
+  margin-left: var(--spacing-gap-compact);
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--surface));
+  border-radius: var(--radius-component);
+  background: var(--brand-weak);
+  color: var(--brand);
+  font-family: var(--font-sans);
+  font-size: var(--fs-tiny);
+  cursor: pointer;
+}
+.ws-composer__agent-chip::before {           /* 与「+」之间的 1px 分隔线 */
+  content: '';
+  position: absolute;
+  left: -7px; top: 50%;
+  width: 1px; height: 14px;
+  margin-top: calc(-1 * var(--spacing-gap-component));
+  background: var(--line);
+}
+.ws-composer__agent-chip .jura-ico { width: 14px; height: 14px; margin-right: var(--spacing-gap-compact); }
+.ws-composer__agent-close { width: 12px; height: 12px; margin-left: var(--spacing-gap-field); opacity: .8; }
+
+.ws-composer__tools--with-chip { gap: var(--spacing-gap-compact); }
+
+/* 能力卡选中态 */
+.ws-cap-card.is-selected {
+  border: 2px solid var(--color-border-focus);
+  background: var(--surface-sub);
+  padding: var(--spacing-padding-section) var(--spacing-padding-section) 0 var(--spacing-padding-section);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--brand) 10%, transparent);
+}
+.ws-cap-card.is-selected .ws-cap-card__example { color: var(--brand); }
+.ws-cap-card__example-row { display: flex; align-items: center; gap: var(--spacing-gap-component); margin-top: var(--spacing-gap-compact); }
+.ws-cap-card__example-row .ws-cap-card__example { margin: 0; flex: 1 1 auto; }
+.ws-cap-card__check {
+  width: 14px; height: 14px;
+  flex: 0 0 14px;
+  color: var(--brand);
+  visibility: hidden;
+}
+.ws-cap-card.is-selected .ws-cap-card__check { visibility: visible; }
+
+/* 已选智能体的底部胶囊（替换「选择智能体」）*/
+.ws-chip--filled {
+  height: 32px;
+  padding: 0 var(--spacing-padding-component);
+  margin: 0 calc(-1 * var(--spacing-gap-compact));      /* 胶囊底色向外扩，文字保持原位置 */
+  gap: var(--spacing-gap-compact);
+  border-radius: var(--radius-component);
+  background: var(--color-surface-disabled);
+  color: var(--text-2);
+}
+.ws-chip--filled .jura-ico { color: var(--text-2); }
+
+/* ===== 2026-11-30 从打包备份回填：CSS 事故丢失的规则 ===== */
+.ws-answer__action:hover {border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); color: var(--brand);}
+.ws-answer__action .jura-ico {width: 14px; height: 14px;}
+.ws-pill:hover {color: var(--brand); background: var(--brand-weak);}
+.ws-pill .jura-ico {width: 13px; height: 13px;}
+.ws-chat__composer .ws-composer__tools {position: absolute; left: auto; right: 11px; bottom: 11px; height: 36px;}
+.ws-chat__composer .ws-composer__send {width: 36px; height: 36px;}
+.ws-chat__composer .ws-composer__send .jura-ico {width: 16px; height: 12px;}
+
+/* ===== 2026-11-30 回填：CSS 事故丢失的规则 ===== */
+.ws-answer__foot {margin-top: var(--spacing-gap-page);
+  display: flex; justify-content: flex-end; align-items: center; gap: var(--spacing-gap-compact);
+  color: var(--text-3);}
+.ws-statusbar {flex: 0 0 56px;
+  height: 56px;
+  display: flex; align-items: center;
+  gap: var(--spacing-gap-compact);
+  padding: 0 var(--spacing-padding-card) 0 var(--spacing-padding-card);
+  background: var(--color-surface-page);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-tiny);
+  color: var(--text-3);}

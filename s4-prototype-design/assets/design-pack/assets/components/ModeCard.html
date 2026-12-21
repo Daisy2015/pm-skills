@@ -1,0 +1,11 @@
+<!-- @defaults {"mode":"standard","icon":"grid","title":"标准模板","desc":"选择平台已有模板，快速生成","state":"","checked":"false"} -->
+<!-- 公共组件 WS-30 ModeCard · 单选型能力卡（图标 + 标题 + 说明 + 右上对勾）
+     参考 Ant Design 5 Radio.Button（卡片形态）：role=radio + aria-checked，选中态由 is-active 表达 -->
+<button class="jura-modecard {{state}}" type="button" role="radio" aria-checked="{{checked}}" data-mode="{{mode}}">
+  <span class="jura-modecard__icon"><span class="jura-ico jura-ico--mask jura-ico--{{icon}}" aria-hidden="true"></span></span>
+  <span class="jura-modecard__text">
+    <span class="jura-modecard__title">{{title}}</span>
+    <span class="jura-modecard__desc">{{desc}}</span>
+  </span>
+  <span class="jura-modecard__check" aria-hidden="true"></span>
+</button>

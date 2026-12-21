@@ -1,0 +1,51 @@
+<!-- 今日清单面板（JURA-30 Worklist）· 右侧工作台：头 + 搜索 + 两个筛选 + 批量行 + 清单 + 脚注
+     清单项走插槽，每项是 ListItem 的实例 -->
+<!-- @defaults {"id":"dg","title":"今日清单","count":"0","done":"0","placeholder":"搜索井号、类型、结论","foot":""} -->
+<aside data-zone="side" class="jura-worklist" id="{{id}}-list" aria-label="{{title}}">
+  <div class="jura-worklist__head">
+    <h2 class="jura-worklist__title"><span class="jura-ico jura-ico--mask jura-ico--pub-orderedlist-outline" aria-hidden="true"></span>{{title}} <span class="jura-count--panel">{{count}}</span></h2>
+    <div class="jura-worklist__acts">
+      <span class="jura-worklist__done">已处理：<b>{{done}}</b></span>
+      <button class="jura-worklist__minibtn" type="button" aria-label="全屏" data-tip="全屏">
+        <span class="jura-ico jura-ico--mask jura-ico--pub-fullscreen-outline"></span>
+      </button>
+      <button class="jura-worklist__minibtn" type="button" id="{{id}}-list-collapse" aria-controls="{{id}}-list" aria-expanded="true" aria-label="收起{{title}}" data-tip="收起{{title}}">
+        <span class="jura-ico jura-ico--mask jura-ico--pub-panel-right-outline"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="jura-worklist__search">
+    <label class="jura-search jura-search--block">
+      <span class="jura-ico jura-ico--mask jura-ico--pub-search-outline jura-search__ico" aria-hidden="true"></span>
+      <input class="jura-search__input" type="search" id="{{id}}-search" placeholder="{{placeholder}}" aria-label="搜索清单" />
+    </label>
+  </div>
+
+  <div class="jura-worklist__filters">
+    <button class="jura-worklist__filter" type="button" id="{{id}}-filter-type" aria-haspopup="listbox" aria-expanded="false">
+      <span class="jura-worklist__filter-label">全部类型</span>
+      <span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid jura-worklist__filter-caret" aria-hidden="true"></span>
+    </button>
+    <button class="jura-worklist__filter jura-worklist__filter--grow" type="button" id="{{id}}-filter-sort" aria-haspopup="listbox" aria-expanded="false">
+      <span class="jura-worklist__filter-label">按严重度</span>
+      <span class="jura-ico jura-ico--mask jura-ico--pub-caret-down-solid jura-worklist__filter-caret" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="jura-worklist__batch">
+    <span class="jura-worklist__picked" id="{{id}}-picked">已勾选 0 项</span>
+    <div class="jura-worklist__batchacts">
+      <button class="jura-worklist__batchbtn" type="button" id="{{id}}-batch-confirm">批量确认</button>
+      <button class="jura-worklist__batchbtn" type="button" id="{{id}}-batch-ignore">批量忽略</button>
+    </div>
+  </div>
+
+  <div class="jura-items" role="list" id="{{id}}-items">
+<!-- @slot -->
+  </div>
+
+  <div class="jura-worklist__foot">
+    <span class="jura-worklist__note">{{foot}}</span>
+  </div>
+</aside>

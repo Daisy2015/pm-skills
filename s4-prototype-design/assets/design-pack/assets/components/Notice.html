@@ -1,0 +1,28 @@
+<!-- @defaults {"id":"rp-done","title":"报告编制完成","desc":"当前报告已生成完成，可退出当前空间或继续核校内容","action":"退出当前空间"} -->
+<!-- JURA-19 InlineNotice · 行内提示条（variant=success 完成提示 / variant=warning 缺数警告）
+     success：白卡 + 28×28 绿图标块 + 深色主按钮 + 关闭 ×
+     warning：橙底 + 左侧 3px 橙条 + 描边小按钮 -->
+<!-- @frag success -->
+<div class="jura-notice jura-notice--success" id="{{id}}" hidden>
+  <button class="jura-notice__close jura-btn jura-btn--ghost jura-btn--24 jura-btn--icon-only" type="button" data-rp="done-close" aria-label="关闭提示">
+    <span class="jura-ico jura-ico--mask jura-ico--pub-close-outline jura-btn__icon" aria-hidden="true"></span>
+  </button>
+  <span class="jura-notice__ico" aria-hidden="true"><span class="jura-ico jura-ico--mask jura-ico--pub-check-outline"></span></span>
+  <span class="jura-notice__body">
+    <span class="jura-notice__title">{{title}}</span>
+    <span class="jura-notice__desc">{{desc}}</span>
+  </span>
+  <button class="jura-btn jura-btn--dark jura-btn--32 jura-notice__act" type="button" data-rp="exit-space">
+    <span class="jura-btn__label">{{action}}</span>
+  </button>
+</div>
+
+<!-- @frag warning -->
+<div class="jura-notice jura-notice--warning" role="status">
+  <span class="jura-notice__ico" aria-hidden="true"><span class="jura-ico jura-ico--mask jura-ico--pub-info-circle-outline"></span></span>
+  <div class="jura-notice__body">
+    <p class="jura-notice__title">{{title}}</p>
+    <p class="jura-notice__desc">{{desc}}</p>
+  </div>
+  <button class="jura-notice__act" type="button">{{action}}</button>
+</div>

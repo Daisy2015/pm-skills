@@ -1,0 +1,1162 @@
+/* tokens.css — 由 assets/tools/build_from_jura.py 生成，勿手改 */
+/* 来源：Jura Design System V2.0 (documentId 205411329175163) */
+/* 生成时间：2026-12-03T14:24:25 */
+/* 主题：默认 = 公司标准（BrandBlue #004296）；[data-theme="workspace"] = 工作区亮蓝 #1769FF；[data-theme="red"] = 石化红 */
+
+:root {  /* 公司主题（默认 · Jura Foundation / BrandBlue） */  /* 公司主题（Jura Foundation / BrandBlue） */
+  /* 公司主题（Jura Foundation / BrandBlue）：替换随主题变的 10 个值，其余与 :root 相同 */
+  /* ---- COLOR ---- */
+  --color-surface-header: #004296; /* ← BrandBlue/700 */
+  --palette-blue-50: #f2f6ff; /* Color/Palette/Blue/50 */
+  --palette-blue-100: #e1ebfd; /* Color/Palette/Blue/100 */
+  --palette-blue-200: #c0d5f8; /* Color/Palette/Blue/200 */
+  --palette-blue-300: #94b8f7; /* Color/Palette/Blue/300 */
+  --palette-blue-400: #639aff; /* Color/Palette/Blue/400 */
+  --palette-blue-500: #1769ff; /* Color/Palette/Blue/500 */
+  --palette-neutral-0: #ffffff; /* Color/Palette/Neutral/0 */
+  --palette-neutral-50: #f7f8fa; /* Color/Palette/Neutral/50 */
+  --palette-neutral-100: #eff1f4; /* Color/Palette/Neutral/100 */
+  --palette-neutral-150: #e7ebf0; /* Color/Palette/Neutral/150 */
+  --palette-neutral-200: #dfe4ea; /* Color/Palette/Neutral/200 */
+  --palette-neutral-300: #d3dae3; /* Color/Palette/Neutral/300 */
+  --palette-neutral-400: #b7bdc5; /* Color/Palette/Neutral/400 */
+  --palette-neutral-500: #86909c; /* Color/Palette/Neutral/500 */
+  --palette-neutral-600: #606a76; /* Color/Palette/Neutral/600 */
+  --palette-neutral-700: #46505d; /* Color/Palette/Neutral/700 */
+  --palette-neutral-800: #303741; /* Color/Palette/Neutral/800 */
+  --palette-neutral-900: #1d2129; /* Color/Palette/Neutral/900 */
+  --palette-white-0: rgba(255, 255, 255, 0); /* Color/Palette/White/0 */
+  --palette-white-10: rgba(255, 255, 255, 0.1); /* Color/Palette/White/10 */
+  --palette-white-20: rgba(255, 255, 255, 0.2); /* Color/Palette/White/20 */
+  --palette-white-30: rgba(255, 255, 255, 0.3); /* Color/Palette/White/30 */
+  --palette-white-40: rgba(255, 255, 255, 0.4); /* Color/Palette/White/40 */
+  --palette-white-50: rgba(255, 255, 255, 0.5); /* Color/Palette/White/50 */
+  --palette-white-60: rgba(255, 255, 255, 0.6); /* Color/Palette/White/60 */
+  --palette-white-70: rgba(255, 255, 255, 0.7); /* Color/Palette/White/70 */
+  --palette-white-80: rgba(255, 255, 255, 0.8); /* Color/Palette/White/80 */
+  --palette-white-90: rgba(255, 255, 255, 0.9); /* Color/Palette/White/90 */
+  --palette-white-100: #ffffff; /* Color/Palette/White/100 */
+  --palette-bluegray-50: #f7f9fd; /* Color/Palette/BlueGray/50 */
+  --palette-bluegray-100: #eff4fa; /* Color/Palette/BlueGray/100 */
+  --palette-bluegray-200: #e8eff8; /* Color/Palette/BlueGray/200 */
+  --palette-bluegray-300: #dce6f2; /* Color/Palette/BlueGray/300 */
+  --palette-bluegray-400: #bfcbdd; /* Color/Palette/BlueGray/400 */
+  --palette-bluegray-500: #93a2b7; /* Color/Palette/BlueGray/500 */
+  --palette-bluegray-600: #67768d; /* Color/Palette/BlueGray/600 */
+  --palette-bluegray-700: #52647d; /* Color/Palette/BlueGray/700 */
+  --palette-bluegray-800: #40536d; /* Color/Palette/BlueGray/800 */
+  --palette-bluegray-900: #25344c; /* Color/Palette/BlueGray/900 */
+  --palette-orange-50: #f9f6f2; /* Color/Palette/Orange/50 */
+  --palette-orange-100: #ebe1d5; /* Color/Palette/Orange/100 */
+  --palette-green-50: #f0f8f4; /* Color/Palette/Green/50 */
+  --palette-green-100: #cee9dd; /* Color/Palette/Green/100 */
+  --palette-green-200: #70deaa; /* Color/Palette/Green/200 */
+  --palette-green-300: #03ca74; /* Color/Palette/Green/300 */
+  --palette-green-400: #05af60; /* Color/Palette/Green/400 */
+  --palette-green-500: #059551; /* Color/Palette/Green/500 */
+  --palette-green-600: #027b43; /* Color/Palette/Green/600 */
+  --palette-green-700: #016235; /* Color/Palette/Green/700 */
+  --palette-green-800: #004a27; /* Color/Palette/Green/800 */
+  --palette-red-50: #fbf5f5; /* Color/Palette/Red/50 */
+  --palette-red-100: #eedfdd; /* Color/Palette/Red/100 */
+  --palette-red-200: #ebbfba; /* Color/Palette/Red/200 */
+  --palette-red-300: #ec9c93; /* Color/Palette/Red/300 */
+  --palette-red-400: #f07266; /* Color/Palette/Red/400 */
+  --palette-red-500: #f23927; /* Color/Palette/Red/500 */
+  --palette-red-600: #ce2515; /* Color/Palette/Red/600 */
+  --palette-red-700: #ac0901; /* Color/Palette/Red/700 */
+  --palette-red-800: #830b00; /* Color/Palette/Red/800 */
+  --palette-purple-violet-50: #f4f2fe; /* Color/Palette/Purple-Violet/50 */
+  --palette-purple-violet-100: #e9e7fc; /* Color/Palette/Purple-Violet/100 */
+  --palette-purple-violet-200: #cdc7ff; /* Color/Palette/Purple-Violet/200 */
+  --palette-purple-violet-300: #b0a6ff; /* Color/Palette/Purple-Violet/300 */
+  --palette-purple-violet-400: #9488f9; /* Color/Palette/Purple-Violet/400 */
+  --palette-purple-violet-500: #7464ff; /* Color/Palette/Purple-Violet/500 */
+  --palette-purple-violet-600: #5847e8; /* Color/Palette/Purple-Violet/600 */
+  --palette-purple-violet-700: #4637c8; /* Color/Palette/Purple-Violet/700 */
+  --palette-purple-violet-800: #382c9c; /* Color/Palette/Purple-Violet/800 */
+  --palette-blue-600: #0049c8; /* Color/Palette/Blue/600 */
+  --palette-blue-700: #073da1; /* Color/Palette/Blue/700 */
+  --palette-blue-800: #092f78; /* Color/Palette/Blue/800 */
+  --palette-blue-900: #081f4d; /* Color/Palette/Blue/900 */
+  --color-brand-jura-blue: #093e8e; /* Color/Brand/Jura Blue */
+  --color-brand-jura-light-blue: #0b67d1; /* Color/Brand/Jura Light Blue */
+  --color-brand-jura-orange: #f59b23; /* Color/Brand/Jura Orange */
+  --color-status-success: #027b43; /* ← Green/600（R33 覆盖 MG 旧值） */
+  --color-status-warning: #a15801; /* ← Orange/600（R33 覆盖 MG 旧值） */
+  --color-status-error: #ce2515; /* ← Red/600（R33 覆盖 MG 旧值） */
+  --palette-orange-200: #e5c49d; /* Color/Palette/Orange/200 */
+  --palette-orange-300: #e4a45a; /* Color/Palette/Orange/300 */
+  --palette-orange-400: #e57e01; /* Color/Palette/Orange/400 */
+  --palette-orange-500: #c36b02; /* Color/Palette/Orange/500 */
+  --palette-orange-600: #a15801; /* Color/Palette/Orange/600 */
+  --palette-orange-700: #824500; /* Color/Palette/Orange/700 */
+  --palette-orange-800: #623500; /* Color/Palette/Orange/800 */
+  --palette-orange-900: #442500; /* Color/Palette/Orange/900 */
+  --color-status-info: #004296; /* ← BrandBlue/700 */
+  --palette-green-900: #00341b; /* Color/Palette/Green/900 */
+  --palette-purple-violet-900: #2a2173; /* Color/Palette/Purple-Violet/900 */
+  --palette-red-900: #5c0b00; /* Color/Palette/Red/900 */
+  --color-surface-container: #ffffff; /* Color/Surface/Container */
+  --color-surface-card: #ffffff; /* Color/Surface/Card */
+  --color-border-focus: #74A0D4; /* ← BrandBlue/400 */
+  --color-surface-floating: #ffffff; /* Color/Surface/Floating */
+  --color-surface-selected: #F2F7FC; /* ← BrandBlue/50 */
+  --color-surface-iconbackground: #F2F7FC; /* ← BrandBlue/50 */
+  --color-surface-disabled: #ebeef2; /* Color/Surface/Disabled */
+  --color-surface-inactive: #c9cdd4; /* Color/Surface/Inactive */
+  --color-surface-hover: #f7f9fd; /* Color/Surface/Hover */
+  --color-surface-table-header: #f7f9fd; /* Color/Surface/Table/Header */
+  --color-surface-page: #f4f7fc; /* Color/Surface/Page */
+  --color-surface-input: #ffffff; /* Color/Surface/Input */
+  --color-surface-tag: #f4f7fc; /* Color/Surface/Tag */
+  --color-text-primary: #1d2129; /* Color/Text/Primary */
+  --color-text-secondary: #4e5969; /* Color/Text/Secondary */
+  --color-text-tertiary: #86909c; /* Color/Text/Tertiary */
+  --color-text-disabled: #c9cdd4; /* Color/Text/Disabled */
+  --color-text-inverse: #ffffff; /* Color/Text/Inverse */
+  --color-text-link: #004296; /* ← BrandBlue/700 */
+  --color-icon-primary: #1d2129; /* Color/Icon/Primary */
+  --color-icon-secondary: #4e5969; /* Color/Icon/Secondary */
+  --color-icon-tertiary: #86909c; /* Color/Icon/Tertiary */
+  --color-icon-inverse: #ffffff; /* Color/Icon/Inverse */
+  --color-icon-disabled: #c9cdd4; /* Color/Icon/Disabled */
+  --color-icon-accent: #004296; /* ← BrandBlue/700 */
+  --color-border-default: #dce6f2; /* Color/Border/Default */
+  --color-border-strong: #bfcbdd; /* Color/Border/Strong */
+  --color-border-selected: #9CBADE; /* ← BrandBlue/300 */
+  --color-border-subtle: #ebeef2; /* Color/Border/Subtle */
+  --color-border-disabled: #dce2ea; /* Color/Border/Disabled */
+  --color-border-error: #ef4444; /* Color/Border/Error */
+  --color-ai-accent: #6e5af6; /* Color/AI/Accent */
+  --color-action-primary: #004296; /* ← BrandBlue/700 */
+  --color-status-success-foreground: #16a34a; /* Color/Status/Success/Foreground */
+  --color-status-success-background: #f0fdf4; /* Color/Status/Success/Background */
+  --color-status-warning-foreground: #f59e0b; /* Color/Status/Warning/Foreground */
+  --color-status-error-foreground: #ef4444; /* Color/Status/Error/Foreground */
+  --color-status-info-foreground: #1769ff; /* Color/Status/Info/Foreground */
+  --color-status-warning-background: #fff9ed; /* Color/Status/Warning/Background */
+  --color-status-error-background: #fef2f2; /* Color/Status/Error/Background */
+  --color-status-info-background: #F2F7FC; /* ← BrandBlue/50 */
+  --color-overlay: rgba(29, 33, 41, 0.45); /* Color/Overlay */
+  --color-ai-background: #f5f3ff; /* Color/AI/Background */
+  --color-ai-border: #ddd6fe; /* Color/AI/Border */
+  --palette-petrored-50: #fef0f0; /* Color/Palette/PetroRed/50 */
+  --palette-petrored-100: #ffe2e2; /* Color/Palette/PetroRed/100 */
+  --palette-petrored-200: #fcbebe; /* Color/Palette/PetroRed/200 */
+  --palette-petrored-300: #fb9696; /* Color/Palette/PetroRed/300 */
+  --palette-petrored-400: #ff6262; /* Color/Palette/PetroRed/400 */
+  --palette-petrored-500: #f71a1a; /* Color/Palette/PetroRed/500 */
+  --palette-petrored-600: #cc0000; /* Color/Palette/PetroRed/600 */
+  --palette-petrored-700: #a60000; /* Color/Palette/PetroRed/700 */
+  --palette-petrored-800: #810101; /* Color/Palette/PetroRed/800 */
+  --palette-petrored-900: #5e0000; /* Color/Palette/PetroRed/900 */
+  --palette-petroblue-50: #e8f1f9; /* Color/Palette/PetroBlue/50 */
+  --palette-petroblue-600: #0d63ae; /* Color/Palette/PetroBlue/600 */
+  --palette-brandblue-50: #f2f7fc; /* Color/Palette/BrandBlue/50 */
+  --palette-brandblue-100: #e2ecf7; /* Color/Palette/BrandBlue/100 */
+  --palette-brandblue-200: #c4d6eb; /* Color/Palette/BrandBlue/200 */
+  --palette-brandblue-300: #9cbade; /* Color/Palette/BrandBlue/300 */
+  --palette-brandblue-400: #74a0d4; /* Color/Palette/BrandBlue/400 */
+  --palette-brandblue-500: #447abb; /* Color/Palette/BrandBlue/500 */
+  --palette-brandblue-600: #1a56a4; /* Color/Palette/BrandBlue/600 */
+  --palette-brandblue-700: #004296; /* Color/Palette/BrandBlue/700 */
+  --palette-brandblue-800: #003271; /* Color/Palette/BrandBlue/800 */
+  --palette-brandblue-900: #012249; /* Color/Palette/BrandBlue/900 */
+
+  /* ---- CORNER_RADIUS ---- */
+  --radius-none: 0px; /* Dimension/Radius/none */
+  --radius-xs: 4px; /* Dimension/Radius/xs */
+  --radius-sm: 6px; /* Dimension/Radius/sm */
+  --radius-md: 8px; /* Dimension/Radius/md */
+  --radius-lg: 10px; /* Dimension/Radius/lg */
+  --radius-xl: 12px; /* Dimension/Radius/xl */
+  --radius-2xl: 16px; /* Dimension/Radius/2xl */
+  --radius-3xl: 20px; /* Dimension/Radius/3xl */
+  --radius-selectionbox: 4px; /* Dimension/Radius/SelectionBox */
+  --radius-component: 6px; /* Dimension/Radius/Component */
+  --radius-input: 8px; /* Dimension/Radius/Input */
+  --radius-card: 10px; /* Dimension/Radius/Card */
+  --radius-modal: 16px; /* Dimension/Radius/Modal */
+  --radius-full: 999px; /* Dimension/Radius/Full */
+  --radius-tag: 999px; /* Dimension/Radius/Tag */
+
+  /* ---- EFFECT ---- */
+  --effect-shadow-none: 0px 0px 0px 0px rgba(0, 0, 0, 0); /* Effect/Shadow/None */
+  --effect-shadow-subtle: 0px 1px 4px 0px rgba(0, 0, 0, 0.08); /* Effect/Shadow/Subtle */
+  --effect-shadow-default: 0px 4px 12px 0px rgba(0, 0, 0, 0.12); /* Effect/Shadow/Default */
+  --effect-shadow-elevated: 0px 6px 16px 0px rgba(0, 0, 0, 0.16); /* Effect/Shadow/Elevated */
+  --effect-shadow-floating: 0px 8px 24px 0px rgba(0, 0, 0, 0.2); /* Effect/Shadow/Floating */
+  --effect-shadow-card: 0px 1px 4px 0px rgba(0, 0, 0, 0.08); /* Effect/Shadow/Card */
+  --effect-shadow-modal: 0px 8px 24px 0px rgba(0, 0, 0, 0.2); /* Effect/Shadow/Modal */
+
+  /* ---- NUMBER ---- */
+  --type-font-weight-regular: 400; /* Typography/Font Weight/Regular */
+  --type-font-weight-medium: 500; /* Typography/Font Weight/Medium */
+  --type-font-weight-semibold: 600; /* Typography/Font Weight/SemiBold */
+  --type-font-weight-bold: 700; /* Typography/Font Weight/Bold */
+  --type-font-size-xs: 13px; /* Typography/Font Size/xs */
+  --type-line-height-tight: 1.25; /* Typography/Line Height/Tight */
+  --type-line-height-normal: 1.5; /* Typography/Line Height/Normal */
+  --type-line-height-relaxed: 1.75; /* Typography/Line Height/Relaxed */
+  --type-letter-spacing-tight: -0.02px; /* Typography/Letter Spacing/Tight */
+  --type-letter-spacing-normal: 0px; /* Typography/Letter Spacing/Normal */
+  --type-letter-spacing-wide: 0.04px; /* Typography/Letter Spacing/Wide */
+  --space-3xs: 2px; /* Dimension/Space/3xs */
+  --space-2xs: 4px; /* Dimension/Space/2xs */
+  --space-xs: 8px; /* Dimension/Space/xs */
+  --space-sm: 12px; /* Dimension/Space/sm */
+  --space-md: 16px; /* Dimension/Space/md */
+  --space-lg: 20px; /* Dimension/Space/lg */
+  --space-xl: 24px; /* Dimension/Space/xl */
+  --space-2xl: 28px; /* Dimension/Space/2xl */
+  --space-3xl: 32px; /* Dimension/Space/3xl */
+  --space-4xl: 40px; /* Dimension/Space/4xl */
+  --space-5xl: 48px; /* Dimension/Space/5xl */
+  --size-2xs: 16px; /* Dimension/Size/2xs */
+  --size-xs: 20px; /* Dimension/Size/xs */
+  --size-sm: 24px; /* Dimension/Size/sm */
+  --size-md: 32px; /* Dimension/Size/md */
+  --size-lg: 40px; /* Dimension/Size/lg */
+  --size-xl: 48px; /* Dimension/Size/xl */
+  --size-2xl: 56px; /* Dimension/Size/2xl */
+  --size-3xl: 64px; /* Dimension/Size/3xl */
+  --size-4xl: 80px; /* Dimension/Size/4xl */
+  --border-width-thin: 1px; /* Border/Width/Thin */
+  --border-width-medium: 2px; /* Border/Width/Medium */
+  --border-width-thick: 4px; /* Border/Width/Thick */
+  --type-font-size-sm: 14px; /* Typography/Font Size/sm */
+  --type-font-size-md: 16px; /* Typography/Font Size/md */
+  --type-font-size-lg: 18px; /* Typography/Font Size/lg */
+  --type-font-size-xl: 20px; /* Typography/Font Size/xl */
+  --type-font-size-2xl: 24px; /* Typography/Font Size/2xl */
+  --type-font-size-3xl: 32px; /* Typography/Font Size/3xl */
+  --type-font-size-4xl: 40px; /* Typography/Font Size/4xl */
+  --type-font-size-5xl: 48px; /* Typography/Font Size/5xl */
+  --size-5xl: 96px; /* Dimension/Size/5xl */
+  --motion-duration-instant: 100px; /* Motion/Duration/Instant */
+  --layout-container-compact: 1280px; /* Layout/ Container /Compact */
+  --layout-container-default: 1440px; /* Layout/ Container /Default */
+  --layout-container-wide: 1600px; /* Layout/ Container /Wide */
+  --layout-breakpoint-mobile: 768px; /* Layout/Breakpoint/Mobile */
+  --layout-breakpoint-tablet: 1199px; /* Layout/Breakpoint/Tablet */
+  --layout-breakpoint-desktop: 1599px; /* Layout/Breakpoint/Desktop */
+  --layout-breakpoint-large: 1600px; /* Layout/Breakpoint/Large */
+  --layout-container-full: 1760px; /* Layout/ Container /Full */
+  --size-input-height-sm: 28px; /* Dimension/Size/Input/Height-sm+ */
+  --size-input-height-md: 32px; /* Dimension/Size/Input/Height-md */
+  --size-button-sm: 28px; /* Dimension/Size/Button/Sm+ */
+  --size-button-medium: 32px; /* Dimension/Size/Button/Medium */
+  --size-status-height: 24px; /* Dimension/Size/Status/Height */
+  --spacing-padding-page: 32px; /* Dimension/Spacing/Padding/Page */
+  --spacing-padding-container: 24px; /* Dimension/Spacing/Padding/Container */
+  --spacing-padding-section: 20px; /* Dimension/Spacing/Padding/Section */
+  --spacing-padding-card: 16px; /* Dimension/Spacing/Padding/Card */
+  --spacing-padding-component: 12px; /* Dimension/Spacing/Padding/Component */
+  --spacing-padding-input-horizontal: 12px; /* Dimension/Spacing/Padding/Input/Horizontal */
+  --spacing-padding-input-vertical: 4px; /* Dimension/Spacing/Padding/Input/Vertical */
+  --spacing-padding-button-horizontal: 16px; /* Dimension/Spacing/Padding/Button/Horizontal */
+  --spacing-gap-field: 4px; /* Dimension/Spacing/Gap/Field */
+  --spacing-gap-component: 8px; /* Dimension/Spacing/Gap/Component */
+  --spacing-gap-compact: 12px; /* Dimension/Spacing/Gap/Compact */
+  --spacing-gap-section: 24px; /* Dimension/Spacing/Gap/Section */
+  --spacing-gap-page: 32px; /* Dimension/Spacing/Gap/Page */
+  --border-width-default: 1px; /* Dimension/Border/Width/Default */
+  --border-width-strong: 2px; /* Dimension/Border/Width/Strong */
+  --size-button-large: 40px; /* Dimension/Size/Button/Large */
+  --size-button-xlarge: 48px; /* Dimension/Size/Button/XLarge */
+  --size-selectionbox: 16px; /* Dimension/Size/SelectionBox */
+  --size-input-height-large: 40px; /* Dimension/Size/Input/Height-Large */
+  --size-input-height-xlarge: 48px; /* Dimension/Size/Input/Height-XLarge */
+  --spacing-padding-compact: 8px; /* Dimension/Spacing/Padding/Compact */
+
+  /* ---- PADDING ---- */
+  --图标: 8px;
+
+  /* ---- PAINT ---- */
+  --color-ai-primary-gradient: #ffffff; /* Color/AI/Primary Gradient */
+  --color-ai-light: #d8d8d8; /* Color/AI/light */
+  --color-ai-glow: #ffffff; /* Color/AI/Glow */
+
+  /* ---- STRING ---- */
+  --type-font-family-chinese-product: 阿里巴巴普惠体; /* Typography/Font Family/Chinese/Product */
+  --type-font-family-chinese-display: 'OPPO Sans'; /* Typography/Font Family/Chinese/Display */
+  --type-font-family-latin: Inter; /* Typography/Font Family/Latin */
+  --type-font-family-mono: 'IBM Plex Mono'; /* Typography/Font Family/Mono */
+
+  /* ---- TEXT（排版复合值已拆解） ---- */
+  --type-product-page-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-page-title-size: 24px;
+  --type-product-page-title-weight: 600;
+  --type-product-page-title-line-height: 34.0px;
+  --type-product-page-title-letter-spacing: 0px;
+  --type-display-h1-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h1-size: 32px;
+  --type-display-h1-weight: 600;
+  --type-display-h1-line-height: 40.0px;
+  --type-display-h1-letter-spacing: -0.02px;
+  --type-display-h2-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h2-size: 24px;
+  --type-display-h2-weight: 600;
+  --type-display-h2-line-height: 30.0px;
+  --type-display-h2-letter-spacing: -0.02px;
+  --type-product-section-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-section-title-size: 20px;
+  --type-product-section-title-weight: 600;
+  --type-product-section-title-line-height: 28.0px;
+  --type-product-section-title-letter-spacing: 0px;
+  --type-product-card-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-card-title-size: 16px;
+  --type-product-card-title-weight: 500;
+  --type-product-card-title-line-height: 24.0px;
+  --type-product-card-title-letter-spacing: 0px;
+  --type-product-body-lg-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-lg-size: 16px;
+  --type-product-body-lg-weight: 400;
+  --type-product-body-lg-line-height: 22.0px;
+  --type-product-body-lg-letter-spacing: 0px;
+  --type-product-body-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-size: 14px;
+  --type-product-body-weight: 400;
+  --type-product-body-line-height: 22.0px;
+  --type-product-body-letter-spacing: 0px;
+  --type-product-button-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-button-size: 14px;
+  --type-product-button-weight: 500;
+  --type-product-button-line-height: 14.0px;
+  --type-product-button-letter-spacing: 0px;
+  --type-product-label-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-label-size: 14px;
+  --type-product-label-weight: 500;
+  --type-product-label-line-height: 14.0px;
+  --type-product-label-letter-spacing: 0px;
+  --type-product-caption-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-caption-size: 13px;
+  --type-product-caption-weight: 400;
+  --type-product-caption-line-height: 21.0px;
+  --type-product-caption-letter-spacing: 0px;
+  --type-display-h3-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h3-size: 20px;
+  --type-display-h3-weight: 600;
+  --type-display-h3-line-height: 24.0px;
+  --type-display-h3-letter-spacing: -0.02px;
+  --type-display-h4-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h4-size: 16px;
+  --type-display-h4-weight: 600;
+  --type-display-h4-line-height: 20.0px;
+  --type-display-h4-letter-spacing: -0.02px;
+  --type-display-h5-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h5-size: 16px;
+  --type-display-h5-weight: 500;
+  --type-display-h5-line-height: 20.0px;
+  --type-display-h5-letter-spacing: -0.02px;
+  --type-display-h6-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h6-size: 16px;
+  --type-display-h6-weight: 500;
+  --type-display-h6-line-height: 20.0px;
+  --type-display-h6-letter-spacing: -0.02px;
+  --type-display-body-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-body-size: 16px;
+  --type-display-body-weight: 400;
+  --type-display-body-line-height: 24.0px;
+  --type-display-body-letter-spacing: 0px;
+  --type-mono-code-family: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-mono-code-size: 14px;
+  --type-mono-code-weight: 400;
+  --type-mono-code-line-height: 1.5px;
+  --type-mono-code-letter-spacing: 0px;
+  --type-product-hero-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-hero-title-size: 32px;
+  --type-product-hero-title-weight: 600;
+  --type-product-hero-title-line-height: 40.0px;
+  --type-product-hero-title-letter-spacing: 0px;
+  --type-product-body-sm-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-sm-size: 15px;
+  --type-product-body-sm-weight: 400;
+  --type-product-body-sm-line-height: 24.0px;
+  --type-product-body-sm-letter-spacing: 0px;
+  /* ---- 状态填充（非文字，跟随调色板） ---- */
+  --color-status-success-fill: #0aba67; /* ← Green/400 */
+  --color-status-success-fill-strong: #059f57; /* ← Green/500 */
+  --color-status-warning-fill: #f1870d; /* ← Orange/400 */
+  --color-status-warning-fill-strong: #d07306; /* ← Orange/500 */
+  --color-status-error-fill: #f7786b; /* ← Red/400 */
+  --color-status-error-fill-strong: #f83f2b; /* ← Red/500 */
+  --color-status-info-fill: #5f9eff; /* ← Blue/400 */
+  --color-status-info-fill-strong: #3482ff; /* ← Blue/500 */
+  /* ---- 状态文字落在浅色底上（对比补偿一档） ---- */
+  --color-action-primary-hover: #003271; /* ← BrandBlue/800 · BrandBlue/900（hover 加深一档） */
+  --color-action-primary-pressed: #012249; /* ← BrandBlue/800 · BrandBlue/900 */
+}
+
+[data-theme="red"] {  /* Red */
+  /* 石化主题：颜色随调色板，几何/密度在本块覆盖（见 assets/variables/theme/theme-matrix.json） */
+  /* ---- COLOR ---- */
+  --color-surface-header: #cc0000; /* Color/Surface/Header */
+  --palette-blue-50: #f2f6ff; /* Color/Palette/Blue/50 */
+  --palette-blue-100: #e1ebfd; /* Color/Palette/Blue/100 */
+  --palette-blue-200: #c0d5f8; /* Color/Palette/Blue/200 */
+  --palette-blue-300: #94b8f7; /* Color/Palette/Blue/300 */
+  --palette-blue-400: #639aff; /* Color/Palette/Blue/400 */
+  --palette-blue-500: #1769ff; /* Color/Palette/Blue/500 */
+  --palette-neutral-0: #ffffff; /* Color/Palette/Neutral/0 */
+  --palette-neutral-50: #f7f8fa; /* Color/Palette/Neutral/50 */
+  --palette-neutral-100: #eff1f4; /* Color/Palette/Neutral/100 */
+  --palette-neutral-150: #e7ebf0; /* Color/Palette/Neutral/150 */
+  --palette-neutral-200: #dfe4ea; /* Color/Palette/Neutral/200 */
+  --palette-neutral-300: #d3dae3; /* Color/Palette/Neutral/300 */
+  --palette-neutral-400: #b7bdc5; /* Color/Palette/Neutral/400 */
+  --palette-neutral-500: #86909c; /* Color/Palette/Neutral/500 */
+  --palette-neutral-600: #606a76; /* Color/Palette/Neutral/600 */
+  --palette-neutral-700: #46505d; /* Color/Palette/Neutral/700 */
+  --palette-neutral-800: #303741; /* Color/Palette/Neutral/800 */
+  --palette-neutral-900: #1d2129; /* Color/Palette/Neutral/900 */
+  --palette-white-0: rgba(255, 255, 255, 0); /* Color/Palette/White/0 */
+  --palette-white-10: rgba(255, 255, 255, 0.1); /* Color/Palette/White/10 */
+  --palette-white-20: rgba(255, 255, 255, 0.2); /* Color/Palette/White/20 */
+  --palette-white-30: rgba(255, 255, 255, 0.3); /* Color/Palette/White/30 */
+  --palette-white-40: rgba(255, 255, 255, 0.4); /* Color/Palette/White/40 */
+  --palette-white-50: rgba(255, 255, 255, 0.5); /* Color/Palette/White/50 */
+  --palette-white-60: rgba(255, 255, 255, 0.6); /* Color/Palette/White/60 */
+  --palette-white-70: rgba(255, 255, 255, 0.7); /* Color/Palette/White/70 */
+  --palette-white-80: rgba(255, 255, 255, 0.8); /* Color/Palette/White/80 */
+  --palette-white-90: rgba(255, 255, 255, 0.9); /* Color/Palette/White/90 */
+  --palette-white-100: #ffffff; /* Color/Palette/White/100 */
+  --palette-bluegray-50: #f7f9fd; /* Color/Palette/BlueGray/50 */
+  --palette-bluegray-100: #eff4fa; /* Color/Palette/BlueGray/100 */
+  --palette-bluegray-200: #e8eff8; /* Color/Palette/BlueGray/200 */
+  --palette-bluegray-300: #dce6f2; /* Color/Palette/BlueGray/300 */
+  --palette-bluegray-400: #bfcbdd; /* Color/Palette/BlueGray/400 */
+  --palette-bluegray-500: #93a2b7; /* Color/Palette/BlueGray/500 */
+  --palette-bluegray-600: #67768d; /* Color/Palette/BlueGray/600 */
+  --palette-bluegray-700: #52647d; /* Color/Palette/BlueGray/700 */
+  --palette-bluegray-800: #40536d; /* Color/Palette/BlueGray/800 */
+  --palette-bluegray-900: #25344c; /* Color/Palette/BlueGray/900 */
+  --palette-orange-50: #f9f6f2; /* Color/Palette/Orange/50 */
+  --palette-orange-100: #ebe1d5; /* Color/Palette/Orange/100 */
+  --palette-green-50: #f0f8f4; /* Color/Palette/Green/50 */
+  --palette-green-100: #cee9dd; /* Color/Palette/Green/100 */
+  --palette-green-200: #70deaa; /* Color/Palette/Green/200 */
+  --palette-green-300: #03ca74; /* Color/Palette/Green/300 */
+  --palette-green-400: #05af60; /* Color/Palette/Green/400 */
+  --palette-green-500: #059551; /* Color/Palette/Green/500 */
+  --palette-green-600: #027b43; /* Color/Palette/Green/600 */
+  --palette-green-700: #016235; /* Color/Palette/Green/700 */
+  --palette-green-800: #004a27; /* Color/Palette/Green/800 */
+  --palette-red-50: #fbf5f5; /* Color/Palette/Red/50 */
+  --palette-red-100: #eedfdd; /* Color/Palette/Red/100 */
+  --palette-red-200: #ebbfba; /* Color/Palette/Red/200 */
+  --palette-red-300: #ec9c93; /* Color/Palette/Red/300 */
+  --palette-red-400: #f07266; /* Color/Palette/Red/400 */
+  --palette-red-500: #f23927; /* Color/Palette/Red/500 */
+  --palette-red-600: #ce2515; /* Color/Palette/Red/600 */
+  --palette-red-700: #ac0901; /* Color/Palette/Red/700 */
+  --palette-red-800: #830b00; /* Color/Palette/Red/800 */
+  --palette-purple-violet-50: #f4f2fe; /* Color/Palette/Purple-Violet/50 */
+  --palette-purple-violet-100: #e9e7fc; /* Color/Palette/Purple-Violet/100 */
+  --palette-purple-violet-200: #cdc7ff; /* Color/Palette/Purple-Violet/200 */
+  --palette-purple-violet-300: #b0a6ff; /* Color/Palette/Purple-Violet/300 */
+  --palette-purple-violet-400: #9488f9; /* Color/Palette/Purple-Violet/400 */
+  --palette-purple-violet-500: #7464ff; /* Color/Palette/Purple-Violet/500 */
+  --palette-purple-violet-600: #5847e8; /* Color/Palette/Purple-Violet/600 */
+  --palette-purple-violet-700: #4637c8; /* Color/Palette/Purple-Violet/700 */
+  --palette-purple-violet-800: #382c9c; /* Color/Palette/Purple-Violet/800 */
+  --palette-blue-600: #0049c8; /* Color/Palette/Blue/600 */
+  --palette-blue-700: #073da1; /* Color/Palette/Blue/700 */
+  --palette-blue-800: #092f78; /* Color/Palette/Blue/800 */
+  --palette-blue-900: #081f4d; /* Color/Palette/Blue/900 */
+  --color-brand-jura-blue: #093e8e; /* Color/Brand/Jura Blue */
+  --color-brand-jura-light-blue: #0b67d1; /* Color/Brand/Jura Light Blue */
+  --color-brand-jura-orange: #f59b23; /* Color/Brand/Jura Orange */
+  --color-status-success: #027b43; /* ← Green/600（R33 覆盖 MG 旧值） */
+  --color-status-warning: #a15801; /* ← Orange/600（R33 覆盖 MG 旧值） */
+  --color-status-error: #ce2515; /* ← Red/600（R33 覆盖 MG 旧值） */
+  --palette-orange-200: #e5c49d; /* Color/Palette/Orange/200 */
+  --palette-orange-300: #e4a45a; /* Color/Palette/Orange/300 */
+  --palette-orange-400: #e57e01; /* Color/Palette/Orange/400 */
+  --palette-orange-500: #c36b02; /* Color/Palette/Orange/500 */
+  --palette-orange-600: #a15801; /* Color/Palette/Orange/600 */
+  --palette-orange-700: #824500; /* Color/Palette/Orange/700 */
+  --palette-orange-800: #623500; /* Color/Palette/Orange/800 */
+  --palette-orange-900: #442500; /* Color/Palette/Orange/900 */
+  --color-status-info: #1769ff; /* ← Blue/600（R33 覆盖 MG 旧值） */
+  --palette-green-900: #00341b; /* Color/Palette/Green/900 */
+  --palette-purple-violet-900: #2a2173; /* Color/Palette/Purple-Violet/900 */
+  --palette-red-900: #5c0b00; /* Color/Palette/Red/900 */
+  --color-surface-container: #ffffff; /* Color/Surface/Container */
+  --color-surface-card: #ffffff; /* Color/Surface/Card */
+  --color-border-focus: #e30613; /* Color/Border/Focus */
+  --color-surface-floating: #ffffff; /* Color/Surface/Floating */
+  --color-surface-selected: #fee0e2; /* Color/Surface/Selected */
+  --color-surface-iconbackground: #fff1f2; /* Color/Surface/IconBackground */
+  --color-surface-disabled: #ebeef2; /* Color/Surface/Disabled */
+  --color-surface-inactive: #c9cdd4; /* Color/Surface/Inactive */
+  --color-surface-hover: #f7f8fa; /* Color/Surface/Hover */
+  --color-surface-table-header: #f7f8fa; /* Color/Surface/Table/Header */
+  --color-surface-page: #f5f7fa; /* Color/Surface/Page */
+  --color-surface-input: #ffffff; /* Color/Surface/Input */
+  --color-surface-tag: #f5f7fa; /* Color/Surface/Tag */
+  --color-text-primary: #1d2129; /* Color/Text/Primary */
+  --color-text-secondary: #4e5969; /* Color/Text/Secondary */
+  --color-text-tertiary: #86909c; /* Color/Text/Tertiary */
+  --color-text-disabled: #c9cdd4; /* Color/Text/Disabled */
+  --color-text-inverse: #ffffff; /* Color/Text/Inverse */
+  --color-text-link: #cc0000; /* Color/Text/Link */
+  --color-icon-primary: #1d2129; /* Color/Icon/Primary */
+  --color-icon-secondary: #4e5969; /* Color/Icon/Secondary */
+  --color-icon-tertiary: #86909c; /* Color/Icon/Tertiary */
+  --color-icon-inverse: #ffffff; /* Color/Icon/Inverse */
+  --color-icon-disabled: #c9cdd4; /* Color/Icon/Disabled */
+  --color-icon-accent: #cc0000; /* Color/Icon/Accent */
+  --color-border-default: #dce6f2; /* Color/Border/Default */
+  --color-border-strong: #bfcbdd; /* Color/Border/Strong */
+  --color-border-selected: #fd9ba0; /* Color/Border/Selected */
+  --color-border-subtle: #ebeef2; /* Color/Border/Subtle */
+  --color-border-disabled: #dce2ea; /* Color/Border/Disabled */
+  --color-border-error: #ef4444; /* Color/Border/Error */
+  --color-ai-accent: #6e5af6; /* Color/AI/Accent */
+  --color-action-primary: #cc0000; /* Color/Action/Primary */
+  --color-status-success-foreground: #16a34a; /* Color/Status/Success/Foreground */
+  --color-status-success-background: #f0fdf4; /* Color/Status/Success/Background */
+  --color-status-warning-foreground: #f59e0b; /* Color/Status/Warning/Foreground */
+  --color-status-error-foreground: #ef4444; /* Color/Status/Error/Foreground */
+  --color-status-info-foreground: #0d63ae; /* Color/Status/Info/Foreground */
+  --color-status-warning-background: #fff9ed; /* Color/Status/Warning/Background */
+  --color-status-error-background: #fef2f2; /* Color/Status/Error/Background */
+  --color-status-info-background: #f7f8fa; /* Color/Status/Info/Background */
+  --color-overlay: rgba(29, 33, 41, 0.45); /* Color/Overlay */
+  --color-ai-background: #f5f3ff; /* Color/AI/Background */
+  --color-ai-border: #ddd6fe; /* Color/AI/Border */
+  --palette-petrored-50: #fef0f0; /* Color/Palette/PetroRed/50 */
+  --palette-petrored-100: #ffe2e2; /* Color/Palette/PetroRed/100 */
+  --palette-petrored-200: #fcbebe; /* Color/Palette/PetroRed/200 */
+  --palette-petrored-300: #fb9696; /* Color/Palette/PetroRed/300 */
+  --palette-petrored-400: #ff6262; /* Color/Palette/PetroRed/400 */
+  --palette-petrored-500: #f71a1a; /* Color/Palette/PetroRed/500 */
+  --palette-petrored-600: #cc0000; /* Color/Palette/PetroRed/600 */
+  --palette-petrored-700: #a60000; /* Color/Palette/PetroRed/700 */
+  --palette-petrored-800: #810101; /* Color/Palette/PetroRed/800 */
+  --palette-petrored-900: #5e0000; /* Color/Palette/PetroRed/900 */
+  --palette-petroblue-50: #e8f1f9; /* Color/Palette/PetroBlue/50 */
+  --palette-petroblue-600: #0d63ae; /* Color/Palette/PetroBlue/600 */
+  --palette-brandblue-50: #f2f7fc; /* Color/Palette/BrandBlue/50 */
+  --palette-brandblue-100: #e2ecf7; /* Color/Palette/BrandBlue/100 */
+  --palette-brandblue-200: #c4d6eb; /* Color/Palette/BrandBlue/200 */
+  --palette-brandblue-300: #9cbade; /* Color/Palette/BrandBlue/300 */
+  --palette-brandblue-400: #74a0d4; /* Color/Palette/BrandBlue/400 */
+  --palette-brandblue-500: #447abb; /* Color/Palette/BrandBlue/500 */
+  --palette-brandblue-600: #1a56a4; /* Color/Palette/BrandBlue/600 */
+  --palette-brandblue-700: #004296; /* Color/Palette/BrandBlue/700 */
+  --palette-brandblue-800: #003271; /* Color/Palette/BrandBlue/800 */
+  --palette-brandblue-900: #012249; /* Color/Palette/BrandBlue/900 */
+
+  /* ---- CORNER_RADIUS ---- */
+  --radius-none: 0px; /* Dimension/Radius/none */
+  --radius-xs: 4px; /* Dimension/Radius/xs */
+  --radius-sm: 6px; /* Dimension/Radius/sm */
+  --radius-md: 8px; /* Dimension/Radius/md */
+  --radius-lg: 10px; /* Dimension/Radius/lg */
+  --radius-xl: 12px; /* Dimension/Radius/xl */
+  --radius-2xl: 16px; /* Dimension/Radius/2xl */
+  --radius-3xl: 20px; /* Dimension/Radius/3xl */
+  --radius-selectionbox: 4px; /* Dimension/Radius/SelectionBox */
+  --radius-component: 6px; /* Dimension/Radius/Component */
+  --radius-input: 8px; /* Dimension/Radius/Input */
+  --radius-card: 10px; /* Dimension/Radius/Card */
+  --radius-modal: 16px; /* Dimension/Radius/Modal */
+  --radius-full: 999px; /* Dimension/Radius/Full */
+  --radius-tag: 999px; /* Dimension/Radius/Tag */
+
+  /* ---- EFFECT ---- */
+  --effect-shadow-none: 0px 0px 0px 0px rgba(0, 0, 0, 0); /* Effect/Shadow/None */
+  --effect-shadow-subtle: 0px 1px 4px 0px rgba(0, 0, 0, 0.08); /* Effect/Shadow/Subtle */
+  --effect-shadow-default: 0px 4px 12px 0px rgba(0, 0, 0, 0.12); /* Effect/Shadow/Default */
+  --effect-shadow-elevated: 0px 6px 16px 0px rgba(0, 0, 0, 0.16); /* Effect/Shadow/Elevated */
+  --effect-shadow-floating: 0px 8px 24px 0px rgba(0, 0, 0, 0.2); /* Effect/Shadow/Floating */
+  --effect-shadow-card: 0px 1px 4px 0px rgba(0, 0, 0, 0.08); /* Effect/Shadow/Card */
+  --effect-shadow-modal: 0px 8px 24px 0px rgba(0, 0, 0, 0.2); /* Effect/Shadow/Modal */
+
+  /* ---- NUMBER ---- */
+  --type-font-weight-regular: 400; /* Typography/Font Weight/Regular */
+  --type-font-weight-medium: 500; /* Typography/Font Weight/Medium */
+  --type-font-weight-semibold: 600; /* Typography/Font Weight/SemiBold */
+  --type-font-weight-bold: 700; /* Typography/Font Weight/Bold */
+  --type-font-size-xs: 13px; /* Typography/Font Size/xs */
+  --type-line-height-tight: 1.25; /* Typography/Line Height/Tight */
+  --type-line-height-normal: 1.5; /* Typography/Line Height/Normal */
+  --type-line-height-relaxed: 1.75; /* Typography/Line Height/Relaxed */
+  --type-letter-spacing-tight: -0.02px; /* Typography/Letter Spacing/Tight */
+  --type-letter-spacing-normal: 0px; /* Typography/Letter Spacing/Normal */
+  --type-letter-spacing-wide: 0.04px; /* Typography/Letter Spacing/Wide */
+  --space-3xs: 2px; /* Dimension/Space/3xs */
+  --space-2xs: 4px; /* Dimension/Space/2xs */
+  --space-xs: 8px; /* Dimension/Space/xs */
+  --space-sm: 12px; /* Dimension/Space/sm */
+  --space-md: 16px; /* Dimension/Space/md */
+  --space-lg: 20px; /* Dimension/Space/lg */
+  --space-xl: 24px; /* Dimension/Space/xl */
+  --space-2xl: 28px; /* Dimension/Space/2xl */
+  --space-3xl: 32px; /* Dimension/Space/3xl */
+  --space-4xl: 40px; /* Dimension/Space/4xl */
+  --space-5xl: 48px; /* Dimension/Space/5xl */
+  --size-2xs: 16px; /* Dimension/Size/2xs */
+  --size-xs: 20px; /* Dimension/Size/xs */
+  --size-sm: 24px; /* Dimension/Size/sm */
+  --size-md: 32px; /* Dimension/Size/md */
+  --size-lg: 40px; /* Dimension/Size/lg */
+  --size-xl: 48px; /* Dimension/Size/xl */
+  --size-2xl: 56px; /* Dimension/Size/2xl */
+  --size-3xl: 64px; /* Dimension/Size/3xl */
+  --size-4xl: 80px; /* Dimension/Size/4xl */
+  --border-width-thin: 1px; /* Border/Width/Thin */
+  --border-width-medium: 2px; /* Border/Width/Medium */
+  --border-width-thick: 4px; /* Border/Width/Thick */
+  --type-font-size-sm: 14px; /* Typography/Font Size/sm */
+  --type-font-size-md: 16px; /* Typography/Font Size/md */
+  --type-font-size-lg: 18px; /* Typography/Font Size/lg */
+  --type-font-size-xl: 20px; /* Typography/Font Size/xl */
+  --type-font-size-2xl: 24px; /* Typography/Font Size/2xl */
+  --type-font-size-3xl: 32px; /* Typography/Font Size/3xl */
+  --type-font-size-4xl: 40px; /* Typography/Font Size/4xl */
+  --type-font-size-5xl: 48px; /* Typography/Font Size/5xl */
+  --size-5xl: 96px; /* Dimension/Size/5xl */
+  --motion-duration-instant: 100px; /* Motion/Duration/Instant */
+  --layout-container-compact: 1280px; /* Layout/ Container /Compact */
+  --layout-container-default: 1440px; /* Layout/ Container /Default */
+  --layout-container-wide: 1600px; /* Layout/ Container /Wide */
+  --layout-breakpoint-mobile: 768px; /* Layout/Breakpoint/Mobile */
+  --layout-breakpoint-tablet: 1199px; /* Layout/Breakpoint/Tablet */
+  --layout-breakpoint-desktop: 1599px; /* Layout/Breakpoint/Desktop */
+  --layout-breakpoint-large: 1600px; /* Layout/Breakpoint/Large */
+  --layout-container-full: 1760px; /* Layout/ Container /Full */
+  --size-input-height-sm: 28px; /* Dimension/Size/Input/Height-sm+ */
+  --size-input-height-md: 32px; /* Dimension/Size/Input/Height-md */
+  --size-button-sm: 28px; /* Dimension/Size/Button/Sm+ */
+  --size-button-medium: 32px; /* Dimension/Size/Button/Medium */
+  --size-status-height: 24px; /* Dimension/Size/Status/Height */
+  --spacing-padding-page: 32px; /* Dimension/Spacing/Padding/Page */
+  --spacing-padding-container: 24px; /* Dimension/Spacing/Padding/Container */
+  --spacing-padding-section: 20px; /* Dimension/Spacing/Padding/Section */
+  --spacing-padding-card: 16px; /* Dimension/Spacing/Padding/Card */
+  --spacing-padding-component: 12px; /* Dimension/Spacing/Padding/Component */
+  --spacing-padding-input-horizontal: 12px; /* Dimension/Spacing/Padding/Input/Horizontal */
+  --spacing-padding-input-vertical: 4px; /* Dimension/Spacing/Padding/Input/Vertical */
+  --spacing-padding-button-horizontal: 16px; /* Dimension/Spacing/Padding/Button/Horizontal */
+  --spacing-gap-field: 4px; /* Dimension/Spacing/Gap/Field */
+  --spacing-gap-component: 8px; /* Dimension/Spacing/Gap/Component */
+  --spacing-gap-compact: 12px; /* Dimension/Spacing/Gap/Compact */
+  --spacing-gap-section: 24px; /* Dimension/Spacing/Gap/Section */
+  --spacing-gap-page: 32px; /* Dimension/Spacing/Gap/Page */
+  --border-width-default: 1px; /* Dimension/Border/Width/Default */
+  --border-width-strong: 2px; /* Dimension/Border/Width/Strong */
+  --size-button-large: 40px; /* Dimension/Size/Button/Large */
+  --size-button-xlarge: 48px; /* Dimension/Size/Button/XLarge */
+  --size-selectionbox: 16px; /* Dimension/Size/SelectionBox */
+  --size-input-height-large: 40px; /* Dimension/Size/Input/Height-Large */
+  --size-input-height-xlarge: 48px; /* Dimension/Size/Input/Height-XLarge */
+  --spacing-padding-compact: 8px; /* Dimension/Spacing/Padding/Compact */
+
+  /* ---- PADDING ---- */
+  --图标: 8px;
+
+  /* ---- PAINT ---- */
+  --color-ai-primary-gradient: #ffffff; /* Color/AI/Primary Gradient */
+  --color-ai-light: #d8d8d8; /* Color/AI/light */
+  --color-ai-glow: #ffffff; /* Color/AI/Glow */
+
+  /* ---- STRING ---- */
+  --type-font-family-chinese-product: 阿里巴巴普惠体; /* Typography/Font Family/Chinese/Product */
+  --type-font-family-chinese-display: 'OPPO Sans'; /* Typography/Font Family/Chinese/Display */
+  --type-font-family-latin: Inter; /* Typography/Font Family/Latin */
+  --type-font-family-mono: 'IBM Plex Mono'; /* Typography/Font Family/Mono */
+
+  /* ---- TEXT（排版复合值已拆解） ---- */
+  --type-product-page-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-page-title-size: 24px;
+  --type-product-page-title-weight: 600;
+  --type-product-page-title-line-height: 34.0px;
+  --type-product-page-title-letter-spacing: 0px;
+  --type-display-h1-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h1-size: 32px;
+  --type-display-h1-weight: 600;
+  --type-display-h1-line-height: 40.0px;
+  --type-display-h1-letter-spacing: -0.02px;
+  --type-display-h2-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h2-size: 24px;
+  --type-display-h2-weight: 600;
+  --type-display-h2-line-height: 30.0px;
+  --type-display-h2-letter-spacing: -0.02px;
+  --type-product-section-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-section-title-size: 20px;
+  --type-product-section-title-weight: 600;
+  --type-product-section-title-line-height: 28.0px;
+  --type-product-section-title-letter-spacing: 0px;
+  --type-product-card-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-card-title-size: 16px;
+  --type-product-card-title-weight: 500;
+  --type-product-card-title-line-height: 24.0px;
+  --type-product-card-title-letter-spacing: 0px;
+  --type-product-body-lg-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-lg-size: 16px;
+  --type-product-body-lg-weight: 400;
+  --type-product-body-lg-line-height: 22.0px;
+  --type-product-body-lg-letter-spacing: 0px;
+  --type-product-body-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-size: 14px;
+  --type-product-body-weight: 400;
+  --type-product-body-line-height: 22.0px;
+  --type-product-body-letter-spacing: 0px;
+  --type-product-button-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-button-size: 14px;
+  --type-product-button-weight: 500;
+  --type-product-button-line-height: 14.0px;
+  --type-product-button-letter-spacing: 0px;
+  --type-product-label-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-label-size: 14px;
+  --type-product-label-weight: 500;
+  --type-product-label-line-height: 14.0px;
+  --type-product-label-letter-spacing: 0px;
+  --type-product-caption-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-caption-size: 13px;
+  --type-product-caption-weight: 400;
+  --type-product-caption-line-height: 21.0px;
+  --type-product-caption-letter-spacing: 0px;
+  --type-display-h3-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h3-size: 20px;
+  --type-display-h3-weight: 600;
+  --type-display-h3-line-height: 24.0px;
+  --type-display-h3-letter-spacing: -0.02px;
+  --type-display-h4-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h4-size: 16px;
+  --type-display-h4-weight: 600;
+  --type-display-h4-line-height: 20.0px;
+  --type-display-h4-letter-spacing: -0.02px;
+  --type-display-h5-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h5-size: 16px;
+  --type-display-h5-weight: 500;
+  --type-display-h5-line-height: 20.0px;
+  --type-display-h5-letter-spacing: -0.02px;
+  --type-display-h6-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h6-size: 16px;
+  --type-display-h6-weight: 500;
+  --type-display-h6-line-height: 20.0px;
+  --type-display-h6-letter-spacing: -0.02px;
+  --type-display-body-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-body-size: 16px;
+  --type-display-body-weight: 400;
+  --type-display-body-line-height: 24.0px;
+  --type-display-body-letter-spacing: 0px;
+  --type-mono-code-family: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-mono-code-size: 14px;
+  --type-mono-code-weight: 400;
+  --type-mono-code-line-height: 1.5px;
+  --type-mono-code-letter-spacing: 0px;
+  --type-product-hero-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-hero-title-size: 32px;
+  --type-product-hero-title-weight: 600;
+  --type-product-hero-title-line-height: 40.0px;
+  --type-product-hero-title-letter-spacing: 0px;
+  --type-product-body-sm-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-sm-size: 15px;
+  --type-product-body-sm-weight: 400;
+  --type-product-body-sm-line-height: 24.0px;
+  --type-product-body-sm-letter-spacing: 0px;
+  /* ---- 状态填充（非文字，跟随调色板） ---- */
+  --color-status-success-fill: #0aba67; /* ← Green/400 */
+  --color-status-success-fill-strong: #059f57; /* ← Green/500 */
+  --color-status-warning-fill: #f1870d; /* ← Orange/400 */
+  --color-status-warning-fill-strong: #d07306; /* ← Orange/500 */
+  --color-status-error-fill: #f7786b; /* ← Red/400 */
+  --color-status-error-fill-strong: #f83f2b; /* ← Red/500 */
+  --color-status-info-fill: #5f9eff; /* ← Blue/400 */
+  --color-status-info-fill-strong: #3482ff; /* ← Blue/500 */
+  /* ---- 状态文字落在浅色底上（对比补偿一档） ---- */
+  --color-action-primary-hover: #a60000; /* ← PetroRed/700 · PetroRed/800（hover 加深一档） */
+  --color-action-primary-pressed: #810101; /* ← PetroRed/700 · PetroRed/800 */
+}
+
+[data-theme="workspace"] {  /* 工作区（显式选择时才启用，亮蓝） */  /* Workspace */
+  /* ---- COLOR ---- */
+  --color-surface-header: #1769ff; /* Color/Surface/Header */
+  --palette-blue-50: #f2f6ff; /* Color/Palette/Blue/50 */
+  --palette-blue-100: #e1ebfd; /* Color/Palette/Blue/100 */
+  --palette-blue-200: #c0d5f8; /* Color/Palette/Blue/200 */
+  --palette-blue-300: #94b8f7; /* Color/Palette/Blue/300 */
+  --palette-blue-400: #639aff; /* Color/Palette/Blue/400 */
+  --palette-blue-500: #1769ff; /* Color/Palette/Blue/500 */
+  --palette-neutral-0: #ffffff; /* Color/Palette/Neutral/0 */
+  --palette-neutral-50: #f7f8fa; /* Color/Palette/Neutral/50 */
+  --palette-neutral-100: #eff1f4; /* Color/Palette/Neutral/100 */
+  --palette-neutral-150: #e7ebf0; /* Color/Palette/Neutral/150 */
+  --palette-neutral-200: #dfe4ea; /* Color/Palette/Neutral/200 */
+  --palette-neutral-300: #d3dae3; /* Color/Palette/Neutral/300 */
+  --palette-neutral-400: #b7bdc5; /* Color/Palette/Neutral/400 */
+  --palette-neutral-500: #86909c; /* Color/Palette/Neutral/500 */
+  --palette-neutral-600: #606a76; /* Color/Palette/Neutral/600 */
+  --palette-neutral-700: #46505d; /* Color/Palette/Neutral/700 */
+  --palette-neutral-800: #303741; /* Color/Palette/Neutral/800 */
+  --palette-neutral-900: #1d2129; /* Color/Palette/Neutral/900 */
+  --palette-white-0: rgba(255, 255, 255, 0); /* Color/Palette/White/0 */
+  --palette-white-10: rgba(255, 255, 255, 0.1); /* Color/Palette/White/10 */
+  --palette-white-20: rgba(255, 255, 255, 0.2); /* Color/Palette/White/20 */
+  --palette-white-30: rgba(255, 255, 255, 0.3); /* Color/Palette/White/30 */
+  --palette-white-40: rgba(255, 255, 255, 0.4); /* Color/Palette/White/40 */
+  --palette-white-50: rgba(255, 255, 255, 0.5); /* Color/Palette/White/50 */
+  --palette-white-60: rgba(255, 255, 255, 0.6); /* Color/Palette/White/60 */
+  --palette-white-70: rgba(255, 255, 255, 0.7); /* Color/Palette/White/70 */
+  --palette-white-80: rgba(255, 255, 255, 0.8); /* Color/Palette/White/80 */
+  --palette-white-90: rgba(255, 255, 255, 0.9); /* Color/Palette/White/90 */
+  --palette-white-100: #ffffff; /* Color/Palette/White/100 */
+  --palette-bluegray-50: #f7f9fd; /* Color/Palette/BlueGray/50 */
+  --palette-bluegray-100: #eff4fa; /* Color/Palette/BlueGray/100 */
+  --palette-bluegray-200: #e8eff8; /* Color/Palette/BlueGray/200 */
+  --palette-bluegray-300: #dce6f2; /* Color/Palette/BlueGray/300 */
+  --palette-bluegray-400: #bfcbdd; /* Color/Palette/BlueGray/400 */
+  --palette-bluegray-500: #93a2b7; /* Color/Palette/BlueGray/500 */
+  --palette-bluegray-600: #67768d; /* Color/Palette/BlueGray/600 */
+  --palette-bluegray-700: #52647d; /* Color/Palette/BlueGray/700 */
+  --palette-bluegray-800: #40536d; /* Color/Palette/BlueGray/800 */
+  --palette-bluegray-900: #25344c; /* Color/Palette/BlueGray/900 */
+  --palette-orange-50: #f9f6f2; /* Color/Palette/Orange/50 */
+  --palette-orange-100: #ebe1d5; /* Color/Palette/Orange/100 */
+  --palette-green-50: #f0f8f4; /* Color/Palette/Green/50 */
+  --palette-green-100: #cee9dd; /* Color/Palette/Green/100 */
+  --palette-green-200: #70deaa; /* Color/Palette/Green/200 */
+  --palette-green-300: #03ca74; /* Color/Palette/Green/300 */
+  --palette-green-400: #05af60; /* Color/Palette/Green/400 */
+  --palette-green-500: #059551; /* Color/Palette/Green/500 */
+  --palette-green-600: #027b43; /* Color/Palette/Green/600 */
+  --palette-green-700: #016235; /* Color/Palette/Green/700 */
+  --palette-green-800: #004a27; /* Color/Palette/Green/800 */
+  --palette-red-50: #fbf5f5; /* Color/Palette/Red/50 */
+  --palette-red-100: #eedfdd; /* Color/Palette/Red/100 */
+  --palette-red-200: #ebbfba; /* Color/Palette/Red/200 */
+  --palette-red-300: #ec9c93; /* Color/Palette/Red/300 */
+  --palette-red-400: #f07266; /* Color/Palette/Red/400 */
+  --palette-red-500: #f23927; /* Color/Palette/Red/500 */
+  --palette-red-600: #ce2515; /* Color/Palette/Red/600 */
+  --palette-red-700: #ac0901; /* Color/Palette/Red/700 */
+  --palette-red-800: #830b00; /* Color/Palette/Red/800 */
+  --palette-purple-violet-50: #f4f2fe; /* Color/Palette/Purple-Violet/50 */
+  --palette-purple-violet-100: #e9e7fc; /* Color/Palette/Purple-Violet/100 */
+  --palette-purple-violet-200: #cdc7ff; /* Color/Palette/Purple-Violet/200 */
+  --palette-purple-violet-300: #b0a6ff; /* Color/Palette/Purple-Violet/300 */
+  --palette-purple-violet-400: #9488f9; /* Color/Palette/Purple-Violet/400 */
+  --palette-purple-violet-500: #7464ff; /* Color/Palette/Purple-Violet/500 */
+  --palette-purple-violet-600: #5847e8; /* Color/Palette/Purple-Violet/600 */
+  --palette-purple-violet-700: #4637c8; /* Color/Palette/Purple-Violet/700 */
+  --palette-purple-violet-800: #382c9c; /* Color/Palette/Purple-Violet/800 */
+  --palette-blue-600: #0049c8; /* Color/Palette/Blue/600 */
+  --palette-blue-700: #073da1; /* Color/Palette/Blue/700 */
+  --palette-blue-800: #092f78; /* Color/Palette/Blue/800 */
+  --palette-blue-900: #081f4d; /* Color/Palette/Blue/900 */
+  --color-brand-jura-blue: #093e8e; /* Color/Brand/Jura Blue */
+  --color-brand-jura-light-blue: #0b67d1; /* Color/Brand/Jura Light Blue */
+  --color-brand-jura-orange: #f59b23; /* Color/Brand/Jura Orange */
+  --color-status-success: #027b43; /* ← Green/600（R33 覆盖 MG 旧值） */
+  --color-status-warning: #a15801; /* ← Orange/600（R33 覆盖 MG 旧值） */
+  --color-status-error: #ce2515; /* ← Red/600（R33 覆盖 MG 旧值） */
+  --palette-orange-200: #e5c49d; /* Color/Palette/Orange/200 */
+  --palette-orange-300: #e4a45a; /* Color/Palette/Orange/300 */
+  --palette-orange-400: #e57e01; /* Color/Palette/Orange/400 */
+  --palette-orange-500: #c36b02; /* Color/Palette/Orange/500 */
+  --palette-orange-600: #a15801; /* Color/Palette/Orange/600 */
+  --palette-orange-700: #824500; /* Color/Palette/Orange/700 */
+  --palette-orange-800: #623500; /* Color/Palette/Orange/800 */
+  --palette-orange-900: #442500; /* Color/Palette/Orange/900 */
+  --color-status-info: #1769ff; /* ← Blue/600（R33 覆盖 MG 旧值） */
+  --palette-green-900: #00341b; /* Color/Palette/Green/900 */
+  --palette-purple-violet-900: #2a2173; /* Color/Palette/Purple-Violet/900 */
+  --palette-red-900: #5c0b00; /* Color/Palette/Red/900 */
+  --color-surface-container: #ffffff; /* Color/Surface/Container */
+  --color-surface-card: #ffffff; /* Color/Surface/Card */
+  --color-border-focus: #3482ff; /* Color/Border/Focus */
+  --color-surface-floating: #ffffff; /* Color/Surface/Floating */
+  --color-surface-selected: #eaf3ff; /* Color/Surface/Selected */
+  --color-surface-iconbackground: #eaf3ff; /* Color/Surface/IconBackground */
+  --color-surface-disabled: #ebeef2; /* Color/Surface/Disabled */
+  --color-surface-inactive: #c9cdd4; /* Color/Surface/Inactive */
+  --color-surface-hover: #f7f9fd; /* Color/Surface/Hover */
+  --color-surface-table-header: #f7f9fd; /* Color/Surface/Table/Header */
+  --color-surface-page: #f4f7fc; /* Color/Surface/Page */
+  --color-surface-input: #ffffff; /* Color/Surface/Input */
+  --color-surface-tag: #f4f7fc; /* Color/Surface/Tag */
+  --color-text-primary: #1d2129; /* Color/Text/Primary */
+  --color-text-secondary: #4e5969; /* Color/Text/Secondary */
+  --color-text-tertiary: #86909c; /* Color/Text/Tertiary */
+  --color-text-disabled: #c9cdd4; /* Color/Text/Disabled */
+  --color-text-inverse: #ffffff; /* Color/Text/Inverse */
+  --color-text-link: #1769ff; /* Color/Text/Link */
+  --color-icon-primary: #1d2129; /* Color/Icon/Primary */
+  --color-icon-secondary: #4e5969; /* Color/Icon/Secondary */
+  --color-icon-tertiary: #86909c; /* Color/Icon/Tertiary */
+  --color-icon-inverse: #ffffff; /* Color/Icon/Inverse */
+  --color-icon-disabled: #c9cdd4; /* Color/Icon/Disabled */
+  --color-icon-accent: #1769ff; /* Color/Icon/Accent */
+  --color-border-default: #dce6f2; /* Color/Border/Default */
+  --color-border-strong: #bfcbdd; /* Color/Border/Strong */
+  --color-border-selected: #8dbaff; /* Color/Border/Selected */
+  --color-border-subtle: #ebeef2; /* Color/Border/Subtle */
+  --color-border-disabled: #dce2ea; /* Color/Border/Disabled */
+  --color-border-error: #ef4444; /* Color/Border/Error */
+  --color-ai-accent: #6e5af6; /* Color/AI/Accent */
+  --color-action-primary: #1769ff; /* Color/Action/Primary */
+  --color-status-success-foreground: #16a34a; /* Color/Status/Success/Foreground */
+  --color-status-success-background: #f0fdf4; /* Color/Status/Success/Background */
+  --color-status-warning-foreground: #f59e0b; /* Color/Status/Warning/Foreground */
+  --color-status-error-foreground: #ef4444; /* Color/Status/Error/Foreground */
+  --color-status-info-foreground: #1769ff; /* Color/Status/Info/Foreground */
+  --color-status-warning-background: #fff9ed; /* Color/Status/Warning/Background */
+  --color-status-error-background: #fef2f2; /* Color/Status/Error/Background */
+  --color-status-info-background: #eaf3ff; /* Color/Status/Info/Background */
+  --color-overlay: rgba(29, 33, 41, 0.45); /* Color/Overlay */
+  --color-ai-background: #f5f3ff; /* Color/AI/Background */
+  --color-ai-border: #ddd6fe; /* Color/AI/Border */
+  --palette-petrored-50: #fef0f0; /* Color/Palette/PetroRed/50 */
+  --palette-petrored-100: #ffe2e2; /* Color/Palette/PetroRed/100 */
+  --palette-petrored-200: #fcbebe; /* Color/Palette/PetroRed/200 */
+  --palette-petrored-300: #fb9696; /* Color/Palette/PetroRed/300 */
+  --palette-petrored-400: #ff6262; /* Color/Palette/PetroRed/400 */
+  --palette-petrored-500: #f71a1a; /* Color/Palette/PetroRed/500 */
+  --palette-petrored-600: #cc0000; /* Color/Palette/PetroRed/600 */
+  --palette-petrored-700: #a60000; /* Color/Palette/PetroRed/700 */
+  --palette-petrored-800: #810101; /* Color/Palette/PetroRed/800 */
+  --palette-petrored-900: #5e0000; /* Color/Palette/PetroRed/900 */
+  --palette-petroblue-50: #e8f1f9; /* Color/Palette/PetroBlue/50 */
+  --palette-petroblue-600: #0d63ae; /* Color/Palette/PetroBlue/600 */
+  --palette-brandblue-50: #f2f7fc; /* Color/Palette/BrandBlue/50 */
+  --palette-brandblue-100: #e2ecf7; /* Color/Palette/BrandBlue/100 */
+  --palette-brandblue-200: #c4d6eb; /* Color/Palette/BrandBlue/200 */
+  --palette-brandblue-300: #9cbade; /* Color/Palette/BrandBlue/300 */
+  --palette-brandblue-400: #74a0d4; /* Color/Palette/BrandBlue/400 */
+  --palette-brandblue-500: #447abb; /* Color/Palette/BrandBlue/500 */
+  --palette-brandblue-600: #1a56a4; /* Color/Palette/BrandBlue/600 */
+  --palette-brandblue-700: #004296; /* Color/Palette/BrandBlue/700 */
+  --palette-brandblue-800: #003271; /* Color/Palette/BrandBlue/800 */
+  --palette-brandblue-900: #012249; /* Color/Palette/BrandBlue/900 */
+
+  /* ---- CORNER_RADIUS ---- */
+  --radius-none: 0px; /* Dimension/Radius/none */
+  --radius-xs: 4px; /* Dimension/Radius/xs */
+  --radius-sm: 6px; /* Dimension/Radius/sm */
+  --radius-md: 8px; /* Dimension/Radius/md */
+  --radius-lg: 10px; /* Dimension/Radius/lg */
+  --radius-xl: 12px; /* Dimension/Radius/xl */
+  --radius-2xl: 16px; /* Dimension/Radius/2xl */
+  --radius-3xl: 20px; /* Dimension/Radius/3xl */
+  --radius-selectionbox: 4px; /* Dimension/Radius/SelectionBox */
+  --radius-component: 6px; /* Dimension/Radius/Component */
+  --radius-input: 8px; /* Dimension/Radius/Input */
+  --radius-card: 10px; /* Dimension/Radius/Card */
+  --radius-modal: 16px; /* Dimension/Radius/Modal */
+  --radius-full: 999px; /* Dimension/Radius/Full */
+  --radius-tag: 999px; /* Dimension/Radius/Tag */
+
+  /* ---- EFFECT ---- */
+  --effect-shadow-none: 0px 0px 0px 0px rgba(0, 0, 0, 0); /* Effect/Shadow/None */
+  --effect-shadow-subtle: 0px 1px 4px 0px rgba(0, 0, 0, 0.08); /* Effect/Shadow/Subtle */
+  --effect-shadow-default: 0px 4px 12px 0px rgba(0, 0, 0, 0.12); /* Effect/Shadow/Default */
+  --effect-shadow-elevated: 0px 6px 16px 0px rgba(0, 0, 0, 0.16); /* Effect/Shadow/Elevated */
+  --effect-shadow-floating: 0px 8px 24px 0px rgba(0, 0, 0, 0.2); /* Effect/Shadow/Floating */
+  --effect-shadow-card: 0px 1px 4px 0px rgba(0, 0, 0, 0.08); /* Effect/Shadow/Card */
+  --effect-shadow-modal: 0px 8px 24px 0px rgba(0, 0, 0, 0.2); /* Effect/Shadow/Modal */
+
+  /* ---- NUMBER ---- */
+  --type-font-weight-regular: 400; /* Typography/Font Weight/Regular */
+  --type-font-weight-medium: 500; /* Typography/Font Weight/Medium */
+  --type-font-weight-semibold: 600; /* Typography/Font Weight/SemiBold */
+  --type-font-weight-bold: 700; /* Typography/Font Weight/Bold */
+  --type-font-size-xs: 13px; /* Typography/Font Size/xs */
+  --type-line-height-tight: 1.25; /* Typography/Line Height/Tight */
+  --type-line-height-normal: 1.5; /* Typography/Line Height/Normal */
+  --type-line-height-relaxed: 1.75; /* Typography/Line Height/Relaxed */
+  --type-letter-spacing-tight: -0.02px; /* Typography/Letter Spacing/Tight */
+  --type-letter-spacing-normal: 0px; /* Typography/Letter Spacing/Normal */
+  --type-letter-spacing-wide: 0.04px; /* Typography/Letter Spacing/Wide */
+  --space-3xs: 2px; /* Dimension/Space/3xs */
+  --space-2xs: 4px; /* Dimension/Space/2xs */
+  --space-xs: 8px; /* Dimension/Space/xs */
+  --space-sm: 12px; /* Dimension/Space/sm */
+  --space-md: 16px; /* Dimension/Space/md */
+  --space-lg: 20px; /* Dimension/Space/lg */
+  --space-xl: 24px; /* Dimension/Space/xl */
+  --space-2xl: 28px; /* Dimension/Space/2xl */
+  --space-3xl: 32px; /* Dimension/Space/3xl */
+  --space-4xl: 40px; /* Dimension/Space/4xl */
+  --space-5xl: 48px; /* Dimension/Space/5xl */
+  --size-2xs: 16px; /* Dimension/Size/2xs */
+  --size-xs: 20px; /* Dimension/Size/xs */
+  --size-sm: 24px; /* Dimension/Size/sm */
+  --size-md: 32px; /* Dimension/Size/md */
+  --size-lg: 40px; /* Dimension/Size/lg */
+  --size-xl: 48px; /* Dimension/Size/xl */
+  --size-2xl: 56px; /* Dimension/Size/2xl */
+  --size-3xl: 64px; /* Dimension/Size/3xl */
+  --size-4xl: 80px; /* Dimension/Size/4xl */
+  --border-width-thin: 1px; /* Border/Width/Thin */
+  --border-width-medium: 2px; /* Border/Width/Medium */
+  --border-width-thick: 4px; /* Border/Width/Thick */
+  --type-font-size-sm: 14px; /* Typography/Font Size/sm */
+  --type-font-size-md: 16px; /* Typography/Font Size/md */
+  --type-font-size-lg: 18px; /* Typography/Font Size/lg */
+  --type-font-size-xl: 20px; /* Typography/Font Size/xl */
+  --type-font-size-2xl: 24px; /* Typography/Font Size/2xl */
+  --type-font-size-3xl: 32px; /* Typography/Font Size/3xl */
+  --type-font-size-4xl: 40px; /* Typography/Font Size/4xl */
+  --type-font-size-5xl: 48px; /* Typography/Font Size/5xl */
+  --size-5xl: 96px; /* Dimension/Size/5xl */
+  --motion-duration-instant: 100px; /* Motion/Duration/Instant */
+  --layout-container-compact: 1280px; /* Layout/ Container /Compact */
+  --layout-container-default: 1440px; /* Layout/ Container /Default */
+  --layout-container-wide: 1600px; /* Layout/ Container /Wide */
+  --layout-breakpoint-mobile: 768px; /* Layout/Breakpoint/Mobile */
+  --layout-breakpoint-tablet: 1199px; /* Layout/Breakpoint/Tablet */
+  --layout-breakpoint-desktop: 1599px; /* Layout/Breakpoint/Desktop */
+  --layout-breakpoint-large: 1600px; /* Layout/Breakpoint/Large */
+  --layout-container-full: 1760px; /* Layout/ Container /Full */
+  --size-input-height-sm: 28px; /* Dimension/Size/Input/Height-sm+ */
+  --size-input-height-md: 32px; /* Dimension/Size/Input/Height-md */
+  --size-button-sm: 28px; /* Dimension/Size/Button/Sm+ */
+  --size-button-medium: 32px; /* Dimension/Size/Button/Medium */
+  --size-status-height: 24px; /* Dimension/Size/Status/Height */
+  --spacing-padding-page: 32px; /* Dimension/Spacing/Padding/Page */
+  --spacing-padding-container: 24px; /* Dimension/Spacing/Padding/Container */
+  --spacing-padding-section: 20px; /* Dimension/Spacing/Padding/Section */
+  --spacing-padding-card: 16px; /* Dimension/Spacing/Padding/Card */
+  --spacing-padding-component: 12px; /* Dimension/Spacing/Padding/Component */
+  --spacing-padding-input-horizontal: 12px; /* Dimension/Spacing/Padding/Input/Horizontal */
+  --spacing-padding-input-vertical: 4px; /* Dimension/Spacing/Padding/Input/Vertical */
+  --spacing-padding-button-horizontal: 16px; /* Dimension/Spacing/Padding/Button/Horizontal */
+  --spacing-gap-field: 4px; /* Dimension/Spacing/Gap/Field */
+  --spacing-gap-component: 8px; /* Dimension/Spacing/Gap/Component */
+  --spacing-gap-compact: 12px; /* Dimension/Spacing/Gap/Compact */
+  --spacing-gap-section: 24px; /* Dimension/Spacing/Gap/Section */
+  --spacing-gap-page: 32px; /* Dimension/Spacing/Gap/Page */
+  --border-width-default: 1px; /* Dimension/Border/Width/Default */
+  --border-width-strong: 2px; /* Dimension/Border/Width/Strong */
+  --size-button-large: 40px; /* Dimension/Size/Button/Large */
+  --size-button-xlarge: 48px; /* Dimension/Size/Button/XLarge */
+  --size-selectionbox: 16px; /* Dimension/Size/SelectionBox */
+  --size-input-height-large: 40px; /* Dimension/Size/Input/Height-Large */
+  --size-input-height-xlarge: 48px; /* Dimension/Size/Input/Height-XLarge */
+  --spacing-padding-compact: 8px; /* Dimension/Spacing/Padding/Compact */
+
+  /* ---- PADDING ---- */
+  --图标: 8px;
+
+  /* ---- PAINT ---- */
+  --color-ai-primary-gradient: #ffffff; /* Color/AI/Primary Gradient */
+  --color-ai-light: #d8d8d8; /* Color/AI/light */
+  --color-ai-glow: #ffffff; /* Color/AI/Glow */
+
+  /* ---- STRING ---- */
+  --type-font-family-chinese-product: 阿里巴巴普惠体; /* Typography/Font Family/Chinese/Product */
+  --type-font-family-chinese-display: 'OPPO Sans'; /* Typography/Font Family/Chinese/Display */
+  --type-font-family-latin: Inter; /* Typography/Font Family/Latin */
+  --type-font-family-mono: 'IBM Plex Mono'; /* Typography/Font Family/Mono */
+
+  /* ---- TEXT（排版复合值已拆解） ---- */
+  --type-product-page-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-page-title-size: 24px;
+  --type-product-page-title-weight: 600;
+  --type-product-page-title-line-height: 34.0px;
+  --type-product-page-title-letter-spacing: 0px;
+  --type-display-h1-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h1-size: 32px;
+  --type-display-h1-weight: 600;
+  --type-display-h1-line-height: 40.0px;
+  --type-display-h1-letter-spacing: -0.02px;
+  --type-display-h2-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h2-size: 24px;
+  --type-display-h2-weight: 600;
+  --type-display-h2-line-height: 30.0px;
+  --type-display-h2-letter-spacing: -0.02px;
+  --type-product-section-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-section-title-size: 20px;
+  --type-product-section-title-weight: 600;
+  --type-product-section-title-line-height: 28.0px;
+  --type-product-section-title-letter-spacing: 0px;
+  --type-product-card-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-card-title-size: 16px;
+  --type-product-card-title-weight: 500;
+  --type-product-card-title-line-height: 24.0px;
+  --type-product-card-title-letter-spacing: 0px;
+  --type-product-body-lg-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-lg-size: 16px;
+  --type-product-body-lg-weight: 400;
+  --type-product-body-lg-line-height: 22.0px;
+  --type-product-body-lg-letter-spacing: 0px;
+  --type-product-body-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-size: 14px;
+  --type-product-body-weight: 400;
+  --type-product-body-line-height: 22.0px;
+  --type-product-body-letter-spacing: 0px;
+  --type-product-button-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-button-size: 14px;
+  --type-product-button-weight: 500;
+  --type-product-button-line-height: 14.0px;
+  --type-product-button-letter-spacing: 0px;
+  --type-product-label-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-label-size: 14px;
+  --type-product-label-weight: 500;
+  --type-product-label-line-height: 14.0px;
+  --type-product-label-letter-spacing: 0px;
+  --type-product-caption-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-caption-size: 13px;
+  --type-product-caption-weight: 400;
+  --type-product-caption-line-height: 21.0px;
+  --type-product-caption-letter-spacing: 0px;
+  --type-display-h3-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h3-size: 20px;
+  --type-display-h3-weight: 600;
+  --type-display-h3-line-height: 24.0px;
+  --type-display-h3-letter-spacing: -0.02px;
+  --type-display-h4-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h4-size: 16px;
+  --type-display-h4-weight: 600;
+  --type-display-h4-line-height: 20.0px;
+  --type-display-h4-letter-spacing: -0.02px;
+  --type-display-h5-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h5-size: 16px;
+  --type-display-h5-weight: 500;
+  --type-display-h5-line-height: 20.0px;
+  --type-display-h5-letter-spacing: -0.02px;
+  --type-display-h6-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-h6-size: 16px;
+  --type-display-h6-weight: 500;
+  --type-display-h6-line-height: 20.0px;
+  --type-display-h6-letter-spacing: -0.02px;
+  --type-display-body-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-display-body-size: 16px;
+  --type-display-body-weight: 400;
+  --type-display-body-line-height: 24.0px;
+  --type-display-body-letter-spacing: 0px;
+  --type-mono-code-family: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-mono-code-size: 14px;
+  --type-mono-code-weight: 400;
+  --type-mono-code-line-height: 1.5px;
+  --type-mono-code-letter-spacing: 0px;
+  --type-product-hero-title-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-hero-title-size: 32px;
+  --type-product-hero-title-weight: 600;
+  --type-product-hero-title-line-height: 40.0px;
+  --type-product-hero-title-letter-spacing: 0px;
+  --type-product-body-sm-family: "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --type-product-body-sm-size: 15px;
+  --type-product-body-sm-weight: 400;
+  --type-product-body-sm-line-height: 24.0px;
+  --type-product-body-sm-letter-spacing: 0px;
+  /* ---- 状态填充（非文字，跟随调色板） ---- */
+  --color-status-success-fill: #0aba67; /* ← Green/400 */
+  --color-status-success-fill-strong: #059f57; /* ← Green/500 */
+  --color-status-warning-fill: #f1870d; /* ← Orange/400 */
+  --color-status-warning-fill-strong: #d07306; /* ← Orange/500 */
+  --color-status-error-fill: #f7786b; /* ← Red/400 */
+  --color-status-error-fill-strong: #f83f2b; /* ← Red/500 */
+  --color-status-info-fill: #5f9eff; /* ← Blue/400 */
+  --color-status-info-fill-strong: #3482ff; /* ← Blue/500 */
+  /* ---- 状态文字落在浅色底上（对比补偿一档） ---- */
+  --color-action-primary-hover: #0049c8; /* ← Blue/600 · Blue/700（hover 加深一档） */
+  --color-action-primary-pressed: #073da1; /* ← Blue/600 · Blue/700 */
+}
+

@@ -1,0 +1,800 @@
+{
+ "generatedAt": "2026-11-27T11:43:50",
+ "libraryId": "6acd9df2cc2903e7c2304916",
+ "resolved": [
+  {
+   "token": "Dimension/Radius_index_1/none",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-none",
+   "value": "0px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Dimension/Radius_index_1/xs",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-xs",
+   "value": "4px",
+   "source": "library",
+   "note": "Tag 小按钮 小输入控件"
+  },
+  {
+   "token": "Dimension/Radius_index_1/sm",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-sm",
+   "value": "6px",
+   "source": "library",
+   "note": "Dropdown Tooltip 小卡片"
+  },
+  {
+   "token": "Dimension/Radius_index_1/md",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-md",
+   "value": "8px",
+   "source": "library",
+   "note": "Card Panel Input Button"
+  },
+  {
+   "token": "Dimension/Radius_index_1/lg",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-lg",
+   "value": "10px",
+   "source": "library",
+   "note": "Modal 大卡片"
+  },
+  {
+   "token": "Dimension/Radius_index_1/xl",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-xl",
+   "value": "12px",
+   "source": "library",
+   "note": "Workspace模块 AI结果区域"
+  },
+  {
+   "token": "Dimension/Radius_index_1/2xl",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-2xl",
+   "value": "16px",
+   "source": "library",
+   "note": "Empty State Hero Card"
+  },
+  {
+   "token": "Dimension/Radius_index_1/3xl",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-3xl",
+   "value": "20px",
+   "source": "library",
+   "note": "Avatar Badge 胶囊标签"
+  },
+  {
+   "token": "Dimension/Radius/Component",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-component",
+   "value": "10px",
+   "source": "library",
+   "note": "Button、Toolbar Item、普通操作控件、菜单项等通用组件"
+  },
+  {
+   "token": "Dimension/Radius_index_1/Full",
+   "bucket": "borderRadius",
+   "cssVar": "--radius-full",
+   "value": "999px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Effect_index_1/Shadow_index_1/None",
+   "bucket": "boxShadow",
+   "cssVar": "--shadow-none",
+   "value": "0px 0px 0px 0px rgba(0, 0, 0, 0)",
+   "source": "library",
+   "note": "平面区域 无层级页面 深色模式部分 Surface"
+  },
+  {
+   "token": "Effect_index_1/Shadow_index_1/Subtle",
+   "bucket": "boxShadow",
+   "cssVar": "--shadow-subtle",
+   "value": "0px 1px 4px 0px rgba(0, 0, 0, 0.08)",
+   "source": "library",
+   "note": "很弱的层级提示。"
+  },
+  {
+   "token": "Effect_index_1/Shadow_index_1/Default",
+   "bucket": "boxShadow",
+   "cssVar": "--shadow-default",
+   "value": "0px 4px 12px 0px rgba(0, 0, 0, 0.12)",
+   "source": "library",
+   "note": "Jura 默认阴影。普通卡片 工作区模块 数据模块"
+  },
+  {
+   "token": "Effect_index_1/Shadow_index_1/Elevated",
+   "bucket": "boxShadow",
+   "cssVar": "--shadow-elevated",
+   "value": "0px 6px 16px 0px rgba(0, 0, 0, 0.16)",
+   "source": "library",
+   "note": "明显脱离背景。Dropdown Popover 浮动工具栏 重要操作区域"
+  },
+  {
+   "token": "Effect_index_1/Shadow_index_1/Floating",
+   "bucket": "boxShadow",
+   "cssVar": "--shadow-floating",
+   "value": "0px 8px 24px 0px rgba(0, 0, 0, 0.2)",
+   "source": "library",
+   "note": "最高层级。Modal AI Assistant 浮窗 Confirm弹窗 大型浮层"
+  },
+  {
+   "token": "Color/Brand_index_1/Jura Blue",
+   "bucket": "color",
+   "cssVar": "--brand-jura-blue",
+   "value": "#1769ff",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Surface_index_1/Card",
+   "bucket": "color",
+   "cssVar": "--surface-card",
+   "value": "#ffffff",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Surface_index_1/Hover",
+   "bucket": "color",
+   "cssVar": "--surface-hover",
+   "value": "#f7fafe",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Surface_index_1/Input",
+   "bucket": "color",
+   "cssVar": "--surface-input",
+   "value": "#ffffff",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Surface_index_1/Tag",
+   "bucket": "color",
+   "cssVar": "--surface-tag",
+   "value": "#eaf3ff",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Text/Primary",
+   "bucket": "color",
+   "cssVar": "--text-primary",
+   "value": "#1d2129",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Text/Secondary",
+   "bucket": "color",
+   "cssVar": "--text-secondary",
+   "value": "#4e5969",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Text/Tertiary",
+   "bucket": "color",
+   "cssVar": "--text-tertiary",
+   "value": "#86909c",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Text/Placeholder",
+   "bucket": "color",
+   "cssVar": "--text-placeholder",
+   "value": "#dce2ea",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Text/Inverse",
+   "bucket": "color",
+   "cssVar": "--text-inverse",
+   "value": "#ffffff",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Color/Border/Default",
+   "bucket": "color",
+   "cssVar": "--border-default",
+   "value": "#dce6f2",
+   "source": "measured",
+   "note": ""
+  },
+  {
+   "token": "Typography_index_1/Font Weight/Regular",
+   "bucket": "number",
+   "cssVar": "--font-weight-regular",
+   "value": "400",
+   "source": "library",
+   "note": "正文 描述 辅助信息"
+  },
+  {
+   "token": "Typography_index_1/Font Weight/Medium",
+   "bucket": "number",
+   "cssVar": "--font-weight-medium",
+   "value": "500",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Typography_index_1/Font Weight/SemiBold",
+   "bucket": "number",
+   "cssVar": "--font-weight-semibold",
+   "value": "600",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Typography_index_1/Font Weight/Bold",
+   "bucket": "number",
+   "cssVar": "--font-weight-bold",
+   "value": "700",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Typography_index_1/Font Size/xs",
+   "bucket": "number",
+   "cssVar": "--font-size-xs",
+   "value": "13px",
+   "source": "library",
+   "note": "极小辅助信息 Caption"
+  },
+  {
+   "token": "Typography_index_1/Line Height_index_1/Tight",
+   "bucket": "number",
+   "cssVar": "--line-height-tight",
+   "value": "1.25",
+   "source": "library",
+   "note": "大标题 数字指标 Display"
+  },
+  {
+   "token": "Typography_index_1/Line Height_index_1/Normal",
+   "bucket": "number",
+   "cssVar": "--line-height-normal",
+   "value": "1.5",
+   "source": "library",
+   "note": "产品界面默认 标准正文 表格"
+  },
+  {
+   "token": "Typography_index_1/Line Height_index_1/Relaxed",
+   "bucket": "number",
+   "cssVar": "--line-height-relaxed",
+   "value": "1.75",
+   "source": "library",
+   "note": "长文本 报告说明 帮助文档"
+  },
+  {
+   "token": "Typography_index_1/Letter Spacing/Tight",
+   "bucket": "number",
+   "cssVar": "--letter-spacing-tight",
+   "value": "-0.02px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Typography_index_1/Letter Spacing/Wide",
+   "bucket": "number",
+   "cssVar": "--letter-spacing-wide",
+   "value": "0.04px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Dimension/Space/3xs",
+   "bucket": "number",
+   "cssVar": "--space-3xs",
+   "value": "2px",
+   "source": "library",
+   "note": "文字基线调整"
+  },
+  {
+   "token": "Dimension/Space/2xs",
+   "bucket": "number",
+   "cssVar": "--space-2xs",
+   "value": "4px",
+   "source": "library",
+   "note": "极小组件间距"
+  },
+  {
+   "token": "Dimension/Space/xs",
+   "bucket": "number",
+   "cssVar": "--space-xs",
+   "value": "8px",
+   "source": "library",
+   "note": "紧凑关系，icon + Text、Tag内部、列表紧凑间距"
+  },
+  {
+   "token": "Dimension/Space/sm",
+   "bucket": "number",
+   "cssVar": "--space-sm",
+   "value": "12px",
+   "source": "library",
+   "note": "小间距 .Input内部、按钮内边距、小卡片内容"
+  },
+  {
+   "token": "Dimension/Space/md",
+   "bucket": "number",
+   "cssVar": "--space-md",
+   "value": "16px",
+   "source": "library",
+   "note": "默认间距，产品界面最常用，Card内容、列表项、模块内部"
+  },
+  {
+   "token": "Dimension/Space/lg",
+   "bucket": "number",
+   "cssVar": "--space-lg",
+   "value": "20px",
+   "source": "library",
+   "note": "内容层级间距：卡片区域划分、标题与内容之间"
+  },
+  {
+   "token": "Dimension/Space/xl",
+   "bucket": "number",
+   "cssVar": "--space-xl",
+   "value": "24px",
+   "source": "library",
+   "note": "模块间距：Card之间、模块之间、Toolbar与内容区"
+  },
+  {
+   "token": "Dimension/Space/2xl",
+   "bucket": "number",
+   "cssVar": "--space-2xl",
+   "value": "28px",
+   "source": "library",
+   "note": "大模块过渡间距：复杂模块内部、大区域内容组织"
+  },
+  {
+   "token": "Dimension/Space/3xl",
+   "bucket": "number",
+   "cssVar": "--space-3xl",
+   "value": "32px",
+   "source": "library",
+   "note": "区域间距：Section之间、主要区域分隔"
+  },
+  {
+   "token": "Dimension/Space/4xl",
+   "bucket": "number",
+   "cssVar": "--space-4xl",
+   "value": "40px",
+   "source": "library",
+   "note": "大区域间距：页面模块、Dashboard区域"
+  },
+  {
+   "token": "Dimension/Space/5xl",
+   "bucket": "number",
+   "cssVar": "--space-5xl",
+   "value": "48px",
+   "source": "library",
+   "note": "最大常规留白：页面顶部区域、大型内容区"
+  },
+  {
+   "token": "Dimension/Size/2xs",
+   "bucket": "number",
+   "cssVar": "--size-2xs",
+   "value": "16px",
+   "source": "library",
+   "note": "小图标 状态Icon 小装饰元素"
+  },
+  {
+   "token": "Dimension/Size/xs",
+   "bucket": "number",
+   "cssVar": "--size-xs",
+   "value": "20px",
+   "source": "library",
+   "note": "小Icon 小Avatar"
+  },
+  {
+   "token": "Dimension/Size/sm",
+   "bucket": "number",
+   "cssVar": "--size-sm",
+   "value": "24px",
+   "source": "library",
+   "note": "默认Icon 紧凑按钮图标"
+  },
+  {
+   "token": "Dimension/Size/sm+",
+   "bucket": "number",
+   "cssVar": "--size-sm-2",
+   "value": "28px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Dimension/Size/md",
+   "bucket": "number",
+   "cssVar": "--size-md",
+   "value": "32px",
+   "source": "library",
+   "note": "普通Icon Avatar 小控件"
+  },
+  {
+   "token": "Dimension/Size/lg",
+   "bucket": "number",
+   "cssVar": "--size-lg",
+   "value": "40px",
+   "source": "library",
+   "note": "标准按钮高度 默认Avatar"
+  },
+  {
+   "token": "Dimension/Size/xl",
+   "bucket": "number",
+   "cssVar": "--size-xl",
+   "value": "48px",
+   "source": "library",
+   "note": "大按钮 大Icon Toolbar高度参考"
+  },
+  {
+   "token": "Dimension/Size/2xl",
+   "bucket": "number",
+   "cssVar": "--size-2xl",
+   "value": "56px",
+   "source": "library",
+   "note": "Header元素 大型控件"
+  },
+  {
+   "token": "Dimension/Size/3xl",
+   "bucket": "number",
+   "cssVar": "--size-3xl",
+   "value": "64px",
+   "source": "library",
+   "note": "大图标 空状态插图基础尺寸"
+  },
+  {
+   "token": "Dimension/Size/4xl",
+   "bucket": "number",
+   "cssVar": "--size-4xl",
+   "value": "80px",
+   "source": "library",
+   "note": "大型展示元素"
+  },
+  {
+   "token": "Border/Width/Thin",
+   "bucket": "number",
+   "cssVar": "--border-width-thin",
+   "value": "1px",
+   "source": "library",
+   "note": "默认边框。Card 边缘 Input Table Divider"
+  },
+  {
+   "token": "Border/Width/Medium",
+   "bucket": "number",
+   "cssVar": "--border-width-medium",
+   "value": "2px",
+   "source": "library",
+   "note": "强调边界。  例如：  Selected 状态 Focus 状态 高亮区域"
+  },
+  {
+   "token": "Border/Width/Thick",
+   "bucket": "number",
+   "cssVar": "--border-width-thick",
+   "value": "4px",
+   "source": "library",
+   "note": "特殊展示。  例如：  品牌装饰 大型视觉区域"
+  },
+  {
+   "token": "Typography_index_1/Font Size/sm",
+   "bucket": "number",
+   "cssVar": "--font-size-sm",
+   "value": "14px",
+   "source": "library",
+   "note": "默认辅助文字 表格文字"
+  },
+  {
+   "token": "Typography_index_1/Font Size/md",
+   "bucket": "number",
+   "cssVar": "--font-size-md",
+   "value": "16px",
+   "source": "library",
+   "note": "默认正文"
+  },
+  {
+   "token": "Typography_index_1/Font Size/lg",
+   "bucket": "number",
+   "cssVar": "--font-size-lg",
+   "value": "18px",
+   "source": "library",
+   "note": "强调正文"
+  },
+  {
+   "token": "Typography_index_1/Font Size/xl",
+   "bucket": "number",
+   "cssVar": "--font-size-xl",
+   "value": "20px",
+   "source": "library",
+   "note": "小标题尺度"
+  },
+  {
+   "token": "Typography_index_1/Font Size/2xl",
+   "bucket": "number",
+   "cssVar": "--font-size-2xl",
+   "value": "24px",
+   "source": "library",
+   "note": "模块标题基础尺度"
+  },
+  {
+   "token": "Typography_index_1/Font Size/3xl",
+   "bucket": "number",
+   "cssVar": "--font-size-3xl",
+   "value": "32px",
+   "source": "library",
+   "note": "页面标题基础尺度"
+  },
+  {
+   "token": "Typography_index_1/Font Size/4xl",
+   "bucket": "number",
+   "cssVar": "--font-size-4xl",
+   "value": "40px",
+   "source": "library",
+   "note": "大标题"
+  },
+  {
+   "token": "Typography_index_1/Font Size/5xl",
+   "bucket": "number",
+   "cssVar": "--font-size-5xl",
+   "value": "48px",
+   "source": "library",
+   "note": "Banner / Presentation"
+  },
+  {
+   "token": "Dimension/Size/5xl",
+   "bucket": "number",
+   "cssVar": "--size-5xl",
+   "value": "96px",
+   "source": "library",
+   "note": "Presentation Hero视觉元素"
+  },
+  {
+   "token": "Motion/Duration/Instant",
+   "bucket": "number",
+   "cssVar": "--motion-duration-instant",
+   "value": "100ms",
+   "source": "library",
+   "note": "用途：  状态变化 Icon变化 小反馈"
+  },
+  {
+   "token": "Layout/ Container /Compact",
+   "bucket": "number",
+   "cssVar": "--layout-container-compact",
+   "value": "1280px",
+   "source": "library",
+   "note": "窄内容区域：  文档 设"
+  },
+  {
+   "token": "Layout/ Container /Default",
+   "bucket": "number",
+   "cssVar": "--layout-container-default",
+   "value": "1440px",
+   "source": "library",
+   "note": "默认产品页面。  例如：  Workspace Dashboard"
+  },
+  {
+   "token": "Layout/ Container /Wide",
+   "bucket": "number",
+   "cssVar": "--layout-container-wide",
+   "value": "1600px",
+   "source": "library",
+   "note": "大屏展示。  例如：  Presentation 数据分析页"
+  },
+  {
+   "token": "Layout/Breakpoint_index_1/Mobile",
+   "bucket": "number",
+   "cssVar": "--layout-breakpoint-mobile",
+   "value": "768px",
+   "source": "library",
+   "note": "小于768，用于移动端"
+  },
+  {
+   "token": "Layout/Breakpoint_index_1/Tablet",
+   "bucket": "number",
+   "cssVar": "--layout-breakpoint-tablet",
+   "value": "1199px",
+   "source": "library",
+   "note": "平板"
+  },
+  {
+   "token": "Layout/Breakpoint_index_1/Desktop",
+   "bucket": "number",
+   "cssVar": "--layout-breakpoint-desktop",
+   "value": "1599px",
+   "source": "library",
+   "note": "标准桌面"
+  },
+  {
+   "token": "Layout/Breakpoint_index_1/Large",
+   "bucket": "number",
+   "cssVar": "--layout-breakpoint-large",
+   "value": "1600px",
+   "source": "library",
+   "note": "大于这个尺寸，用于大屏"
+  },
+  {
+   "token": "Layout/ Container /Full",
+   "bucket": "number",
+   "cssVar": "--layout-container-full",
+   "value": "1760px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Dimension/Size/Input/Height-md",
+   "bucket": "number",
+   "cssVar": "--size-input-height-md",
+   "value": "32px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "Dimension/Size/Status/Height",
+   "bucket": "number",
+   "cssVar": "--size-status-height",
+   "value": "24px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "JuraReport/Dimension/Navigation/Chapter/Width",
+   "bucket": "number",
+   "cssVar": "--jurareport-dimension-navigation-chapter-width",
+   "value": "280px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "JuraReport/Dimension/边距",
+   "bucket": "padding",
+   "cssVar": "--jurareport-dimension",
+   "value": "10px",
+   "source": "library",
+   "note": ""
+  },
+  {
+   "token": "图标",
+   "bucket": "padding",
+   "cssVar": "--type-",
+   "value": "8px",
+   "source": "library",
+   "note": ""
+  }
+ ],
+ "typography": [
+  {
+   "token": "Typography/Product_index_1/Page Title",
+   "raw": "Alibaba PuHuiTi 3.0 75 SemiBold 24px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 600,
+   "size": "24px",
+   "note": "正式产品页面一级标题"
+  },
+  {
+   "token": "Typography/Display_index_1/H1",
+   "raw": "Alibaba PuHuiTi 3.0 75 SemiBold 32px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 600,
+   "size": "32px",
+   "note": "演示页主标题、Hero 标题、展示型一级标题。"
+  },
+  {
+   "token": "Typography/Display_index_1/H2",
+   "raw": "Alibaba PuHuiTi 3.0 75 SemiBold 24px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 600,
+   "size": "24px",
+   "note": ""
+  },
+  {
+   "token": "Typography/Product_index_1/Section Title",
+   "raw": "Alibaba PuHuiTi 3.0 75 SemiBold 20px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 600,
+   "size": "20px",
+   "note": "页面主要业务区块标题。"
+  },
+  {
+   "token": "Typography/Product_index_1/Card Title",
+   "raw": "Alibaba PuHuiTi 3.0 65 Medium 16px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 500,
+   "size": "16px",
+   "note": "Card、Panel、模块标题。"
+  },
+  {
+   "token": "Typography/Product_index_1/Body LG",
+   "raw": "Alibaba PuHuiTi 3.0 55 Regular 16px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 400,
+   "size": "16px",
+   "note": ""
+  },
+  {
+   "token": "Typography/Product_index_1/Body",
+   "raw": "Alibaba PuHuiTi 3.0 55 Regular 14px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 400,
+   "size": "14px",
+   "note": "这是 Jura B 端产品的主要正文基准。"
+  },
+  {
+   "token": "Typography/Product_index_1/Button",
+   "raw": "Alibaba PuHuiTi 3.0 65 Medium 14px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 500,
+   "size": "14px",
+   "note": "用于标准按钮文字。"
+  },
+  {
+   "token": "Typography/Product_index_1/Label",
+   "raw": "Alibaba PuHuiTi 3.0 65 Medium 14px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 500,
+   "size": "14px",
+   "note": "用于表单标签、字段名、轻量强调标签。"
+  },
+  {
+   "token": "Typography/Product_index_1/Caption",
+   "raw": "Alibaba PuHuiTi 3.0 55 Regular 13px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 400,
+   "size": "13px",
+   "note": "用于说明、辅助信息、时间、脚注。"
+  },
+  {
+   "token": "Typography/Display_index_1/H3",
+   "raw": "Alibaba PuHuiTi 3.0 75 SemiBold 20px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 600,
+   "size": "20px",
+   "note": ""
+  },
+  {
+   "token": "Typography/Display_index_1/H4",
+   "raw": "Alibaba PuHuiTi 3.0 75 SemiBold 16px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 600,
+   "size": "16px",
+   "note": ""
+  },
+  {
+   "token": "Typography/Display_index_1/H5",
+   "raw": "Alibaba PuHuiTi 3.0 65 Medium 16px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 500,
+   "size": "16px",
+   "note": ""
+  },
+  {
+   "token": "Typography/Display_index_1/H6",
+   "raw": "Alibaba PuHuiTi 3.0 65 Medium 16px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 500,
+   "size": "16px",
+   "note": ""
+  },
+  {
+   "token": "Typography/Display_index_1/Body",
+   "raw": "Alibaba PuHuiTi 3.0 55 Regular 16px",
+   "family": "'Alibaba PuHuiTi 3', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "weight": 400,
+   "size": "16px",
+   "note": ""
+  },
+  {
+   "token": "Typography/Mono_index_1/Code",
+   "raw": "IBM Plex Mono Regular 14px",
+   "family": "'IBM Plex Mono', ui-monospace, Menlo, monospace",
+   "weight": 400,
+   "size": "14px",
+   "note": "代码 日志 API字段 技术ID 井号/设备编号等需要等宽对齐的信息"
+  }
+ ]
+}

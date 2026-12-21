@@ -1,0 +1,17 @@
+<!-- @defaults {"label1": "我参与的", "label2": "我创建的", "label3": "全部", "aria": "范围切换", "id": "section-tabs"} -->
+<!-- 公共组件 WS-34 Tabs · 范围页签（激活态由页面渲染函数按状态写 is-active，静态稿不预置）
+     参考 Ant Design 5 Tabs（line 型）：保留 role=tablist + aria-selected + data-tab -->
+<!-- @frag scope -->
+<div class="jura-tabs" role="tablist" aria-label="{{aria}}">
+  <button class="jura-tabs__item" type="button" role="tab" aria-selected="false" data-tab="joined">{{label1}}</button>
+  <button class="jura-tabs__item" type="button" role="tab" aria-selected="false" data-tab="mine">{{label2}}</button>
+  <button class="jura-tabs__item" type="button" role="tab" aria-selected="false" data-tab="all">{{label3}}</button>
+</div>
+
+<!-- @frag content -->
+<div class="jura-tabs" role="tablist" aria-label="{{aria}}">
+  <button class="jura-tabs__item is-active" type="button" role="tab" id="{{id}}-t1" aria-selected="true" aria-controls="{{id}}-p1">{{label1}}</button>
+  <button class="jura-tabs__item" type="button" role="tab" id="{{id}}-t2" aria-selected="false" tabindex="-1" aria-controls="{{id}}-p2">{{label2}}</button>
+</div>
+<section id="{{id}}-p1" role="tabpanel" aria-labelledby="{{id}}-t1"><!-- @slot first --></section>
+<section id="{{id}}-p2" role="tabpanel" aria-labelledby="{{id}}-t2" hidden><!-- @slot second --></section>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优选方案 · 压裂参数优选</title>
+<!--
+page-spec
+page: P-04
+name: 优选方案
+functions: FR-004
+task: 基于推荐结果形成压裂参数优选方案，保存草稿、确认只读、导出 CSV、重新优先生成新草稿，并查看方案记录
+entry: 由 P-03 下一步或顶部导航进入；返回 P-03，无推荐结果时前往 P-02
+roles: 压裂工程师
+capabilities: 未核，仅模拟
+states: 无推荐结果、未保存、草稿、已确认只读、已确认重新优选生成新草稿、校验失败、存储失败、方案记录空
+scenarios: SD-04
+questions: Q04、Q09
+route: /plan
+-->
+<link rel="stylesheet" href="../assets/theme/tokens.css">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/theme/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">压</div>
+      <div>
+        <div class="brand-name">压裂参数优选</div>
+        <div class="brand-sub">FRACTURING PARAMETER OPTIMIZATION</div>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="P-01-home.html">工作台</a>
+      <a href="P-02-neighbor-compare.html">邻井匹配</a>
+      <a href="P-03-recommendation.html">参数推荐</a>
+      <a href="P-04-plan.html">优选方案</a>
+    </nav>
+    <div class="header-meta">
+      <span class="header-well">当前新井：永页1-12HF</span>
+      <span class="sim-badge on-dark"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-main" data-page="/plan">
+  <div class="page-head">
+    <div>
+      <div class="breadcrumb"><a href="P-03-recommendation.html">参数推荐</a> / 优选方案</div>
+      <h1>优选方案</h1>
+      <div class="desc">逐项采纳或调整推荐参数，保存方案草稿并确认；已确认方案只读，可导出或重新优选。</div>
+    </div>
+    <span class="sim-badge"><span class="sim-dot" aria-hidden="true"></span>模拟数据 · 平台待接入</span>
+  </div>
+
+  <div class="stepper" aria-label="流程步骤">
+    <div class="step done"><span class="step-num">1</span><span class="step-label">新井确认</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step done"><span class="step-num">2</span><span class="step-label">邻井匹配</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step done"><span class="step-num">3</span><span class="step-label">参数推荐</span></div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step active"><span class="step-num">4</span><span class="step-label">方案确认</span></div>
+  </div>
+
+  <section class="card" id="emptyState" data-no-data="true" data-no-data-reason="无推荐结果时的空状态与入口引导，无业务数据">
+    <div class="card-body">
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">◎</div>
+        <h3>尚未生成推荐结果，请先完成邻井匹配与参数推荐</h3>
+        <p>优选方案必须基于一次有效的参数推荐结果。请先进入邻井匹配选择可比邻井，再在参数推荐页生成推荐。</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-primary" href="P-02-neighbor-compare.html">前往邻井匹配 →</a>
+          <a class="btn" href="P-03-recommendation.html">前往参数推荐</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="planContent" class="hidden">
+    <div class="alert alert-warn mb16 hidden" id="readonlyNotice" role="status">
+      <span class="alert-icon">锁</span>
+      <span>方案已确认，参数与原因只读。如需修改，请点击「重新优选」生成新草稿，原方案保留。</span>
+    </div>
+
+    <section class="card" data-region="方案信息区" data-df="DF-008,DF-027,DF-028,DF-029,DF-030,DF-031,DF-007,DF-024">
+      <div class="card-header">
+        <div class="card-title">方案信息<span class="sub">草稿可反复保存；确认后只读</span></div>
+        <span class="tag tag-gray" id="planStatus">未保存</span>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-field" style="grid-column: span 2">
+            <label class="form-label" for="planName">方案名称<span class="req">*</span></label>
+            <input class="form-control" id="planName" type="text" maxlength="60" placeholder="例如：永页1-12HF 压裂参数优选方案" data-op="填写方案名称">
+            <div class="form-error" id="planNameError" role="alert" aria-live="polite"></div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">方案编号</span>
+            <div class="form-control" id="planIdText" style="background:#f7faff;display:flex;align-items:center;color:#16305a">保存后自动生成</div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">新井</span>
+            <div class="form-control" style="background:#f7faff;display:flex;align-items:center">永页1-12HF</div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">推荐样本量</span>
+            <div class="form-control" id="planSample" style="background:#f7faff;display:flex;align-items:center">—</div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">保存时间</span>
+            <div class="form-control" id="savedAt" style="background:#f7faff;display:flex;align-items:center">未保存</div>
+          </div>
+          <div class="form-field" style="grid-column: span 2">
+            <span class="form-label">入选邻井<span class="hint">来自当前推荐快照</span></span>
+            <div class="form-control" id="planNeighbors" style="background:#f7faff;display:flex;align-items:center;min-height:38px;height:auto;padding-top:6px;padding-bottom:6px" >—</div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">确认时间</span>
+            <div class="form-control" id="confirmedAt" style="background:#f7faff;display:flex;align-items:center">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-region="采用值表" data-df="DF-025,DF-013,DF-014,DF-015,DF-016,DF-017,DF-018,DF-019,DF-020,DF-021,DF-022">
+      <div class="card-header">
+        <div class="card-title">采用值<span class="sub">默认取推荐值；修改后必须填写调整原因</span></div>
+        <span class="plan-lock-tip hidden" id="lockTip">锁定只读</span>
+      </div>
+      <div class="card-body flush">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:150px">参数</th>
+                <th class="num" style="width:130px">推荐值</th>
+                <th class="num" style="width:190px">推荐区间</th>
+                <th style="width:190px">采用值</th>
+                <th style="width:110px">单位</th>
+                <th style="width:110px">调整标记</th>
+              </tr>
+            </thead>
+            <tbody id="adoptedBody"></tbody>
+          </table>
+        </div>
+        <div class="card-foot">
+          <span class="form-help" id="adoptHint">采用值必须为大于 0 的数字；按参数精度展示（段/簇/液量/砂量为整数，其余 1 位小数）。</span>
+          <div class="form-error" id="valueError" role="alert" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-region="调整原因" data-df="DF-026">
+      <div class="card-header">
+        <div class="card-title">调整原因<span class="sub" id="reasonSub">采用值与推荐值不一致时必填</span></div>
+      </div>
+      <div class="card-body">
+        <div class="form-field reason-wrap">
+          <label class="form-label" for="adjustReason">调整原因说明<span class="req hidden" id="reasonReq">*</span></label>
+          <textarea class="form-control" id="adjustReason" rows="3" maxlength="300" placeholder="例如：结合邻井施工经验上调平均砂比；未调整时可留空" data-op="填写调整原因"></textarea>
+          <div class="form-error" id="reasonError" role="alert" aria-live="polite"></div>
+          <div class="form-help">调整原因仅记录工程师人工判断，不参与推荐计算；随方案保存并进入导出文件。</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-actions" data-region="操作栏" data-no-data="true" data-no-data-reason="方案操作按钮区，无业务数据">
+      <div class="left">
+        <button type="button" class="btn" id="backToRecBtn" data-op="返回参数推荐">← 返回参数推荐</button>
+      </div>
+      <div class="right">
+        <span class="hint" id="exportHint"></span>
+        <button type="button" class="btn" id="saveBtn" data-op="保存草稿">保存草稿</button>
+        <button type="button" class="btn btn-primary" id="confirmBtn" data-op="确认方案">确认方案</button>
+        <button type="button" class="btn" id="exportBtn" data-op="导出方案">导出方案</button>
+        <button type="button" class="btn" id="reoptBtn" data-op="重新优选">重新优选</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" data-region="方案记录表" data-df="DF-008">
+    <div class="card-header">
+      <div class="card-title">方案记录<span class="sub">本机已保存方案，按保存时间倒序</span></div>
+    </div>
+    <div class="card-body flush">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>方案编号</th>
+              <th>方案名称</th>
+              <th>状态</th>
+              <th>保存时间</th>
+              <th>确认时间</th>
+              <th style="width:90px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="planRecordsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  压裂参数优选原型 · 模拟数据 · 平台待接入<span class="sep">|</span>方案保存位置、导出格式与权限待平台确认<span class="sep">|</span>演示入口：<a href="index.html">原型首页</a>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var state = PFStore.loadState();
+  var el = function (id) { return document.getElementById(id); };
+
+  function nowText() { return PF.nowText(); }
+
+  function isConfirmed(plan) { return !!(plan && plan.status === '已确认'); }
+
+  function newDraftFromResult(result) {
+    return {
+      planId: '',
+      planName: '永页1-12HF 压裂参数优选方案',
+      status: '草稿',
+      adoptedValues: PF.defaultAdoptedValues(result),
+      adjustReason: '',
+      recommendation: PF.clone(result),
+      savedAt: null,
+      confirmedAt: null
+    };
+  }
+
+  function roundValue(key, value) {
+    var meta = PF.PARAM_META.filter(function (p) { return p.key === key; })[0];
+    return PF.round(Number(value), meta ? meta.digits : 1);
+  }
+
+  function applyWeightsFromPlan(plan) {
+    var rec = plan.recommendation || {};
+    return rec.topN || 3;
+  }
+
+  // 无当前方案但已有有效推荐结果时，从推荐初始化未保存表单
+  if (!state.currentPlan && state.result && state.recValid) {
+    state.currentPlan = newDraftFromResult(state.result);
+    PFStore.saveState(state);
+  }
+
+  function buildAdoptedRows(plan) {
+    var rec = plan.recommendation || {};
+    var recommendations = rec.recommendations || {};
+    var html = '';
+    PF.PARAM_META.forEach(function (p) {
+      var r = recommendations[p.key] || {};
+      var adopted = plan.adoptedValues ? plan.adoptedValues[p.key] : null;
+      var disabled = isConfirmed(plan) ? ' disabled' : '';
+      var recVal = (r.available === false || r.value === null || r.value === undefined) ? '—' : PF.fmt(r.value, p.digits);
+      var range = (r.available === false || r.min === null || r.min === undefined) ? '—' : (PF.fmt(r.min, p.digits) + ' ~ ' + PF.fmt(r.max, p.digits));
+      var adoptedVal = (adopted === null || adopted === undefined) ? '' : PF.fmt(adopted, p.digits);
+      var step = p.digits === 0 ? '1' : '0.1';
+      html += '<tr>' +
+        '<td>' + p.name + '</td>' +
+        '<td class="num">' + recVal + '</td>' +
+        '<td class="num">' + range + '</td>' +
+        '<td><input class="form-control adopted-input" id="adv-' + p.key + '" type="number" min="0" step="' + step + '" value="' + adoptedVal + '" data-param="' + p.key + '" data-rec="' + (r.available === false || r.value === null || r.value === undefined ? '' : r.value) + '" data-digits="' + p.digits + '" data-op="修改采用值-' + p.name + '"' + disabled + '></td>' +
+        '<td>' + p.unit + '</td>' +
+        '<td><span class="diff-mark hidden" id="mark-' + p.key + '">已调整</span><span class="form-help" id="same-' + p.key + '">同推荐值</span></td>' +
+        '</tr>';
+    });
+    return html;
+  }
+
+  function updateMarks() {
+    var plan = state.currentPlan;
+    PF.PARAM_META.forEach(function (p) {
+      var input = el('adv-' + p.key);
+      if (!input) return;
+      var rec = Number(input.getAttribute('data-rec'));
+      var hasRec = input.getAttribute('data-rec') !== '';
+      var raw = input.value.trim();
+      var val = raw === '' ? NaN : Number(raw);
+      var changed = !hasRec || isNaN(val) || (val > 0 && roundValue(p.key, val) !== PF.round(rec, p.digits));
+      el('mark-' + p.key).classList.toggle('hidden', !changed);
+      el('same-' + p.key).classList.toggle('hidden', changed);
+    });
+    var anyAdjusted = isAnyAdjusted();
+    el('reasonReq').classList.toggle('hidden', !anyAdjusted);
+    el('reasonSub').textContent = anyAdjusted ? '采用值已调整，请填写调整原因' : '采用值与推荐值一致时可不填';
+  }
+
+  function isAnyAdjusted() {
+    var plan = state.currentPlan;
+    if (!plan) return false;
+    var recs = (plan.recommendation || {}).recommendations || {};
+    return PF.PARAM_META.some(function (p) {
+      var input = el('adv-' + p.key);
+      if (!input) return false;
+      var r = recs[p.key] || {};
+      if (!r.available) return true;
+      var raw = input.value.trim();
+      if (raw === '') return true;
+      var v = Number(raw);
+      if (isNaN(v) || v <= 0) return true;
+      return roundValue(p.key, v) !== PF.round(r.value, p.digits);
+    });
+  }
+
+  function renderPlan() {
+    var plan = state.currentPlan;
+    var has = !!plan;
+    el('planContent').classList.toggle('hidden', !has);
+    el('emptyState').classList.toggle('hidden', has);
+    renderRecords();
+    if (!has) return;
+
+    var confirmed = isConfirmed(plan);
+    el('planName').value = plan.planName || '';
+    el('planName').disabled = confirmed;
+    el('planIdText').textContent = plan.planId || '保存后自动生成';
+    el('planIdText').style.color = plan.planId ? '#004296' : '#86909c';
+    el('savedAt').textContent = plan.savedAt || '未保存';
+    el('confirmedAt').textContent = plan.confirmedAt || '—';
+    el('planStatus').textContent = plan.planId ? plan.status : '未保存';
+    el('planStatus').className = 'tag ' + (confirmed ? 'tag-green' : (plan.planId ? 'tag-amber' : 'tag-gray'));
+
+    var rec = plan.recommendation || {};
+    el('planSample').textContent = 'Top ' + applyWeightsFromPlan(plan) + '（' + (rec.selectedNeighbors || []).length + ' 口入选）';
+    var names = (rec.selectedNeighbors || []).slice().join('、');
+    el('planNeighbors').textContent = names || '—';
+
+    el('adoptedBody').innerHTML = buildAdoptedRows(plan);
+    el('adjustReason').value = plan.adjustReason || '';
+    el('adjustReason').disabled = confirmed;
+
+    el('readonlyNotice').classList.toggle('hidden', !confirmed);
+    el('lockTip').classList.toggle('hidden', !confirmed);
+    el('saveBtn').disabled = confirmed;
+    el('confirmBtn').disabled = confirmed;
+
+    var canExport = !!plan.planId;
+    el('exportBtn').disabled = !canExport;
+    el('exportHint').textContent = canExport ? '' : '请先保存方案再导出';
+
+    var canReopt = confirmed && !!plan.planId;
+    el('reoptBtn').disabled = !canReopt;
+    el('reoptBtn').title = canReopt ? '' : '仅已确认方案可重新优选';
+
+    el('planNameError').textContent = '';
+    el('valueError').textContent = '';
+    el('reasonError').textContent = '';
+    updateMarks();
+  }
+
+  function renderRecords() {
+    var plans = PFStore.loadPlans().slice().sort(function (a, b) {
+      return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
+    });
+    var body = el('planRecordsBody');
+    if (!plans.length) {
+      body.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center;padding:24px">暂无已保存方案；完成推荐后保存草稿即可在此查看</td></tr>';
+      return;
+    }
+    var html = '';
+    plans.forEach(function (pl) {
+      var confirmed = pl.status === '已确认';
+      html += '<tr>' +
+        '<td class="well-cell">' + PFUI.escapeHtml(pl.planId) + '</td>' +
+        '<td>' + PFUI.escapeHtml(pl.planName) + '</td>' +
+        '<td><span class="tag ' + (confirmed ? 'tag-green' : 'tag-amber') + '">' + PFUI.escapeHtml(pl.status) + '</span></td>' +
+        '<td>' + PFUI.escapeHtml(pl.savedAt || '—') + '</td>' +
+        '<td>' + PFUI.escapeHtml(pl.confirmedAt || '—') + '</td>' +
+        '<td><button type="button" class="btn btn-sm" data-load-plan="' + PFUI.escapeHtml(pl.planId) + '" data-op="载入方案-' + PFUI.escapeHtml(pl.planId) + '">载入</button></td>' +
+        '</tr>';
+    });
+    body.innerHTML = html;
+  }
+
+  function clearErrors() {
+    el('planNameError').textContent = '';
+    el('valueError').textContent = '';
+    el('reasonError').textContent = '';
+  }
+
+  function validateForm() {
+    clearErrors();
+    var plan = state.currentPlan;
+    var recs = (plan.recommendation || {}).recommendations || {};
+    var firstInvalid = null;
+    var name = el('planName').value.trim();
+    var nameErr = '';
+    if (!name) nameErr = '请填写方案名称';
+
+    var values = {};
+    var invalidValue = false;
+    PF.PARAM_META.forEach(function (p) {
+      var input = el('adv-' + p.key);
+      var raw = input.value.trim();
+      var v = raw === '' ? NaN : Number(raw);
+      if (raw === '' || isNaN(v) || v <= 0) {
+        invalidValue = true;
+      } else {
+        values[p.key] = roundValue(p.key, v);
+      }
+    });
+    var adjusted = PF.PARAM_META.some(function (p) {
+      var r = recs[p.key] || {};
+      if (!r.available) return true;
+      if (values[p.key] === undefined) return true;
+      return values[p.key] !== PF.round(r.value, p.digits);
+    });
+    var reason = el('adjustReason').value.trim();
+    var reasonErr = adjusted && !reason ? '采用值已调整，请填写调整原因' : '';
+
+    if (nameErr) { el('planNameError').textContent = nameErr; if (!firstInvalid) firstInvalid = el('planName'); }
+    if (invalidValue) { el('valueError').textContent = '采用值需为大于 0 的数字'; if (!firstInvalid) {
+      firstInvalid = PF.PARAM_META.map(function (p) { return el('adv-' + p.key); }).filter(function (i) {
+        var raw = i.value.trim(); var v = raw === '' ? NaN : Number(raw);
+        return raw === '' || isNaN(v) || v <= 0;
+      })[0];
+    } }
+    if (reasonErr) { el('reasonError').textContent = reasonErr; if (!firstInvalid) firstInvalid = el('adjustReason'); }
+
+    return { ok: !firstInvalid, name: name, values: values, adjusted: adjusted, reason: reason, firstInvalid: firstInvalid };
+  }
+
+  function storePlan(plan) {
+    var plans = PFStore.loadPlans();
+    var idx = -1;
+    for (var i = 0; i < plans.length; i++) {
+      if (plans[i] && plans[i].planId === plan.planId) { idx = i; break; }
+    }
+    if (idx >= 0) plans[idx] = PF.clone(plan);
+    else plans.unshift(PF.clone(plan));
+    return PFStore.savePlans(plans);
+  }
+
+  function save(asConfirm) {
+    var plan = state.currentPlan;
+    if (!plan) return;
+    if (isConfirmed(plan)) { PFUI.toast('方案已确认，参数与原因只读', 'error'); return; }
+    var v = validateForm();
+    if (!v.ok) {
+      if (v.firstInvalid) v.firstInvalid.focus();
+      return;
+    }
+    var next = PF.clone(plan);
+    next.planName = v.name;
+    next.adoptedValues = v.values;
+    next.adjustReason = v.reason;
+    if (!next.planId) {
+      next.planId = PFStore.genPlanId(PFStore.loadPlans());
+    }
+    next.savedAt = nowText();
+    if (asConfirm) {
+      next.status = '已确认';
+      next.confirmedAt = nowText();
+    } else {
+      next.status = '草稿';
+      if (!next.confirmedAt) next.confirmedAt = null;
+    }
+    if (!storePlan(next)) {
+      PFUI.toast('保存失败：本机存储不可用，请检查浏览器设置后重试', 'error');
+      return;
+    }
+    state.currentPlan = next;
+    PFStore.saveState(state);
+    renderPlan();
+    PFUI.toast(asConfirm ? '方案已确认，参数与原因只读' : ('草稿已保存（' + next.planId + '）'), 'success');
+  }
+
+  function csvRows(plan) {
+    var rec = plan.recommendation || {};
+    var recs = rec.recommendations || {};
+    var lines = [];
+    function line(arr) { return arr.map(PFUI.csvCell).join(','); }
+    lines.push(line(['压裂参数优选方案']));
+    lines.push(line(['方案编号', plan.planId || '']));
+    lines.push(line(['方案名称', plan.planName || '']));
+    lines.push(line(['新井井号', rec.targetWellId || '永页1-12HF']));
+    lines.push(line(['方案状态', plan.status || '']));
+    lines.push(line(['保存时间', plan.savedAt || '']));
+    lines.push(line(['确认时间', plan.confirmedAt || '']));
+    lines.push(line(['推荐样本量', 'Top ' + (rec.topN || '') + '（' + (rec.selectedNeighbors || []).length + ' 口入选）']));
+    lines.push(line(['入选邻井', (rec.selectedNeighbors || []).join('、')]));
+    lines.push('');
+    lines.push(line(['参数', '推荐值', '推荐区间下限', '推荐区间上限', '采用值', '单位', '是否调整']));
+    PF.PARAM_META.forEach(function (p) {
+      var r = recs[p.key] || {};
+      var adopted = plan.adoptedValues ? plan.adoptedValues[p.key] : null;
+      var hasRec = r.available !== false && r.value !== null && r.value !== undefined;
+      var changed = !hasRec || adopted === null || adopted === undefined || PF.round(adopted, p.digits) !== PF.round(r.value, p.digits);
+      lines.push(line([
+        p.name,
+        hasRec ? PF.fmt(r.value, p.digits) : '—',
+        hasRec ? PF.fmt(r.min, p.digits) : '—',
+        hasRec ? PF.fmt(r.max, p.digits) : '—',
+        adopted === null || adopted === undefined ? '' : PF.fmt(adopted, p.digits),
+        p.unit,
+        changed ? '是' : '否'
+      ]));
+    });
+    lines.push('');
+    lines.push(line(['调整原因', plan.adjustReason || '']));
+    return lines.join('\r\n');
+  }
+
+  function exportPlan() {
+    var plan = state.currentPlan;
+    if (!plan || !plan.planId) {
+      PFUI.toast('请先保存方案再导出', 'error');
+      return;
+    }
+    var saved = PFStore.loadPlans().filter(function (p) { return p && p.planId === plan.planId; })[0];
+    if (!saved) {
+      PFUI.toast('请先保存方案再导出', 'error');
+      return;
+    }
+    var csv = '\uFEFF' + csvRows(saved) + '\r\n';
+    PFUI.download((saved.planId || '方案') + '.csv', csv);
+    PFUI.toast('方案已导出为 CSV', 'success');
+  }
+
+  function reopt() {
+    var plan = state.currentPlan;
+    if (!plan || !isConfirmed(plan) || !plan.planId) {
+      PFUI.toast('仅已确认方案可重新优选', 'error');
+      return;
+    }
+    var plans = PFStore.loadPlans();
+    var base = plans.filter(function (p) { return p && p.planId === plan.planId; })[0];
+    if (!base) {
+      PFUI.toast('当前方案未保存，无法重新优选', 'error');
+      return;
+    }
+    var next = PF.clone(base);
+    next.planId = PFStore.genPlanId(plans);
+    next.planName = (base.planName || '压裂参数优选方案') + '（重新优选）';
+    next.status = '草稿';
+    next.adoptedValues = PF.clone(base.adoptedValues || {});
+    next.adjustReason = base.adjustReason || '';
+    next.recommendation = PF.clone(base.recommendation || {});
+    next.savedAt = nowText();
+    next.confirmedAt = null;
+    if (!storePlan(next)) {
+      PFUI.toast('保存失败：本机存储不可用，请检查浏览器设置后重试', 'error');
+      return;
+    }
+    state.currentPlan = next;
+    PFStore.saveState(state);
+    renderPlan();
+    PFUI.toast('已生成新草稿，原方案保留', 'success');
+  }
+
+  el('planName').addEventListener('input', function () { el('planNameError').textContent = ''; });
+  el('adjustReason').addEventListener('input', function () { el('reasonError').textContent = ''; });
+  el('adoptedBody').addEventListener('input', function (e) {
+    if (e.target && e.target.classList.contains('adopted-input')) {
+      el('valueError').textContent = '';
+      updateMarks();
+    }
+  });
+  el('saveBtn').addEventListener('click', function () { save(false); });
+  el('confirmBtn').addEventListener('click', function () { save(true); });
+  el('exportBtn').addEventListener('click', exportPlan);
+  el('reoptBtn').addEventListener('click', reopt);
+  el('backToRecBtn').addEventListener('click', function () { window.location.href = 'P-03-recommendation.html'; });
+
+  el('planRecordsBody').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-load-plan]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-load-plan');
+    var plan = PFStore.loadPlans().filter(function (p) { return p && p.planId === id; })[0];
+    if (!plan) { PFUI.toast('方案不存在或已被移除', 'error'); return; }
+    state = PFStore.loadState();
+    state.currentPlan = PF.clone(plan);
+    PFStore.saveState(state);
+    renderPlan();
+    PFUI.toast(plan.status === '已确认' ? '已载入已确认方案（只读）' : '已载入草稿方案', 'success');
+  });
+
+  renderPlan();
+})();
+</script>
+</body>
+</html>

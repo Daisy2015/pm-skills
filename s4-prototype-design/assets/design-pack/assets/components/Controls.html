@@ -1,0 +1,101 @@
+<!-- 通用控件 Controls · 数字/密码/日期/时间/范围/联想/多选/复选/单选/选择/文件/标签
+     以及面包屑/步骤/树/进度/加载/错误/无权限/详情/表格/滑块/级联等扩展件（企业场景） -->
+<!-- @frag number -->
+<label class="jura-field"><span>{{label}}</span><input class="jura-input" type="number" name="{{name}}" min="{{min}}" max="{{max}}" step="{{step}}"></label>
+
+
+<!-- @frag password -->
+<div class="jura-extra-inline"><label class="jura-field"><span>{{label}}</span><input class="jura-input" type="password" name="{{name}}" autocomplete="current-password"></label><button type="button" class="jura-btn jura-btn--secondary" data-show-secret aria-pressed="false">显示密码</button></div>
+
+
+<!-- @frag date -->
+<label class="jura-field"><span>{{label}}</span><input class="jura-input" type="date" name="{{name}}" ></label>
+
+
+<!-- @frag time -->
+<label class="jura-field"><span>{{label}}</span><input class="jura-input" type="time" name="{{name}}" ></label>
+
+
+<!-- @frag range -->
+<fieldset class="jura-extra-box" data-date-range><legend>{{label}}</legend><div class="jura-extra-inline"><label class="jura-field"><span>开始日期</span><input class="jura-input" type="date" name="{{name}}-start" ></label><label class="jura-field"><span>结束日期</span><input class="jura-input" type="date" name="{{name}}-end" ></label></div><span role="status" class="jura-field-error"></span></fieldset>
+
+
+<!-- @frag suggest -->
+<label class="jura-field">{{label}}<input class="jura-input" name="{{name}}" list="{{id}}-options" autocomplete="off"></label><datalist id="{{id}}-options"><!-- @slot --></datalist>
+
+
+<!-- @frag multi -->
+<label class="jura-field">{{label}}<select multiple size="4" class="jura-extra-list" name="{{name}}"><!-- @slot --></select></label>
+
+
+<!-- @frag checks -->
+<fieldset class="jura-extra-box"><legend>{{label}}</legend><!-- @slot --></fieldset>
+
+
+<!-- @frag radios -->
+<fieldset class="jura-extra-box"><legend>{{label}}</legend><!-- @slot --></fieldset>
+
+
+<!-- @frag search-select -->
+<div class="jura-field" data-search-select><span>{{label}}</span><input class="jura-input" type="search" placeholder="筛选选项" aria-label="筛选选项"><select class="jura-extra-list" size="4" name="{{name}}" aria-label="{{label}}"><!-- @slot --></select><span role="status"></span></div>
+
+
+<!-- @frag file -->
+<label class="jura-field">{{label}}<input name="{{name}}" class="jura-extra-file" type="file" accept="{{accept}}"></label>
+
+
+<!-- @frag breadcrumb -->
+<nav class="jura-extra-inline" aria-label="面包屑"><!-- @slot --></nav>
+
+
+<!-- @frag steps -->
+<ol class="jura-extra-steps" aria-label="{{label}}"><!-- @slot --></ol>
+
+
+<!-- @frag tree -->
+<nav class="jura-extra-tree" aria-label="{{label}}"><!-- @slot --></nav>
+
+
+<!-- @frag progress -->
+<label class="jura-field">{{label}}<progress value="{{value}}" max="{{max}}"></progress></label>
+
+
+<!-- @frag loading -->
+<div class="jura-extra-box" role="status" aria-busy="true"><span>{{label}}</span><div class="jura-extra-skeleton" aria-hidden="true"></div></div>
+
+
+<!-- @frag error -->
+<section class="jura-extra-box" role="alert"><p>{{label}}</p><button class="jura-btn jura-btn--secondary" type="button" data-retry>重试</button></section>
+
+
+<!-- @frag denied -->
+<section class="jura-extra-box"><h3>暂无访问权限</h3><p>{{label}}</p><a href="{{href}}">返回列表</a></section>
+
+
+<!-- @frag details -->
+<dl class="jura-extra-descriptions"><!-- @slot --></dl>
+
+
+<!-- @frag table -->
+<section class="jura-extra-grid" data-data-grid data-size="{{size}}">
+<table class="jura-table"><caption>{{label}}</caption><!-- @slot --></table>
+<p role="status" data-grid-status></p><nav class="jura-extra-inline" aria-label="分页">
+<button type="button" class="jura-btn jura-btn--secondary" data-prev>上一页</button>
+<button type="button" class="jura-btn jura-btn--secondary" data-next>下一页</button></nav></section>
+
+
+<!-- @frag slider -->
+<label class="jura-field"><span>{{label}}</span><input class="jura-input" type="range" data-slider name="{{name}}" min="{{min}}" max="{{max}}" step="{{step}}" value="{{value}}"><output>{{value}}</output></label>
+
+
+<!-- @frag cascade -->
+<fieldset class="jura-extra-box" data-cascade><legend>{{label}}</legend>
+<div class="jura-extra-inline"><label>分类<select class="jura-input" name="{{name}}-group"></select></label>
+<label>选项<select class="jura-input" name="{{name}}"><!-- @slot --></select></label></div></fieldset>
+
+
+<!-- @frag tags -->
+<fieldset class="jura-extra-box" data-tags><legend>{{label}}</legend><div class="jura-extra-inline" data-tag-list></div>
+<div class="jura-extra-inline"><label>新标签<input class="jura-input" type="text" data-tag-name="{{name}}"></label>
+<button type="button" class="jura-btn jura-btn--secondary" data-tag-add>添加</button></div><span role="status"></span></fieldset>
+

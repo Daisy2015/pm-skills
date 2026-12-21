@@ -1,0 +1,25 @@
+<!-- 通用产品页外壳（page-app）
+     用途：FR/PRD 没有说「是 JuraWorkSpace 工作区里的一页」时，别套 workarea/list 那套骨架。
+     组成：左侧整列导航（品牌 + 分组导航，从页面顶端通到底）→ 右列 = 56 顶栏（全局上下文 + 全局操作）+ hero + 主区。
+     模块：hero（标题带）、aside（左侧整列导航），默认都不开。
+     槽位：context / acts / hero / aside / main。
+     规则：①左导航是整列，占满高度并顶到页面顶部，不做「顶栏压在上面」；
+           ②面包屑属于内容层级，放 hero 里标题上方第一行，**不进深色顶栏**（深色底上小字对比不足）；
+             顶栏只放全局上下文（当前井/值班）与全局操作；
+           ③主区满宽，不设上限；页面只往槽里放内容，不自己调边距。
+-->
+<!-- @defaults {"modules":"","product":"随钻监测","env":"EBS 二期"} -->
+<div class="ga" data-modules="{{modules}}">
+<aside class="ga__side">
+<span class="ga__brand"><span class="ga__mark jura-ico jura-ico--mask jura-ico--pub-datas-outline" aria-hidden="true"></span><b>{{product}}</b><span class="ga__env">{{env}}</span></span>
+<div class="ga__aside"><!-- @slot aside --></div>
+</aside>
+<div class="ga__col">
+<header class="ga__bar">
+<span class="ga__bar-context"><!-- @slot context --></span>
+<div class="ga__acts"><!-- @slot acts --></div>
+</header>
+<div class="ga__hero"><!-- @slot hero --></div>
+<main class="ga__main"><div class="ga__inner"><!-- @slot main --></div></main>
+</div>
+</div>

@@ -1,0 +1,23 @@
+[
+  {"query": "按这份 BRD 拆功能，并映射平台数据资源，生成功能与资源映射文档", "should_trigger": true},
+  {"query": "帮我把确认后的需求拆成功能清单，并补充数据规格文档", "should_trigger": true},
+  {"query": "这个模块需要哪些数据项？帮我整理数据需求和数据规格", "should_trigger": true},
+  {"query": "把这些功能映射到平台的资源模型和业务对象节点", "should_trigger": true},
+  {"query": "查一下这个功能在平台上有没有现成的数据接口，整理接口能力映射", "should_trigger": true},
+  {"query": "根据 BRD 和字段清单，生成资源清单和接口状态表", "should_trigger": true},
+  {"query": "帮我做功能拆分，并核对每个功能对应哪些资源、PT 和业务节点", "should_trigger": true},
+  {"query": "为这些功能建立数据项定义和关键对象契约，方便后面写 PRD", "should_trigger": true},
+  {"query": "平台接口资料还没给全，先帮我完成业务口径的功能映射和资源清单", "should_trigger": true},
+  {"query": "帮我梳理这个功能的字段来源和口径，形成数据规格", "should_trigger": true},
+  {"query": "核对平台已有的资源和接口，判断这些功能哪些能直接复用、哪些要新建，别重复建设", "should_trigger": true},
+  {"query": "帮我理一下这个需求，出一份业务需求文档 BRD", "should_trigger": false},
+  {"query": "这个想法还很模糊，先帮我做需求分析、定本期范围", "should_trigger": false},
+  {"query": "帮我把需求写成 PRD，要有逐功能定义和页面需求", "should_trigger": false},
+  {"query": "审查一下这份 PRD 有什么需要修改的", "should_trigger": false},
+  {"query": "基于 PRD 做可交互页面原型", "should_trigger": false},
+  {"query": "帮我梳理这个需求，但先不要拆功能，只写需求方案", "should_trigger": false},
+  {"query": "帮我写一个 REST API 接口实现和 Controller", "should_trigger": false},
+  {"query": "根据功能清单排出开发任务和人员排期", "should_trigger": false},
+  {"query": "把这个原型页面补上交互状态稿", "should_trigger": false},
+  {"query": "把用户需求拆成测试用例", "should_trigger": false}
+]

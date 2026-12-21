@@ -1,0 +1,17 @@
+<!-- 清单项卡（JURA-15 ListItem）· 今日清单里的一条待处理项
+     state: pending 待确认 / overdue 超期 / done 已确认；level: severe 严重 / mid 中等
+     selClass / current：选中态（' is-selected' 与 ' aria-current="true"'），默认空 -->
+<!-- @defaults {"state":"pending","stateLabel":"待确认","level":"severe","levelLabel":"严重","selClass":"","current":"","checked":"false"} -->
+<article class="jura-item{{selClass}}" role="listitem" tabindex="0" data-well="{{well}}"{{current}}>
+  <span class="jura-item__tag jura-item__tag--{{state}}">{{stateLabel}}</span>
+  <div class="jura-item__body">
+    <div class="jura-item__badges">
+      <span class="jura-tag jura-tag--{{level}}">{{levelLabel}}</span>
+      <span class="jura-tag jura-tag--type">{{type}}</span>
+    </div>
+    <h3 class="jura-item__title">{{title}}</h3>
+    <p class="jura-item__desc">{{desc}}</p>
+    <p class="jura-item__meta">{{meta}}</p>
+  </div>
+  <span class="jura-item__check" role="checkbox" aria-checked="{{checked}}" aria-label="选中 {{well}}" tabindex="0"></span>
+</article>

@@ -1,0 +1,30 @@
+/* ============================================================
+   文字色调层（tone）
+   契约：
+     组件只引用五个槽位 --tone-heading / primary / secondary / tertiary / placeholder，
+     不允许直接引用具体色值（字面量统一在 tokens.css 声明）。
+     切换色调 = 在最外层容器加 data-tone。
+   两个预置：
+     neutral —— 直接映射 DS 语义层 Color/Text/*（对话、列表、表单、设置等低密度页面）
+     navy    —— 数据密集页面的产品层变体（智能报告、报告校核、数据分析结果）
+   判定规则见 assets/tokens/text-tones.md。
+   ============================================================ */
+
+:root,
+[data-tone="neutral"] {
+  --tone-heading:     var(--color-text-primary);      /* #1d2129 */
+  --tone-primary:     var(--color-text-primary);      /* #1d2129 */
+  --tone-secondary:   var(--color-text-secondary);    /* #4e5969 */
+  --tone-tertiary:    var(--color-text-tertiary);     /* #86909c */
+  --tone-placeholder: var(--color-text-tertiary);  /* #86909c（第 3 档，与 tertiary 同值） */
+}
+
+/* [product] navy：取值来自报告页 179:04208 实测，DS 当前未提供。
+   如需入 DS，应作为 Color/Text/Navy/* 提案，而不是长期留在产品层。 */
+[data-tone="navy"] {
+  --tone-heading:     var(--navy-heading);      /* 页面标题、卡片标题 #0b1830 */
+  --tone-primary:     var(--navy-title);        /* 卡片标题另一实例 #101b36 */
+  --tone-secondary:   var(--navy-secondary);    /* 控件标签、正文强调 #52617c */
+  --tone-tertiary:    var(--navy-body);         /* 卡片描述、次要正文 #687791 */
+  --tone-placeholder: var(--navy-placeholder);  /* 输入占位、弱提示 #99a5b9 */
+}

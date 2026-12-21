@@ -1,0 +1,18 @@
+<!-- @defaults {"title":""} -->
+<!-- 布局模板 L-EMB · 智能体内容页（仅中部工作区内容，不含系统菜单/外壳）
+     用法：页面 @include 本文件，用 @fill head / body / foot 填内容。
+     head、foot 可选；不填则不渲染、不占位。
+     约束：不写 html/body 样式；所有样式限定在 .ws-embed 内；宽度自适应宿主。 -->
+<section class="ws-embed" data-embed="content" data-theme="workspace">
+  <div class="ws-embed__inner">
+    <header class="ws-embed__head" data-embed-slot="head">
+<!-- @slot head -->
+    </header>
+    <div class="ws-embed__body" data-embed-slot="body">
+<!-- @slot body -->
+    </div>
+    <footer class="ws-embed__foot" data-embed-slot="foot">
+<!-- @slot foot -->
+    </footer>
+  </div>
+</section>

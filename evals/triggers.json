@@ -1,0 +1,22 @@
+[
+  {"query": "帮我理一下这个需求：我们想让值班工程师在交班后快速看到昨夜异常井", "should_trigger": true},
+  {"query": "需求范围怎么定？现在想法还很模糊，先帮我做个需求方案", "should_trigger": true},
+  {"query": "本期先做什么？帮我把这份需求方案整理一下，输出 BRD", "should_trigger": true},
+  {"query": "我这是一堆会议纪要和几张系统截图，帮我先把业务想清楚，出一份业务需求文档", "should_trigger": true},
+  {"query": "帮我梳理一下这个项目的业务目标和本期范围，先别急着拆功能", "should_trigger": true},
+  {"query": "有个想法想落地，先做需求分析：谁用、解决什么问题、验收怎么定", "should_trigger": true},
+  {"query": "按 BRD 模板帮我整理这份需求文档，把待确认的问题标出来", "should_trigger": true},
+  {"query": "这个需求文档太散了，帮我理清楚背景、用户场景、业务规则和 MVP 范围", "should_trigger": true},
+  {"query": "我做了一份蓝图和汇报材料，想先确认需求范围再进入设计，能帮我出需求方案吗", "should_trigger": true},
+  {"query": "业务方给了几页聊天记录和截图，先帮我把需求写清楚，确认本期做什么", "should_trigger": true},
+  {"query": "按这份 BRD 拆功能，并映射平台数据资源，生成功能与资源映射文档", "should_trigger": false},
+  {"query": "帮我把这个功能写成 PRD，逐功能定义和页面需求都要有", "should_trigger": false},
+  {"query": "审查一下这份 PRD，提出需修改的问题", "should_trigger": false},
+  {"query": "基于 PRD 和设计资源做一个可交互的原型页面", "should_trigger": false},
+  {"query": "帮我头脑风暴一下这个产品方向，先不管需求文档", "should_trigger": false},
+  {"query": "把这次会议的录音整理成会议纪要，不用做需求分析", "should_trigger": false},
+  {"query": "根据已有需求清单列出开发任务和排期", "should_trigger": false},
+  {"query": "补全这份需求文档里的页面交互状态稿", "should_trigger": false},
+  {"query": "帮我写一个 API 接口文档", "should_trigger": false},
+  {"query": "把这个需求拆成用户故事并写验收测试用例", "should_trigger": false}
+]

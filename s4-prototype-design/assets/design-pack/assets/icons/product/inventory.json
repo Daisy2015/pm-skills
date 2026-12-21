@@ -1,0 +1,1385 @@
+{
+ "schema": "jw-icon-inventory/1",
+ "source": "JuraWorkSpace - V4.2 快照（298/2912）",
+ "note": "这些是产品库里的真实图标组件；快照无 cover 图，无法直接下载，需在 MasterGo 里导出",
+ "count": 153,
+ "items": [
+  {
+   "id": "0:1784",
+   "name": "1、通用/1、icon/上传",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2057",
+   "name": "1、通用/1、icon/提示-面",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "1224:64281",
+   "name": "member-management",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "3:01045",
+   "name": "History (历史记录)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2521",
+   "name": "1、通用/1、icon/刷新",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "732:92707",
+   "name": "组件 1",
+   "size": [
+    44,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:08200",
+   "name": "left-icon",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:15941",
+   "name": "onlyicon/default",
+   "size": [
+    48,
+    48
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2148",
+   "name": "Earth (地球仪)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:19296",
+   "name": "office",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "1114:53968",
+   "name": "Tab Item ",
+   "size": [
+    50,
+    56
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:3276",
+   "name": "Down (下)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "817:067418",
+   "name": "Navigation Icon/name6",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "1:20352",
+   "name": "icon",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2126",
+   "name": "Pic (照片)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:73580",
+   "name": "office",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:15934",
+   "name": "onlyicon/active",
+   "size": [
+    48,
+    48
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:87153",
+   "name": "left-icon",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:17751",
+   "name": "Navigation Icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:07981",
+   "name": "测录井解释",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "817:083842",
+   "name": "Navigation Menu/Icon",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2517",
+   "name": "1、通用/1、icon/错号",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "990:81690",
+   "name": "02_数据资源",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05457",
+   "name": "数据分析",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "1224:64273",
+   "name": "workspace-management",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1748",
+   "name": "Down (下)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "178:20979",
+   "name": "WorkspaceTypeIcon/智能报告",
+   "size": [
+    76,
+    76
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:47809",
+   "name": "Navigation Icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "111:10932",
+   "name": "Tag",
+   "size": [
+    73,
+    28
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:6216",
+   "name": "File-pdf (文件-pdf)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2377",
+   "name": "GeoMapX",
+   "size": [
+    40,
+    40
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1737",
+   "name": "Six-points (六个点)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2488",
+   "name": "icon/报告",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5675",
+   "name": "I-mac (苹果电脑iMac)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05460",
+   "name": "type45",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:85262",
+   "name": "Tag",
+   "size": [
+    73,
+    28
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:47820",
+   "name": "WorkspaceTypeIcon",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:18877",
+   "name": "状态",
+   "size": [
+    40,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2118",
+   "name": "icon/钻井模版",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2115",
+   "name": "1、通用/1、icon/历史",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:49343",
+   "name": "office",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:407",
+   "name": "4、数据选择/1、多选/1、元素",
+   "size": [
+    14,
+    14
+   ],
+   "cover": false
+  },
+  {
+   "id": "470:20760",
+   "name": "type6",
+   "size": [
+    49,
+    28
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1755",
+   "name": "3.4.数据展示/7.徽标Badge/状态点/成功",
+   "size": [
+    72,
+    22
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1787",
+   "name": "1、通用/1、icon/消息",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2476",
+   "name": "JuraPPT",
+   "size": [
+    40,
+    40
+   ],
+   "cover": false
+  },
+  {
+   "id": "178:20985",
+   "name": "WorkspaceTypeIcon/智能问数",
+   "size": [
+    76,
+    76
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2519",
+   "name": "1、通用/1、icon/Down-10px",
+   "size": [
+    10,
+    10
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2063",
+   "name": "icon/word",
+   "size": [
+    32,
+    32
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:221",
+   "name": "check_indeterminate_small",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2059",
+   "name": "Upload",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:62916",
+   "name": "left-icon",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "253:03166",
+   "name": "icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "111:08503",
+   "name": "icon/对象类型",
+   "size": [
+    32,
+    32
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1961",
+   "name": "Zap",
+   "size": [
+    40,
+    40
+   ],
+   "cover": false
+  },
+  {
+   "id": "704:000045",
+   "name": "名称55/默认/红色",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "697:59370",
+   "name": "Steps/Icon",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "3:06688",
+   "name": "office",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1751",
+   "name": "3.4.数据展示/7.徽标Badge/1.点",
+   "size": [
+    8,
+    8
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:48945",
+   "name": "icon",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2078",
+   "name": "icon/新增",
+   "size": [
+    14,
+    14
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:07961",
+   "name": "新的值",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:48929",
+   "name": "状态",
+   "size": [
+    40,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:72046",
+   "name": "Navigation Icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "332:04509",
+   "name": "组件 4/Navigation Icon/Dashboard Icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1772",
+   "name": "item.icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1779",
+   "name": "item.icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:391",
+   "name": "1、通用/1、icon/上传",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5751",
+   "name": "Image-files (图片文件)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:654",
+   "name": "icon",
+   "size": [
+    32,
+    32
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:18893",
+   "name": "icon",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "1:19351",
+   "name": "状态",
+   "size": [
+    40,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2087",
+   "name": "icon/img",
+   "size": [
+    32,
+    32
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05454",
+   "name": "更多其他",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:640",
+   "name": "icon/知识库",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "3:01043",
+   "name": "Link (链接)",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5746",
+   "name": "File-failed (文件失败)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "990:80472",
+   "name": "snwe/down",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "178:20982",
+   "name": "WorkspaceTypeIcon/单井产量诊断",
+   "size": [
+    76,
+    76
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2494",
+   "name": "icon/点",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:61025",
+   "name": "Tag",
+   "size": [
+    73,
+    28
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:396",
+   "name": "1、通用/1、icon/删除",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5893",
+   "name": "Application-one (应用)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "990:81683",
+   "name": "03_本地资源",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5741",
+   "name": "Notes (笔记)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "178:20991",
+   "name": "WorkspaceTypeIcon",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "332:04505",
+   "name": "默认",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "1043:243527",
+   "name": "icon/校核",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05459",
+   "name": "文档知识",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2067",
+   "name": "Component 1",
+   "size": [
+    80,
+    28
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:72057",
+   "name": "WorkspaceTypeIcon",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:73182",
+   "name": "icon",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:15994",
+   "name": "type6/active",
+   "size": [
+    48,
+    48
+   ],
+   "cover": false
+  },
+  {
+   "id": "990:81700",
+   "name": "01_对象范围",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05456",
+   "name": "流程协同",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "3:01031",
+   "name": "Down (下)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:029012",
+   "name": "JA-039-report-verification-3d-transparent",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "178:20988",
+   "name": "WorkspaceTypeIcon/勘探目标评价",
+   "size": [
+    76,
+    76
+   ],
+   "cover": false
+  },
+  {
+   "id": "1224:64427",
+   "name": "icon",
+   "size": [
+    64,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2111",
+   "name": "icon/outcome",
+   "size": [
+    32,
+    32
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05134",
+   "name": "默认图标1",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:07975",
+   "name": "地质研究",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "332:04503",
+   "name": "组件 4/Navigation Icon/Workspace Management Icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:33873",
+   "name": "left-icon",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "990:81674",
+   "name": "04_输出成果",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "704:99550",
+   "name": "名称47/开发生产",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5773",
+   "name": "Folder-upload (文件夹-上传)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "797:89782",
+   "name": "web-file/file-word/填充",
+   "size": [
+    40,
+    40
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:399",
+   "name": "Info",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5734",
+   "name": "File-word (文件-word)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "704:002059",
+   "name": "Status",
+   "size": [
+    40,
+    22
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1966",
+   "name": "1、通用/1、icon/箭头-Down",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1963",
+   "name": "Plus",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2438",
+   "name": "JuraReport",
+   "size": [
+    40,
+    40
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:650",
+   "name": "Frame",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "1108:413384",
+   "name": "JuraWorkSpace_logo",
+   "size": [
+    48,
+    48
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2338",
+   "name": "JAS",
+   "size": [
+    40,
+    40
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2120",
+   "name": "icon/风险评估",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:403",
+   "name": "add",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1782",
+   "name": "item.icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2103",
+   "name": "icon/pdf",
+   "size": [
+    32,
+    32
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:73166",
+   "name": "状态",
+   "size": [
+    40,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:17762",
+   "name": "WorkspaceTypeIcon",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "3:01039",
+   "name": "Search (搜索)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2122",
+   "name": "icon/日报模版",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "332:04501",
+   "name": "组件 4/Navigation Icon/Knowledge Base Icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2095",
+   "name": "icon/xls",
+   "size": [
+    32,
+    32
+   ],
+   "cover": false
+  },
+  {
+   "id": "1224:64431",
+   "name": "system-icon",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1761",
+   "name": "item.icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "704:81876",
+   "name": "Name31/默认",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1766",
+   "name": "item.icon",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05455",
+   "name": "工具助手",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:405",
+   "name": "delete",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "3:01033",
+   "name": "Plus (加)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "1120:83385",
+   "name": "icon/我的成果",
+   "size": [
+    79.99999237060547,
+    80
+   ],
+   "cover": false
+  },
+  {
+   "id": "3:01036",
+   "name": "Done-all (完成全部)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "564:31835",
+   "name": "Tag",
+   "size": [
+    73,
+    28
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5683",
+   "name": "Info (信息)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:225",
+   "name": "Checkboxes",
+   "size": [
+    48,
+    48
+   ],
+   "cover": false
+  },
+  {
+   "id": "784:66232",
+   "name": "data selection",
+   "size": [
+    40,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:223",
+   "name": "check_small",
+   "size": [
+    24,
+    24
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2081",
+   "name": "icon/删除",
+   "size": [
+    14,
+    14
+   ],
+   "cover": false
+  },
+  {
+   "id": "332:04507",
+   "name": "组件 4/Navigation Icon/Agent Plaza Icon",
+   "size": [
+    18,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:1941",
+   "name": "Frame 1000015993",
+   "size": [
+    20,
+    20
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5668",
+   "name": "Server (服务器)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "357:07969",
+   "name": "勘探评价",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:5534",
+   "name": "Search (搜索)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:449",
+   "name": "1、通用/1、icon/Down-10px",
+   "size": [
+    10,
+    10
+   ],
+   "cover": false
+  },
+  {
+   "id": "179:42301",
+   "name": "勘探目标评价",
+   "size": [
+    76,
+    76
+   ],
+   "cover": false
+  },
+  {
+   "id": "386:05458",
+   "name": "通用模块",
+   "size": [
+    72,
+    72
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:447",
+   "name": "1、通用/1、icon/Up-10px",
+   "size": [
+    10,
+    10
+   ],
+   "cover": false
+  },
+  {
+   "id": "178:20976",
+   "name": "WorkspaceTypeIcon/智能成图",
+   "size": [
+    76,
+    76
+   ],
+   "cover": false
+  },
+  {
+   "id": "0:2133",
+   "name": "Six-circular-connection (圆形连接)",
+   "size": [
+    16,
+    16
+   ],
+   "cover": false
+  }
+ ]
+}

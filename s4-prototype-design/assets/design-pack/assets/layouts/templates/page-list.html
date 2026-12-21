@@ -1,0 +1,21 @@
+<!-- 布局模板 L-LIST · 列表型（页头 · 工具栏 · 内容网格 · 分页）
+     对应契约：L-D1 / L-A1（impl 见 assets/layouts/index.json）
+     用法：页面 @include 本文件，传 modules='bg' 或 modules=''，
+           再用 @fill head / tools / body 填三个槽。槽内块之间不要留空行（构建器按相邻块消费）。
+     模块（data-modules 空格分隔，只写有的）：
+       bg        页头背景插画（我的工作这类带装饰页头的页面写，纯色页头不写）
+     说明：三行是骨架，宽窄与内边距由页面自己的变体类控制
+           （.ws-page--work 贴边、.ws-page--agents 内缩 32），模板只管顺序与槽位。
+-->
+<div class="pl" data-modules="{{modules}}">
+  <header class="ws-mhead">
+    <div class="ws-mhead__bg" aria-hidden="true"></div>
+<!-- @slot head -->
+  </header>
+  <div class="ws-mtools">
+<!-- @slot tools -->
+  </div>
+  <div class="ws-mbody">
+<!-- @slot body -->
+  </div>
+</div>

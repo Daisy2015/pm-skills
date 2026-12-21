@@ -1,0 +1,169 @@
+/* ==========================================================================
+   JuraWorkSpace · 产品层 Token（Product Layer）
+   --------------------------------------------------------------------------
+   双层结构（用户 m00478 确认的模型）：
+     主题层 tokens.css  ← Jura Design System V2.0（生成物，勿手改）
+     产品层 styles/tokens.css     ← 本文件：把主题层语义映射成产品语义 + 产品独有值
+
+   硬规则（用户 m02554：所有色值圆角都必须绑定变量）：
+     1. 颜色 / 圆角 / 阴影 / 字号只允许引用 var()，**字面量只允许出现在本文件**；
+     2. 主题层有的值一律 var(--color-*) / var(--radius-*)；主题层没有的，在本文件里
+        声明成带名字的产品层变量，并标 [product]（说明为什么没有对应 token）；
+     3. 组件与页面（components.css / pages.css / chat.css / tones.css）零字面量，
+        由 design-truth/check_tokens.py 强制；渐变也要拆成色标变量，不在使用处写 hex。
+
+   基准：MasterGo V4.2 / 文件 193434043737060 / 节点 1329:024829 + 1329:048887（逐像素实测）
+   ========================================================================== */
+
+:root {
+  /* ---------- 品牌 ---------- */
+  --brand:            var(--color-action-primary);      /* #1769ff · 发送键/标签字/选中态 */
+  --brand-hover:      var(--color-action-primary-hover); /* 跟随主题 hover 态（Blue/600 或 BrandBlue/800） */
+  --brand-weak:       var(--color-surface-selected);    /* #f2f6ff · 标签底/选中项底 */
+
+  /* AI 渐变（[product] 主题层 Color/AI/Primary Gradient 未导出，值为占位白） */
+  --grad-ai-from:     #9036fa;                          /* [product] 标题「智」取色 */
+  --grad-ai-to:       #3e79f9;                          /* [product] 标题「手」取色 */
+  --brand-gradient:   linear-gradient(90deg, var(--grad-ai-from) 0%, var(--grad-ai-to) 100%);
+
+  /* ---------- 文字（全部来自主题层 tone 契约）---------- */
+  --text-1:           var(--tone-primary);              /* neutral #1d2129 / navy #25344c */
+  --text-2:           var(--tone-secondary);            /* neutral #4e5969 / navy #40536d */
+  --text-3:           var(--tone-tertiary);             /* neutral #86909c / navy #718097 */
+  --text-4:           var(--tone-placeholder);          /* neutral #dce2ea / navy #93a1b5 */
+
+  /* ---------- 描边与底面 ---------- */
+  --line:             var(--color-border-default);      /* #dce6f2 · 全局 1px */
+  --line-weak:        #e5e9ef;                          /* [product] 卡片内分隔线；主题层最接近 border-subtle #ebeef2 */
+  --surface:          var(--color-surface-card);        /* #ffffff */
+  --surface-sub:      var(--color-surface-hover);        /* 已收编：与 Surface/Hover 同值（原 #f7fafe 为 1 色阶噪声） */
+  --surface-input:    var(--color-surface-input);       /* #ffffff */
+
+  /* 侧栏（[product] 实测为纵向渐变，主题层无此值） */
+  --sidebar-bg:       #f0f4fd;                          /* [product] 固定色：不随主题（DS 无侧栏底色 token） */
+  --sidebar-grad-1:   #f8fbfe;                          /* [product] 固定色：不随主题 */
+  --sidebar-grad-2:   #f1f5fe;                          /* [product] 固定色：不随主题 */
+  --sidebar-grad-3:   #e9f1fd;                          /* [product] 固定色：不随主题 */
+  --sidebar-bg-grad:  linear-gradient(176deg, var(--sidebar-grad-1) 0%, var(--sidebar-grad-2) 54%, var(--sidebar-grad-3) 100%);
+  --header-image:     url("../assets/header/header-bg-3@2x.png");  /* 管理页头部插图：MG V4.2 我的工作 / 我的智能体 共用这张（右对齐 1658×200）*/
+  --sidebar-bg-grad-collapsed: linear-gradient(180deg, var(--sidebar-grad-1) 0%, #eef5ff 100%); /* [product] 折叠态渐变（MasterGo 990:81807，两档）*/
+  /* [product] 侧栏底纹（设计侧交付原图 528×1960 = 2×；渐变作为兜底，图未加载时仍成立） */
+  /* 侧栏底图 Sidebar Background_Bluex@2x.png 已收编但本轮不渲染：实测 5 种定位 × 6 档透明度
+     与设计稿 880 帧比对，均比纯渐变差（纯渐变 6.86，带图 6.91–8.46）→ 判定该图属 1080 高外壳，
+     等做 Product Sidebar 组件全高页面时再启用。见 assets/ledger.json 的同名条目。 */
+
+  /* ---------- 页面底（[product] 主题层未包含页面级渐变）---------- */
+  --page-grad-white:  #f8fbfe;
+  --page-grad-violet: #e0e0fa;                          /* [product] 固定色：不随主题 */
+  --page-grad-blue:   #e3edfc;                          /* [product] 固定色：不随主题 */
+  --page-base-top:    #ecf2fc;                          /* [product] 固定色：不随主题 */
+  --page-base-mid:    #e9f1fc;                          /* [product] 固定色：不随主题 */
+  --page-base-bot:    #ecf1fd;                          /* [product] 固定色：不随主题 */
+
+  /* ---------- navy 文字色（[product] 数据密集页色调，DS 未提供）---------- */
+  /* 取值来自报告页 179:04208 实测；如入 DS 应作为 Color/Text/Navy/* 提案，不要长期留产品层 */
+  --navy-heading:     #0b1830;                          /* [product] 固定色：页面标题 / 卡片标题 */
+  --navy-title:       #101b36;                          /* [product] 固定色：卡片标题（个别实例） */
+  --navy-strong:      #41506c;                          /* [product] 固定色：分页数字、工具条强调 */
+  --navy-secondary:   #52617c;                          /* [product] 固定色：控件标签、正文强调 */
+  --navy-body:        #687791;                          /* [product] 固定色：卡片描述、次要正文 */
+  --navy-tertiary:    #718097;                          /* [product] 固定色：辅助说明 */
+  --navy-caret:       #7b89a1;                          /* [product] 固定色：下拉箭头 */
+  --navy-icon:        #8a97ad;                          /* [product] 固定色：工具条未激活图标 */
+  --navy-placeholder: #99a5b9;                          /* [product] 固定色：输入占位 */
+
+  /* ---------- 控件描边（[product] 主题层 Border/Default 偏浅，输入类控件需更深一档）---------- */
+  --line-control:     #ccd6e5;                          /* [product] 固定色：搜索框/下拉/分页描边 */
+
+  /* ---------- 徽标 / 滚动条（[product] 主题层无对应档位）---------- */
+  --badge-bg:         #f5f4ff;
+  --badge-line:       #e0dbfe;                          /* [product] 固定色：不随主题 */
+  --badge-fg:         #8170f7;                          /* [product] 固定色：不随主题 */
+  --scrollbar-thumb:  #d8e2f2;                          /* [product] 固定色：不随主题 */
+
+  /* ---------- 字体（顺序 = 主题层 token 的四个族，按用途回退）---------- */
+  --font-sans:      var(--type-product-body-family);
+  --font-display:   var(--type-product-body-family);    /* OPPO Sans 缺字时回退普惠体，见 fonts/manifest.json */
+  --font-latin:     "Inter", var(--type-product-body-family), sans-serif;
+  --font-mono:      var(--type-mono-code-family);
+
+  /* ---------- 字号（全部映射到排版角色；白名单 7 档：13/14/15/16/20/24/30）---------- */
+  --fs-title:    var(--type-product-hero-title-size);   /* 30  Product/Hero Title（DS 467:13194）*/
+  --fs-card-t:   var(--type-product-section-title-size);/* 20  Product/Section Title */
+  --fs-body:     var(--type-product-body-sm-size);      /* 15  Product/Body SM（DS 467:13195）*/
+  --fs-sub:      var(--type-product-body-size);         /* 14  Product/Body */
+  --fs-cap:      var(--type-product-caption-size);      /* 13  Product/Caption（吸附 12.5）*/
+  --fs-tiny:     var(--type-product-caption-size);      /* 13  吸附 12 / 11 */
+  --fs-nav:      var(--type-product-body-lg-size);      /* 16  Product/Body LG（侧栏导航）*/
+  --fs-page-t:   var(--type-product-page-title-size);   /* 24  Product/Page Title（窄屏回落）*/
+  --fs-page-xl:  var(--type-display-h1-size);           /* 32  Display/H1（管理页大标题）*/
+  --fs-lg:       var(--type-product-body-lg-size);       /* 16  Product/Body LG */
+
+  /* ---------- 尺寸 ---------- */
+  --sidebar-w:   264px;  /* 与主题层 Product Sidebar 组件同名同值 */
+  --content-w:   1160px; /* 主内容列宽（卡片实测 512→1671）*/
+  --canvas-max:  960px; /* R40 画布正文宽度上限（超宽屏居中留白）*/
+  --gap-card:    25px;   /* 能力卡间距（实测 783→808）*/
+  --card-w:      271px;
+  --card-h:      260px;
+
+  /* ---------- 圆角（优先用主题层半径档位）---------- */
+  /* —— 侧栏（MasterGo 990:80783 Expanded / 990:81807 Collapsed） —— */
+  --sidebar-w-collapsed: 72px;                     /* [product] 折叠宽度，DS 无此刻度 */
+  --nav-h:              48px;                      /* [product] 导航项高（展开态组件实测）*/
+  --nav-gap:            8px;                       /* [product] 导航项间距 */
+  /* 间距：Dimension/Spacing 属基础刻度（Jura Foundation），主题层无对应语义 token，
+     故在声明层落成字面量并标 [product]（MasterGo 990:80783 padding 16 / gap 8）*/
+  --nav-pad-x:          16px;  /* [product] 侧栏导航项左右内距 */
+  --pad-shell:          16px;  /* [product] 侧栏外壳内距 */
+  --pad-item-x:         16px;  /* [product] 列表项左右内距 */
+  --gap-nav:            8px;   /* [product] 导航项间距 */
+  --hover-tint:         var(--color-surface-selected); /* 历史条目 hover 底（MasterGo 1329:80641 用 #EAF3FF）*/
+  --fs-brand:           var(--type-font-size-lg);  /* 18 字标（Inter 700）*/
+  --fs-md:              var(--type-product-body-size);  /* [product] 弹窗正文/标签 14（DS 字号档只有 13 / 15）*/
+  --fs-2xs:             var(--type-font-size-xs);   /* 收敛：DS 最小档 13（原 12）*/                      /* [product] 12 账户副标题（DS 字号最小档 13）*/
+  --fs-3xs: var(--type-font-size-xs);   /* 收敛：DS 最小档 13（原 11）*/                          /* [product] 草稿徽标 11/700（DS 字号最小 13，按设计稿保留）*/
+  --fs-4xs: var(--type-font-size-xs);   /* 收敛：DS 最小档 13（原 10）*/                          /* [product] 大纲底部说明 10/500（同上）*/
+
+  /* ---------- 页面背景（设计层组合，主题层无对应变量）---------- */
+  /* [product] 主区渐变：白底 + 中心白晕 + 右上紫晕 + 左下蓝晕 + 纵向浅蓝 */
+  --surface-outline: #fbfcfe;                 /* [product] 大纲面板底（画板 #FBFCFE）*/
+  --page-bg:
+    radial-gradient(760px 340px at 50% 102%, color-mix(in srgb, var(--color-surface-card) 85%, transparent), transparent 70%),
+    radial-gradient(1150px 780px at 50% 44%, var(--page-grad-white) 0%, transparent 68%),
+    radial-gradient(1400px 1180px at 104% 2%, var(--page-grad-violet) 0%, transparent 64%),
+    radial-gradient(900px 640px at 14% 104%, var(--page-grad-blue) 0%, transparent 62%),
+    linear-gradient(180deg, var(--page-base-top) 0%, var(--page-base-mid) 45%, var(--page-base-bot) 100%);
+
+  /* ---------- 阴影（主题层未覆盖，按实测与主题层档位对齐）---------- */
+  --shadow-input: 0 4px 16px color-mix(in srgb, var(--color-action-primary) 6%, transparent); /* [product] */
+  --shadow-card:  var(--effect-shadow-card);           /* Effect/Shadow/Card */
+  --shadow-pop:   var(--effect-shadow-floating);       /* Effect/Shadow/Floating */
+  --shadow-modal: var(--effect-shadow-modal);          /* Effect/Shadow/Modal（对话框）*/
+  /* [product] Effect/Shadow/Floating 的向上版本：贴底浮层（证据链）由下往上投影 */
+  --shadow-float-up: 0 -4px 12px 0 rgba(0, 0, 0, 0.12);
+  /* ---------- 五区布局模板 · 固定几何（改动须同步 assets/layouts/zones.json）---------- */
+  --zone-rail: 72px;        /* 图标轨 */
+  --zone-head: 64px;        /* A 任务与范围 */
+  --zone-res: var(--zone-panel);          /* 别名：res 区位 = 对象资源面板 */
+  --zone-panel: 276px;      /* 外壳·对象范围面板 / B 清单 */
+  --zone-outline: 300px;    /* 大纲栏（报告 / 大纲确认页） */
+  --zone-content: 960px;    /* C 结论（限宽居中） */
+  --zone-evi: 36px;         /* D 证据 + E 留痕 底条 */
+  --zone-evi-open: 300px;   /* 证据链展开高度 */
+  --zone-side: var(--zone-list);           /* 别名：side 区位（清单 400）/ 大纲用 --zone-side-outline */
+  --zone-side-outline: var(--zone-outline); /* 别名：side 区位的大纲形态 300 */
+  --zone-list: 400px;        /* B 区右侧清单（MG 1043:342389 问题清单 400）*/
+  --line-card: #e5ecf5;      /* [product] 清单卡片描边 / 面板分隔（画板 #E5ECF5）*/
+  --surface-search: #f8fafd; /* [product] 清单搜索框底（画板 #F8FAFD）*/
+  --chip-neutral: #f4f4f4;   /* [product] 类型标签底（画板 #F4F4F4）*/
+  --ink-muted: #64748b;      /* [product] 清单卡片描述（画板 #64748B）*/
+  /* ---------- 组件内间距的产品层兜底（仅 3 档）----------
+     DS 的语义间距在主题层（--spacing-padding-* 与 --spacing-gap-*，见 tokens.css），组件必须优先用它们。
+     只有 DS 语义档覆盖不到的 3 个值才在这里兜底；如果 DS 后续补档，这里删掉、改用 DS 变量。 */
+  /* DS 主题层 Dimension/Spacing 新增三档（2026-11-30 已同步到 MG 文件 205411329175163）
+     Padding/Compact=8（467:21566）、Gap/Compact=12（467:21567）、Gap/Micro=2（467:21565）
+     MG 端暂为字面量（MCP 写 reference 被拦），需在 MG 面板手工改成引用 Foundation Space/xs·sm·3xs */
+  --spacing-padding-compact: 8px;   /* 对应 MG Dimension/Spacing/Padding/Compact（467:21566）*/
+  --spacing-gap-compact:    12px;   /* 对应 MG Dimension/Spacing/Gap/Compact（467:21567）*/
+}

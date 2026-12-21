@@ -1,0 +1,301 @@
+/* ============================================================================
+   UI 交互层（WCAG + Ant/Element 惯例）
+   ---------------------------------------------------------------
+   只放"交互态"与"浮层"，不放具体业务模块的外观。
+   约束（门禁强制）：
+     · 颜色/圆角/阴影一律走 tokens.css 的别名，禁止字面量
+     · 字号只用 --fs-* 白名单
+   模块：
+     U1 焦点环 / U2 浮层菜单 / U3 对话框 / U4 Toast 变体
+     U5 输入区交互态 / U6 消息操作 / U7 行内重命名 / U8 证据抽屉
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ U1 焦点 */
+.ws-app :focus-visible:not(.jura-modal__box):not(input):not(textarea):not(select) {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+/* 鼠标点击不出现焦点环（:focus-visible 已处理），但键盘 Tab 必须可见 */
+.ws-app :focus:not(:focus-visible) { outline: none; }
+
+/* 跳过导航：Tab 第一站 */
+.ws-skip {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: var(--z-ai);
+  padding: var(--spacing-padding-compact) var(--spacing-padding-component);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-selectionbox);
+  font-size: var(--fs-sub);
+  color: var(--text-1);
+  transition: top 120ms linear;
+}
+.ws-skip:focus { top: 8px; }
+
+/* ---------------------------------------------------------------- U2 浮层 */
+.ws-popover {
+  position: fixed;
+  z-index: var(--z-layer);
+  min-width: 180px;
+  padding: var(--spacing-padding-compact);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-pop);
+  animation: ws-pop-in 120ms ease-out;
+}
+@keyframes ws-pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+.ws-popover__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-compact);
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--spacing-padding-component);
+  border: 0;
+  border-radius: var(--radius-component);
+  background: transparent;
+  font-size: var(--fs-body);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+}
+.ws-popover__item:hover,
+.ws-popover__item:focus-visible { background: var(--color-surface-hover); outline: none; }
+.ws-popover__item[aria-disabled="true"] { color: var(--color-text-disabled); cursor: not-allowed; }
+.ws-popover__item--checked { color: var(--color-action-primary); font-weight: 500; background: var(--color-surface-selected); }
+.ws-popover__check { width: 16px; height: 16px; margin-left: auto; flex: none; color: var(--color-action-primary); }
+.ws-popover__item--danger { color: var(--color-status-error-foreground); }
+.ws-popover__item--warn { color: var(--color-status-warning-foreground); }
+.ws-popover__item--warn:hover { background: var(--color-status-warning-background); }
+.ws-popover__item--danger:hover { background: var(--color-status-error-background); }
+/* 弹窗内部触发器的菜单要盖在弹窗之上：dialog=100 已是最高层，
+   这里复用全局最高层 --z-global（菜单只在打开期间存在，不会长期压住提示） */
+.ws-popover--in-dialog { z-index: var(--z-global); }
+.ws-popover__sep { height: 1px; margin: var(--spacing-gap-field) var(--spacing-gap-component); background: var(--line-weak); }
+.ws-popover__ico { width: 16px; height: 16px; flex: none; opacity: .8; }
+.ws-popover__kbd {
+  margin-left: auto;
+  font-size: var(--fs-cap);
+  color: var(--text-3);
+}
+
+/* 带搜索/列表的浮层（选择空间、选择智能体…） */
+.ws-picker { width: 264px; padding: var(--spacing-padding-compact); }
+.ws-picker__search {
+  width: 100%;
+  height: 32px;
+  padding: 0 var(--spacing-padding-component);
+  border: 1px solid var(--line);
+  background: var(--surface-input);
+  font-size: var(--fs-sub);
+  color: var(--text-1);
+  border-radius: var(--radius-input);
+}
+.ws-picker__search::placeholder { color: var(--text-4); }
+.ws-picker__item {
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  width: 100%; height: 36px; padding: 0 var(--spacing-padding-compact);
+  border: 0;
+  background: transparent; color: var(--text-1);
+  font-size: var(--fs-sub); text-align: left; cursor: pointer;
+  border-radius: var(--radius-component);
+}
+@keyframes ws-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.ws-dialog {
+  width: 400px;
+  padding: var(--spacing-padding-container);
+  background: var(--surface);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-modal);
+  animation: ws-dialog-in 140ms ease-out;
+}
+@keyframes ws-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+.ws-dialog__title { margin: 0; font-size: var(--fs-card-t); font-weight: 600; color: var(--text-1); }
+.ws-dialog__body { margin: var(--spacing-gap-compact) 0 0; font-size: var(--fs-sub); line-height: 22px; color: var(--text-2); }
+.ws-dialog__foot { display: flex; justify-content: flex-end; gap: var(--spacing-gap-component); margin-top: var(--spacing-gap-section); }
+
+/* 按钮（对话框/菜单里的通用件，与 DS Button 对齐） */
+/* .ws-btn 已并入公共 .jura-btn（1.1.2） */
+
+/* ---------------------------------------------------------------- U4 Toast */
+.ws-toast-wrap {
+  position: fixed; left: 50%; bottom: 48px; z-index: var(--z-toast);
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: var(--spacing-gap-component); align-items: center;
+  pointer-events: none;
+}
+.ws-toast {
+  pointer-events: auto;            /* 容器是 pointer-events:none，按钮要能点 */
+  display: inline-flex; align-items: center; gap: var(--spacing-gap-component);
+  max-width: 520px;
+  padding: var(--spacing-padding-component) var(--spacing-padding-card);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--text-1) 92%, transparent);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-sub);
+  box-shadow: var(--shadow-pop);
+}
+.ws-toast__dot {
+  width: 6px; height: 6px; flex: none;
+  border-radius: var(--radius-tag);
+  background: currentColor;
+}
+.ws-toast--success .ws-toast__dot { background: var(--color-status-success-foreground); }
+.ws-toast--warn .ws-toast__dot { background: var(--color-status-warning-foreground); }
+.ws-toast--error .ws-toast__dot { background: var(--color-status-error-foreground); }
+.ws-toast__undo {
+  margin-left: var(--spacing-gap-field); padding: 0;
+  background: none; border: 0;
+  color: var(--color-text-link);
+  font-size: var(--fs-sub);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------ U5 输入区交互 */
+.ws-composer.is-focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-input);
+}
+.ws-composer__input { resize: none; overflow-y: auto; }
+.ws-composer__send[disabled] {
+  background: var(--color-surface-disabled);
+  background-image: none;
+  cursor: not-allowed;
+}
+.ws-composer__send[disabled] .ws-send__glyph { opacity: .55; }
+.ws-composer__mic {
+  cursor: pointer;
+  border-radius: var(--radius-tag);
+}
+.ws-composer__mic:hover { background: var(--brand-weak); }
+.ws-composer__mic.is-recording {
+  background: var(--brand-weak);
+  animation: ws-rec 1.2s ease-in-out infinite;
+}
+@keyframes ws-rec {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .45; }
+}
+.ws-composer__add { cursor: pointer; }
+.ws-composer__add:hover { background: var(--brand-weak); }
+.ws-chip[aria-expanded="true"] { background: var(--brand-weak); color: var(--brand); }
+
+/* 空内容提交时的抖动 */
+.ws-shake { animation: ws-shake 240ms ease-in-out; }
+@keyframes ws-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+/* -------------------------------------------------------------- U6 消息操作 */
+.ws-bubble-row { position: relative; display: flex; flex-direction: column; align-items: flex-end; }
+.ws-bubble-actions {
+  position: absolute; right: 100%; top: 50%;
+  transform: translateY(-50%);
+  margin-right: var(--spacing-gap-component);
+  display: flex; gap: var(--spacing-gap-field);
+  opacity: 0; transition: opacity 120ms linear;
+}
+.ws-bubble-row:hover .ws-bubble-actions,
+.ws-bubble-row:focus-within .ws-bubble-actions { opacity: 1; }
+.jura-ico-btn {
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--text-3); cursor: pointer;
+  border-radius: var(--radius-component);
+}
+/* 生成中三点 */
+.ws-typing { display: inline-flex; gap: var(--spacing-gap-field); align-items: center; }
+.ws-typing i {
+  width: 6px; height: 6px; border-radius: var(--radius-tag);
+  background: var(--text-3);
+  animation: ws-typing 1s ease-in-out infinite;
+}
+.ws-typing i:nth-child(2) { animation-delay: .15s; }
+.ws-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ws-typing {
+  0%, 100% { opacity: .3; transform: translateY(0); }
+  50%      { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ------------------------------------------------------- U7 行内重命名/菜单 */
+.ws-rename-input { height: 32px; font: inherit; }
+.ws-history__item.is-pinned .jura-ico--pub-pushpin-outline { opacity: 1; }
+
+/* 卡片区的操作按钮（hover 才出现） */
+.ws-wscard__more {
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--radius-component);
+  background: transparent; cursor: pointer;
+  opacity: 0; transition: opacity 120ms linear;
+}
+.ws-wscard:hover .ws-wscard__more,
+.ws-wscard:focus-within .ws-wscard__more { opacity: 1; }
+.ws-wscard__more:hover { background: var(--brand-weak); }
+
+/* ------------------------------------------------------------ U8 证据抽屉 */
+.ws-drawer-mask {
+  position: fixed; inset: 0; z-index: var(--z-scrim);
+  background: var(--color-overlay);
+  animation: ws-fade-in 120ms linear;
+}
+.ws-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: var(--z-drawer);
+  width: 400px;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-pop);
+  animation: ws-drawer-in 180ms ease-out;
+}
+@keyframes ws-drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+.ws-drawer__head {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px; padding: 0 var(--spacing-padding-section);
+  border-bottom: 1px solid var(--line);
+}
+.ws-drawer__title { margin: 0; font-size: var(--fs-card-t); font-weight: 600; color: var(--text-1); }
+.ws-drawer__body { flex: 1; overflow-y: auto; padding: var(--spacing-padding-card) var(--spacing-padding-section); }
+.ws-drawer__sec + .ws-drawer__sec { margin-top: var(--spacing-gap-loose); }
+.ws-drawer__sec h4 {
+  margin: 0 0 var(--spacing-gap-component);
+  font-size: var(--fs-sub); font-weight: 600; color: var(--text-1);
+}
+.ws-drawer__item {
+  display: flex; align-items: center; gap: var(--spacing-gap-component);
+  padding: var(--spacing-padding-compact) 0;
+  font-size: var(--fs-sub); color: var(--text-2);
+  border-bottom: 1px solid var(--line-weak);
+}
+.ws-drawer__item:last-child { border-bottom: 0; }
+.ws-drawer__ok { margin-left: auto; color: var(--color-status-success-foreground); }
+
+/* 减少动效 */
+@media (prefers-reduced-motion: reduce) {
+  .ws-popover, .ws-dialog, .ws-drawer, .ws-toast, .ws-msg-enter,
+  .ws-composer__mic.is-recording, .ws-typing i, .ws-shake { animation: none; }
+  .ws-popover__item, .ws-bubble-actions, .ws-wscard__more { transition: none; }
+}
+
+/* ===== 2026-11-30 从打包备份回填：CSS 事故丢失的规则 ===== */
+.ws-picker__list {max-height: 232px; overflow-y: auto; margin-top: var(--spacing-gap-component);}
+.ws-picker__item:hover {background: var(--hover-tint);}
+.ws-picker__item[aria-selected="true"] {color: var(--brand); background: var(--brand-weak);}
+.ws-picker__empty {padding: var(--spacing-padding-component) var(--spacing-padding-compact); font-size: var(--fs-cap); color: var(--text-3);}
+.ws-mask {position: fixed; inset: 0; z-index: var(--z-scrim);
+  background: var(--color-overlay);
+  display: flex; align-items: center; justify-content: center;
+  animation: ws-fade-in 120ms linear;}
+.jura-ico-btn:hover {background: var(--brand-weak); color: var(--brand);}
+.jura-ico-btn.is-on {color: var(--brand);}

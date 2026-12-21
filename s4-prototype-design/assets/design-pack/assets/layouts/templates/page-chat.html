@@ -1,0 +1,32 @@
+<!-- @defaults {"modules":"head thread composer evi"} -->
+<!-- 布局模板 L-CHAT · 对话型（顶栏 · 消息流 · 输入区 · 证据条）
+     对应契约：L-B1 / L-B2（impl 见 assets/layouts/index.json）
+     用法：页面 @include 本文件，传 modules='head thread composer evi'，
+           再用 @fill head / thread / composer / evi / menu 填槽。
+     模块（data-modules 空格分隔，只写有的）：
+       head      顶栏（智能体名 + 状态 + 右侧操作）
+       thread    消息流（纵向滚动，内容列受 --layout-content-max 约束）
+       composer  输入区
+       evi       证据链底条（默认收起，36 高）
+       menu      更多菜单浮层（不占位，display:contents）
+     宽度：消息列与输入区同为 --layout-content-max（960）居中（R40）
+-->
+<div class="pc" data-modules="{{modules}}">
+  <header data-zone="head" class="pc__head">
+<!-- @slot head -->
+  </header>
+  <div data-zone="content" class="pc__thread">
+    <div class="pc__inner">
+<!-- @slot thread -->
+    </div>
+  </div>
+  <div class="pc__composer">
+<!-- @slot composer -->
+  </div>
+  <footer data-zone="evi" class="pc__evi">
+<!-- @slot evi -->
+  </footer>
+  <div class="pc__menu">
+<!-- @slot menu -->
+  </div>
+</div>

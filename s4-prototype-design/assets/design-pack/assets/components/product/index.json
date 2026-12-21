@@ -1,0 +1,3700 @@
+{
+ "schema": "oio-s4-product-components/1",
+ "product": "JuraWorkSpace",
+ "layers": {
+  "ds": {
+   "name": "公共组件（Jura Design System V2.0）",
+   "contract": "assets/components/components.json",
+   "rule": "只允许引用 Color/Type/Radius/Effect/Space 变量；产品组件只能实例化它，不得复制实现"
+  },
+  "product": {
+   "name": "产品组件（workspace）",
+   "contract": "本文件",
+   "rule": "由 DS 公共组件 + 业务结构组成；不得自造颜色/字号，必须走 --tone-* 与 DS 变量"
+  }
+ },
+ "source": {
+  "fileId": "193434043737060",
+  "file": "JuraWorkSpace - V4.2",
+  "snapshot": "~/.mgmcp/resources/library/local-193434043737060/JuraWorkSpace-V4.2（298 条）"
+ },
+ "extractedAt": "2026-11-27T14:33:38+08:00",
+ "counts": {
+  "jura": 35,
+  "product": 16,
+  "total": 51,
+  "tiers": {
+   "base": 25,
+   "baseNeutral": 25,
+   "business": 10,
+   "businessReady": 10,
+   "product": 16
+  }
+ },
+ "components": [
+  {
+   "id": "JURA-01",
+   "key": "Button",
+   "name": "按钮（公共）",
+   "layer": "jura",
+   "layerEvidence": "DS 库 Button 60×40，变体 Danger/Ghost/Shape/Size/State/Type",
+   "commonRef": {
+    "id": "Button",
+    "size": [
+     60,
+     40
+    ],
+    "props": [
+     "Danger",
+     "Ghost",
+     "Shape",
+     "Size",
+     "State",
+     "Type"
+    ]
+   },
+   "size": [
+    40,
+    40
+   ],
+   "html": null,
+   "anatomy": [
+    "容器 40/32/24 三档尺寸",
+    "圆角/直角 Shape",
+    "主/次/虚框/线框/文字/Link 六类",
+    "可选前置图标"
+   ],
+   "props": [
+    "type",
+    "size",
+    "shape",
+    "ghost",
+    "danger",
+    "disabled",
+    "loading"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled",
+    "loading"
+   ],
+   "tokens": [
+    "--brand",
+    "--color-text-inverse",
+    "--radius-selectionbox"
+   ],
+   "evidence": [
+    {
+     "route": "/chat",
+     "node": "1329:048887",
+     "box": "1626,913,40,40"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "页面发送键是 DS Button 的 Shape=圆角/Size=40 特化，未走完整 6 类变体"
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true,
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/"
+  },
+  {
+   "id": "JURA-02",
+   "key": "Tag",
+   "name": "Tag 标签（状态 + 业务变体）",
+   "layer": "jura",
+   "layerEvidence": "DS 库 Tag 42×24 / tag 56×24，变体 Status",
+   "commonRef": {
+    "id": "Tag",
+    "size": [
+     42,
+     24
+    ],
+    "props": [
+     "Status"
+    ]
+   },
+   "size": [
+    68,
+    24
+   ],
+   "html": null,
+   "anatomy": [
+    "胶囊底 + 12px 文字"
+   ],
+   "props": [
+    "label",
+    "status"
+   ],
+   "states": [
+    "default",
+    "success",
+    "warning",
+    "error",
+    "info",
+    "pending",
+    "biz: daily/report/diagnosis/judgment"
+   ],
+   "tokens": [
+    "--brand",
+    "--brand-weak",
+    "--chart-2",
+    "--chart-4",
+    "--color-action-primary",
+    "--color-status-info-background",
+    "--color-status-warning",
+    "--color-status-warning-background",
+    "--fs-xs",
+    "--r-sm",
+    "--tag-bg",
+    "--tag-fg"
+   ],
+   "evidence": [
+    {
+     "route": "/home",
+     "node": "1329:024829",
+     "box": "696,527,68,24"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "设计稿标签宽 68 与 DS 42/56 不一致，按页面实测覆盖"
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true,
+   "variants": [
+    {
+     "key": "daily",
+     "label": "日报模板",
+     "bg": "--color-status-info-background",
+     "fg": "--color-action-primary",
+     "status": "tentative"
+    },
+    {
+     "key": "report",
+     "label": "报告模板",
+     "bg": "color-mix(--chart-4 8%, --color-surface-card)",
+     "fg": "--chart-4",
+     "status": "tentative"
+    },
+    {
+     "key": "diagnosis",
+     "label": "诊断模板",
+     "bg": "color-mix(--chart-2 8%, --color-surface-card)",
+     "fg": "--chart-2",
+     "status": "tentative"
+    },
+    {
+     "key": "judgment",
+     "label": "研判模板",
+     "bg": "--color-status-warning-background",
+     "fg": "--color-status-warning",
+     "status": "tentative"
+    }
+   ],
+   "variantNote": "业务变体写 data-biz，只改组件内 --tag-bg / --tag-fg；映射见 assets/design-system/components/03-display.md §11.3（试配，待设计确认）",
+   "mergedFrom": [
+    "JURA-07（同文件重复契约）"
+   ],
+   "mergeNote": "2026-12-08 合并：状态与业务类型都走 JURA-02；业务变体用 data-biz，只改 --tag-bg / --tag-fg",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/"
+  },
+  {
+   "id": "JURA-03",
+   "key": "Icon",
+   "name": "图标（公共）",
+   "layer": "jura",
+   "layerEvidence": "DS 库 410 个图标组件（16×16，cover 32×32 2x）",
+   "commonRef": {
+    "id": "图标族",
+    "count": 410
+   },
+   "anatomy": [
+    "16/20/32 三档"
+   ],
+   "props": [
+    "name",
+    "size",
+    "color"
+   ],
+   "tokens": [
+    "currentColor"
+   ],
+   "evidence": "图标不是单一片段，而是「114 个 svg + jura.icons.css 的类约定」：jura-ico + --mask + --<名字>。",
+   "status": "design-reference",
+   "gaps": [
+    "DS 未导出矢量，只有 32×32 PNG；页面内联 SVG 为手写近似（11 个，标 temp）"
+   ],
+   "size": [
+    16,
+    16
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true,
+   "impl": {
+    "by": [
+     "assets/icons/",
+     "assets/components/styles/jura.icons.css"
+    ]
+   }
+  },
+  {
+   "id": "WS-01",
+   "key": "ProductSidebar",
+   "name": "产品侧栏",
+   "layer": "product",
+   "layerEvidence": "DS 库发布同名组件 Product Sidebar 264×1080（props: State）；产品文件另有本地副本",
+   "commonRef": {
+    "id": "JURA-31",
+    "size": [
+     264,
+     1080
+    ],
+    "note": "外观规范已收敛到公共组件；本产品保留历史会话区，待迁移"
+   },
+   "size": [
+    264,
+    1080
+   ],
+   "html": "ProductSidebar.html",
+   "anatomy": [
+    "Logo 行（logo 209×34 + 收起按钮）",
+    "主导航 4 项（新建对话/我的工作/我的智能体/我的成果）",
+    "分隔线",
+    "历史会话（标题 + 置顶/今天/近一周 分组 + 条目 hover 操作）",
+    "用户区（头像 + 姓名 + 岗位 + 展开）"
+   ],
+   "slots": [
+    "navItems",
+    "historyGroups",
+    "user"
+   ],
+   "states": [
+    "展开",
+    "收起"
+   ],
+   "tokens": [
+    "--sidebar-bg-grad",
+    "--color-border-default",
+    "--color-surface-selected",
+    "--fs-nav",
+    "--tone-*"
+   ],
+   "evidence": [
+    {
+     "route": "/home",
+     "node": "1329:024829",
+     "box": "0,0,264,880"
+    },
+    {
+     "route": "/chat",
+     "node": "1329:048887",
+     "box": "0,0,264,1016"
+    }
+   ],
+   "status": "extracted",
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "reason": "JuraWorkSpace 产品侧栏，只在当前产品出现 → 产品层",
+   "tier": "product"
+  },
+  {
+   "id": "WS-02",
+   "key": "Composer",
+   "name": "输入主操作区",
+   "layer": "product",
+   "layerEvidence": "DS 无此组合件（Input/Textarea 只是其内部输入元素）",
+   "size": [
+    1158,
+    150
+   ],
+   "html": [
+    "Composer.html variant=home",
+    "Composer.html variant=chat"
+   ],
+   "anatomy": [
+    "输入区（textarea 占位「输入问题，可用/唤起技能...」）",
+    "左：+ 添加 · 智能体胶囊",
+    "右：麦克风 · 发送按钮 40×40",
+    "底部条：home=上下文胶囊行；chat=资源/附件/技能"
+   ],
+   "props": [
+    "variant: home|chat",
+    "placeholder",
+    "value",
+    "agent: {name}|null"
+   ],
+   "states": [
+    "空态",
+    "有文字",
+    "已选智能体",
+    "发送可用/禁用"
+   ],
+   "tokens": [
+    "--surface",
+    "--line",
+    "--r-pill",
+    "--brand",
+    "--fs-sub",
+    "--shadow-card"
+   ],
+   "evidence": [
+    {
+     "route": "/home",
+     "node": "1329:024829",
+     "box": "513,285,1158,150"
+    },
+    {
+     "route": "/home/agent-selected",
+     "node": "1329:024830",
+     "box": "513,285,1158,150"
+    },
+    {
+     "route": "/chat",
+     "node": "1329:048887",
+     "box": "515,851,1156,108"
+    }
+   ],
+   "status": "extracted",
+   "gaps": [
+    "内部 textarea 未实例化 DS Textarea（784×100）"
+   ],
+   "commonRef": {
+    "id": "Button",
+    "relation": "uses"
+   },
+   "commonNote": "发送键为 JURA-01 Button",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-03",
+   "key": "ContextChip",
+   "name": "上下文胶囊",
+   "layer": "product",
+   "layerEvidence": "DS 无此件；由 Tag/Button 的视觉语言派生",
+   "size": [
+    null,
+    28
+   ],
+   "html": "Composer.html variant=home#ws-chip",
+   "anatomy": [
+    "16px 图标 + 12~14px 文字"
+   ],
+   "props": [
+    "label",
+    "icon",
+    "active"
+   ],
+   "states": [
+    "默认",
+    "已选（底色外扩 13px，文字不动）",
+    "填充（智能问数）"
+   ],
+   "tokens": [
+    "--color-surface-disabled",
+    "--text-2",
+    "--fs-sub"
+   ],
+   "evidence": [
+    {
+     "route": "/home",
+     "node": "1329:024829",
+     "box": "549,395,·,28"
+    }
+   ],
+   "status": "extracted",
+   "commonRef": {
+    "id": "Tag",
+    "relation": "uses"
+   },
+   "commonNote": "上下文 chip 为 JURA-02 Tag 的形态扩展",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-04",
+   "key": "AgentChip",
+   "name": "输入框内智能体胶囊",
+   "layer": "product",
+   "layerEvidence": "DS 无此件",
+   "size": [
+    108,
+    28
+   ],
+   "html": "Composer.html variant=home#composer-agent",
+   "anatomy": [
+    "14px 类别图标",
+    "名称",
+    "×关闭",
+    "左侧 1px 竖分隔线"
+   ],
+   "props": [
+    "name",
+    "icon",
+    "onRemove"
+   ],
+   "states": [
+    "显示",
+    "隐藏"
+   ],
+   "tokens": [
+    "--brand",
+    "--brand-weak",
+    "--r-sm",
+    "--fs-sub"
+   ],
+   "evidence": [
+    {
+     "route": "/home/agent-selected",
+     "node": "1329:024830",
+     "box": "576,347,108,28"
+    }
+   ],
+   "status": "extracted",
+   "commonRef": {
+    "id": "Tag",
+    "relation": "uses"
+   },
+   "commonNote": "智能体 chip 为 JURA-02 Tag 的形态扩展",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-05",
+   "key": "CapabilityCard",
+   "name": "能力卡",
+   "layer": "product",
+   "layerEvidence": "DS 的 Card 是 544×184、WorkspaceCard 是 544×210，均非本卡；DS 快照中不存在 250–290 宽的组件",
+   "size": [
+    271,
+    261
+   ],
+   "html": null,
+   "anatomy": [
+    "3D 图标 52 高",
+    "右上标签胶囊",
+    "标题 20/500",
+    "说明 2 行 14/22",
+    "分隔线",
+    "提问实例标签 + 实例行（选中时变蓝 + 对勾）"
+   ],
+   "props": [
+    "id",
+    "tag",
+    "title",
+    "desc",
+    "sample",
+    "icon",
+    "route"
+   ],
+   "states": [
+    "默认",
+    "hover",
+    "选中（2px #3482ff 边框 + 底色 #f7f9fd）"
+   ],
+   "tokens": [
+    "--surface",
+    "--line",
+    "--r-card",
+    "--palette-blue-500",
+    "--fs-card-t",
+    "--fs-sub"
+   ],
+   "evidence": [
+    {
+     "route": "/home",
+     "node": "1329:024829",
+     "box": "512,507,271,261"
+    }
+   ],
+   "status": "extracted",
+   "gaps": [
+    "3D 图标为截图裁切（temp）"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/CapabilityCard.html"
+  },
+  {
+   "id": "WS-06",
+   "key": "ChatBar",
+   "name": "会话顶栏",
+   "layer": "product",
+   "layerEvidence": "DS 无此件（Workspace Information Header 是 1848×64 的信息头，非会话标题）",
+   "size": [
+    1656,
+    64
+   ],
+   "html": "ChatBar.html",
+   "anatomy": [
+    "会话标题 20/500",
+    "右侧：三点菜单按钮 + 打开侧栏面板按钮"
+   ],
+   "props": [
+    "title",
+    "menuOpen"
+   ],
+   "states": [
+    "默认",
+    "菜单展开"
+   ],
+   "tokens": [
+    "--line",
+    "--fs-card-t",
+    "--text-1",
+    "--text-2"
+   ],
+   "evidence": [
+    {
+     "route": "/chat",
+     "node": "1329:048887",
+     "box": "264,0,1656,64"
+    }
+   ],
+   "status": "extracted",
+   "commonRef": {
+    "id": "Button",
+    "relation": "uses"
+   },
+   "commonNote": "会话工具条按钮为 JURA-01 Button",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-07",
+   "key": "MessageBubble",
+   "name": "用户消息气泡",
+   "layer": "product",
+   "layerEvidence": "DS 无此件",
+   "size": [
+    200,
+    44
+   ],
+   "html": "MessageBubble.html",
+   "anatomy": [
+    "右对齐渐变气泡 + 下方右对齐时间戳"
+   ],
+   "props": [
+    "text",
+    "time"
+   ],
+   "states": [
+    "单行",
+    "多行"
+   ],
+   "tokens": [
+    "--brand-gradient",
+    "--r-pill",
+    "--fs-sub",
+    "--text-3"
+   ],
+   "evidence": [
+    {
+     "route": "/chat",
+     "node": "1329:048887",
+     "box": "1472,104,200,44"
+    }
+   ],
+   "status": "extracted",
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-08",
+   "key": "AnswerCard",
+   "name": "分析与推理过程卡",
+   "layer": "product",
+   "layerEvidence": "DS 无此件；AI Assistant/Answer 342×574 是另一套（窄栏助手），非本卡",
+   "size": [
+    1158,
+    506
+   ],
+   "html": "AnswerCard.html",
+   "anatomy": [
+    "卡头（sparkle + 标题）",
+    "内框（bullet 列表 + 段落）",
+    "框外说明",
+    "操作行（✏ 生成本周生产运行简报 ›）",
+    "卡脚 4 个 14px 图标"
+   ],
+   "props": [
+    "head",
+    "items[]",
+    "para",
+    "note",
+    "action",
+    "footIcons"
+   ],
+   "states": [
+    "默认",
+    "操作行 hover"
+   ],
+   "tokens": [
+    "--surface",
+    "--line",
+    "--r-card",
+    "--fs-tiny",
+    "--text-2",
+    "--color-surface-table-header"
+   ],
+   "evidence": [
+    {
+     "route": "/chat",
+     "node": "1329:048887",
+     "box": "513,189,1158,506"
+    }
+   ],
+   "status": "extracted",
+   "gaps": [
+    "列表宽度被设计稿收在 286px（--answer-list-w）",
+    "设计稿含 %~43.8% 重复与空 bullet，按原样保留"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-09",
+   "key": "StatusBar",
+   "name": "证据链与运行状态栏",
+   "layer": "product",
+   "layerEvidence": "DS 有 Evidence Chain and Runtime Status 1055×352（展开态抽屉），56 高的收起条为本产品件",
+   "size": [
+    1656,
+    56
+   ],
+   "html": "StatusBar.html",
+   "anatomy": [
+    "可追溯徽标 64×24（紫）",
+    "标题",
+    "竖分隔线 + 最近事件",
+    "右侧：资源核验 / 运行正常 / 面板图标"
+   ],
+   "props": [
+    "traceable",
+    "title",
+    "event",
+    "verified",
+    "ok"
+   ],
+   "states": [
+    "正常",
+    "告警"
+   ],
+   "tokens": [
+    "--color-surface-page",
+    "--line",
+    "--text-2",
+    "--text-3",
+    "--color-status-success-foreground"
+   ],
+   "evidence": [
+    {
+     "route": "/chat",
+     "node": "1329:048887",
+     "box": "264,960,1656,56"
+    }
+   ],
+   "status": "extracted",
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-10",
+   "key": "ContextMenu",
+   "name": "会话操作菜单",
+   "layer": "product",
+   "layerEvidence": "DS Dropdown Panel 是 106×136 无 props；本件 178×176、4×44 行，含危险项",
+   "size": [
+    178,
+    176
+   ],
+   "html": "ContextMenu.html",
+   "anatomy": [
+    "4 个 44 高条目：图标 16 + 文字 14",
+    "危险项橙色"
+   ],
+   "props": [
+    "items[{label,icon,danger}]"
+   ],
+   "states": [
+    "关闭",
+    "展开",
+    "item hover"
+   ],
+   "tokens": [
+    "--surface",
+    "--r-card",
+    "--shadow-pop",
+    "--fs-sub",
+    "--color-status-warning-foreground"
+   ],
+   "evidence": [
+    {
+     "route": "/chat/menu",
+     "node": "1329:048888",
+     "box": "1685,64,178,176"
+    }
+   ],
+   "status": "extracted",
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-11",
+   "key": "Toast",
+   "name": "轻提示",
+   "layer": "product",
+   "layerEvidence": "DS 无此件",
+   "size": "自适应",
+   "html": null,
+   "anatomy": [
+    "底部居中、深色底、白字、圆角 6"
+   ],
+   "props": [
+    "text",
+    "type"
+   ],
+   "states": [
+    "info",
+    "warn"
+   ],
+   "tokens": [
+    "--color-text-primary"
+   ],
+   "evidence": "片段 assets/components/Toast.html；容器 .ws-toast-wrap#toast 在外壳；样式 assets/styles/product/ui.css 的 .ws-toast / __dot / __undo；调用 WS.ui.toast(msg[,type,action])。",
+   "status": "pending-review",
+   "gaps": [
+    "目前仅 app.js 内联实现，未拆 HTML 片段"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product",
+   "impl": {
+    "by": [
+     "assets/scripts/app.js"
+    ]
+   },
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/Toast.html"
+  },
+  {
+   "id": "WS-12",
+   "key": "HeroBlock",
+   "name": "首页 Hero（吉祥物+主标题+副标题）",
+   "layer": "product",
+   "layerEvidence": "DS 库无此件；由 mascot 图 + Display/H1 标题 + Body LG 副标题组成",
+   "size": [
+    1158,
+    210
+   ],
+   "html": "HeroBlock.html",
+   "anatomy": [
+    "mascot 98×126 居中（translateX -9px 校正素材留白）",
+    "h1 32/600/40：您好，我是 + 渐变 em 智能助手",
+    "p 16/22 两行，居中"
+   ],
+   "props": {
+    "title": "您好，我是{智能助手}",
+    "sub": "两行文案"
+   },
+   "states": [
+    "default"
+   ],
+   "tokens": [
+    "--type-display-h1-*",
+    "--type-product-body-lg-*",
+    "--brand-gradient"
+   ],
+   "evidence": [
+    {
+     "route": "/home",
+     "node": "1329:024829",
+     "box": "513,39,1158,210"
+    }
+   ],
+   "status": "verified",
+   "gaps": [],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-13",
+   "key": "CapabilitySection",
+   "name": "通用智能体能力区",
+   "layer": "product",
+   "layerEvidence": "DS 无对应容器；卡片由 CapabilityCard 多次实例 + 区块标题组成",
+   "size": [
+    1160,
+    279
+   ],
+   "html": "CapabilitySection.html",
+   "anatomy": [
+    "区块标题（sparkle 图标 + 16/500）",
+    "4 列网格 gap 25，卡片 271×261"
+   ],
+   "props": {
+    "heading": "通用智能体能力",
+    "items": "CapabilityCard[]"
+   },
+   "states": [
+    "default"
+   ],
+   "tokens": [
+    "--type-product-card-title-*"
+   ],
+   "evidence": [
+    {
+     "route": "/home",
+     "node": "1329:024829",
+     "box": "512,489,1160,279"
+    }
+   ],
+   "status": "verified",
+   "gaps": [],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "WS-14",
+   "key": "WorkspaceCard",
+   "name": "工作空间卡片",
+   "layer": "product",
+   "layerEvidence": "DS 库无此卡片件；MasterGo Card 组件集 178:23285 的「Workspace Card / 我的工作」变体 332:08130，属产品层",
+   "size": [
+    544,
+    164
+   ],
+   "html": null,
+   "mgSource": {
+    "componentSet": "178:23285",
+    "variant": "332:08130",
+    "page": "Workspace Card",
+    "type": "我的工作",
+    "statue": "default"
+   },
+   "anatomy": [
+    "Card Body padding 16/16/8/16 gap 12",
+    "图标盒 64×64 底 #EAF3FF 圆角 12 + WorkspaceTypeIcon 64",
+    "Workspace Title 18/700 lh26 + 右侧 16 图标",
+    "Workspace Description 14 lh22 #86909C",
+    "标签行 padding 4 0 gap 12：Tag(Status=Default, Icon) + 3×3 圆点 + Tag + Tag(+N)",
+    "Card Footer 52 高、上边框 1px #EBEEF2：头像 24 圆 + 姓名 14 + 3×3 点 + 日期 14 + 三点操作 15×3"
+   ],
+   "props": {
+    "icon": "64px 图（WorkspaceTypeIcon）",
+    "title": "string",
+    "desc": "string",
+    "tags": "string[]（首项为类型标签）",
+    "owner": "string",
+    "date": "string"
+   },
+   "states": [
+    "default",
+    "hover(按 R12 补：描边转 Border/Selected + Shadow/Card)",
+    "focus-visible"
+   ],
+   "tokens": [
+    "--color-surface-card",
+    "--color-border-default",
+    "--radius-card",
+    "--brand-weak",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-text-tertiary",
+    "--color-border-subtle",
+    "--brand",
+    "--type-font-size-lg"
+   ],
+   "evidence": [
+    {
+     "route": "/work",
+     "node": "178:23285/332:08130",
+     "box": "544,118,544,164"
+    }
+   ],
+   "status": "verified",
+   "gaps": [
+    "首标签的 Icon=true 内嵌小图标未实现（组件 props 中 Icon 位）",
+    "标签之间的分隔点：组件只在类型标签与对象标签之间放一个点，当前实现两两之间都放"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无同类控件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/WorkspaceCard.html"
+  },
+  {
+   "id": "WS-22",
+   "key": "AgentRunPage",
+   "name": "智能体运行页（五区外壳）",
+   "layer": "product",
+   "layerEvidence": [
+    "D",
+    "S",
+    " ",
+    "库",
+    "无",
+    "「",
+    "运",
+    "行",
+    "页",
+    "」",
+    "这",
+    "种",
+    "整",
+    "页",
+    "容",
+    "器",
+    "；",
+    "五",
+    "区",
+    "（",
+    "A",
+    " ",
+    "任",
+    "务",
+    "与",
+    "范",
+    "围",
+    " ",
+    "/",
+    " ",
+    "B",
+    " ",
+    "清",
+    "单",
+    "与",
+    "分",
+    "流",
+    " ",
+    "/",
+    " ",
+    "C",
+    " ",
+    "单",
+    "井",
+    "结",
+    "论",
+    " ",
+    "/",
+    " ",
+    "D",
+    " ",
+    "证",
+    "据",
+    "区",
+    " ",
+    "/",
+    " ",
+    "E",
+    " ",
+    "动",
+    "作",
+    "与",
+    "留",
+    "痕",
+    "）",
+    "来",
+    "自",
+    " ",
+    "P",
+    "R",
+    "D",
+    " ",
+    "V",
+    "1",
+    ".",
+    "3",
+    " ",
+    "§",
+    "6",
+    ".",
+    "1",
+    "，",
+    "属",
+    "产",
+    "品",
+    "层"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "html": "../layouts/templates/agent-run-page.html",
+   "anatomy": [
+    "① 图标轨 72（data-zone=rail）：logo 48 + 4 导航项 48×48 + 头像 40",
+    "② 顶栏 64（data-zone=head）：返回 36 + 智能体图标 40 + 名称/范围提示 + 中心上下文条 40（内控件 32）+ 右侧人员/工作空间/面板三动作",
+    "③ 左资源面板 276（data-zone=res）：对象范围/数据资源/本地资源/输出成果 四组手风琴，默认只展开 data",
+    "④ 内容区（data-zone=content）：缺数警告带 + 结论卡（九字段）+ 凭什么表（可多张）+ 动作行；内容限宽 960 居中",
+    "⑤ 右清单 400（data-zone=side）：头 52 + 搜索 + 两个筛选 + 批量行 + 卡片列表 + 底栏；可收起",
+    "⑥ 证据链底条 36（data-zone=evi）：可追溯徽标 + 最近事件 + 核验数 + 状态；展开面板高度随内容（上限 300/42vh）",
+    "⑦ AI 助手悬浮球 48（right 24 / bottom 178，可拖拽，位置全局共享）"
+   ],
+   "props": {
+    "route": "string，写进 @page 注释与 data-page",
+    "prefix": "string，id 前缀（dg / jd / …），脚本据此取节点",
+    "agentName": "string，顶栏标题与上下文条场景名，必须同值",
+    "agentIcon": "图，优先取 assets/images/product/agents/ 下同名智能体图标",
+    "scopeHint": "string，范围/介质/时间窗等一行摘要",
+    "gapBanner": "缺数显式条，FR-022 要求写「不具备（缺 R-DATA-xx …）」",
+    "nineFields": "九字段：类型/结论/置信度/支持证据/反证/影响面/建议下一步/版本与人工状态（缺什么提到顶部警告带）",
+    "whyTable": "凭什么：逐类命中与阈值，可追加领域子表（如注水侧六类）",
+    "listItems": "问题清单卡片：去向标签 + 级别/类型徽标 + 井号 + 一句依据 + 停留/置信度"
+   },
+   "states": [
+    "default（面板全展开、清单常显）",
+    "res-closed（对象范围收起，把手贴图标轨）",
+    "list-closed（今日清单收起，画布左上出恢复钮）",
+    "evi-open（证据链面板展开，高度自适应）",
+    "gap（缺数：顶部警告带 + 证据区缺口标「不具备」）",
+    "editing（内容编辑态：C 区正文编辑器 + B 区文档大纲）"
+   ],
+   "tokens": [
+    "--zone-rail",
+    "--zone-head",
+    "--zone-panel",
+    "--zone-list",
+    "--zone-content",
+    "--zone-evi",
+    "--zone-evi-open",
+    "--color-surface-page",
+    "--line",
+    "--line-card",
+    "--radius-card",
+    "--brand",
+    "--color-status-warning-foreground"
+   ],
+   "evidence": [
+    {
+     "route": "/diagnose",
+     "node": "自绘（PRD V1.3 §6.1）",
+     "box": [
+      0,
+      0,
+      1920,
+      1080
+     ]
+    },
+    {
+     "route": "/judge",
+     "node": "自绘（测试版 PRD V1.3 §6.1）",
+     "box": [
+      0,
+      0,
+      1920,
+      1080
+     ]
+    }
+   ],
+   "gaps": [
+    "结论卡九字段中的「缺什么」按用户要求提到顶部警告带，与 PRD 字段顺序不完全一致（信息未丢）",
+    "业务动作（确认/改判/挂起/结案/留痕）仍是静态按钮，未接数据",
+    "页脚统计（已处理 N）为静态数字"
+   ],
+   "reuse": {
+    "css": "全部样式在 assets/styles/product/pages.css 的 .dg-* 段，新页面只需根节点带 ws-page--dg",
+    "js": "assets/scripts/interactions.js 的 bindWorkspacePage(page) 按 data-prefix 取节点，新页面不写 JS",
+    "data": "五区数据来自 assets/data/<agent>.js，页面内也可写静态文案"
+   },
+   "commonRef": {
+    "id": "Icon",
+    "relation": "uses"
+   },
+   "commonNote": "五区外壳内所有图标取自 DS Icon 图标族",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "product"
+  },
+  {
+   "id": "JURA-11",
+   "key": "Select",
+   "name": "下拉选择器",
+   "layer": "jura",
+   "size": [
+    188,
+    32
+   ],
+   "html": "../../components/Dropdown.html variant=context",
+   "anatomy": [
+    "触发器：label + chevron",
+    "两种尺寸：上下文条 32 / 表单 40",
+    "菜单由 ui.js 的 WS.ui.menu 渲染，同构复用"
+   ],
+   "props": [
+    "label",
+    "value",
+    "open",
+    "options"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "focus",
+    "open",
+    "disabled"
+   ],
+   "tokens": [
+    "--line",
+    "--radius-component",
+    "--fs-md",
+    "--text-2"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "1043:227950",
+     "box": "ctx 选择器"
+    },
+    {
+     "route": "/report/outline",
+     "node": "1135:165504",
+     "box": "—"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "菜单项样式沿用 WS.ui.menu，未单独抽视觉规格"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 库只有 Button/Tag/Icon，无下拉选择器；产品层自建，若 DS 后续提供则以 DS 为准并替换",
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-*（2026-11-30）；旧 rp-/ws- 类已删除"
+   ],
+   "neutral": true
+  },
+  {
+   "id": "JURA-12",
+   "key": "Badge",
+   "name": "徽标、计数与 chip",
+   "layer": "jura",
+   "size": [
+    67,
+    24
+   ],
+   "html": null,
+   "anatomy": [
+    "对象类型徽标（品牌色实心）",
+    "组头计数（灰底圆角）",
+    "描边 chip（可选中）",
+    "状态角标（四色）"
+   ],
+   "props": [
+    "kind",
+    "text",
+    "tone"
+   ],
+   "states": [
+    "default",
+    "selected",
+    "warning",
+    "success",
+    "info",
+    "danger",
+    "pending"
+   ],
+   "tokens": [
+    "--brand-weak",
+    "--brand",
+    "--chip-neutral",
+    "--fs-2xs"
+   ],
+   "evidence": [
+    {
+     "route": "/work",
+     "node": "1043:220120",
+     "box": "卡片标签"
+    },
+    {
+     "route": "/diagnose",
+     "node": "—",
+     "box": "清单状态角标"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "四色角标的语义映射还没统一成 token（warning/success/danger 散在页面里）",
+    "jura-tag 已移交 JURA-02，原 allowlist 映射同步修改"
+   ],
+   "commonReviewed": "extends-ds",
+   "commonRef": {
+    "id": "Tag",
+    "relation": "extends"
+   },
+   "commonNote": "实心徽标与计数属 JURA-02 Tag 的变体，应回填 DS；chip 与状态角标是产品层新增形态",
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-tag/badge/count/chip（2026-11-30）；产品侧的角标定位保留在 WS-15 清单项内"
+   ],
+   "neutral": true,
+   "toneMap": {
+    "default": ".jura-tag",
+    "pending": ".jura-tag--pending",
+    "success": ".jura-tag--success（--color-status-success-background/-foreground）",
+    "info": ".jura-tag--info（--color-status-info-background/-foreground）",
+    "warning": ".jura-tag--mid / --severe",
+    "danger": ".jura-tag--severe"
+   },
+   "note": "新增 success / info 两档用于「已提交 / 已通过」等结果标签（第二产品 daily-report 反向验证时补的）",
+   "supersededBy": "JURA-02",
+   "mergeNote": "2026-12-08 收敛：JURA-12 不再承担 Tag（标签）角色，jura-tag 归 JURA-02；本契约只保留 badge / count / chip / 状态角标",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/"
+  },
+  {
+   "id": "JURA-13",
+   "key": "Field",
+   "name": "表单控件组",
+   "layer": "jura",
+   "size": [
+    399,
+    40
+   ],
+   "html": "../../components/Field.html",
+   "anatomy": [
+    "输入框 40 高",
+    "文本域（自适应高度）",
+    "单选卡（两列）",
+    "上传拖拽区 96 高"
+   ],
+   "props": [
+    "label",
+    "required",
+    "value",
+    "counter",
+    "hint"
+   ],
+   "states": [
+    "default",
+    "focus",
+    "filled",
+    "error",
+    "disabled"
+   ],
+   "tokens": [
+    "--line",
+    "--radius-component",
+    "--surface-sub",
+    "--fs-md"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "1135:165509",
+     "box": "弹窗表单"
+    },
+    {
+     "route": "/report/outline",
+     "node": "1135:165504",
+     "box": "写作指令"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "错误态只做了「确定」禁用，没有字段级红框提示"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 无表单控件（Input/Textarea/Radio/Upload）；产品层自建，样式取自弹窗画板 1135:165509",
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-field/input/textarea/radio/drop（2026-11-30）"
+   ],
+   "neutral": true
+  },
+  {
+   "id": "JURA-14",
+   "key": "CollapseCard",
+   "name": "折叠卡",
+   "layer": "jura",
+   "size": [
+    850,
+    203
+   ],
+   "html": null,
+   "anatomy": [
+    "MBU 资料卡：头 44 + 键值表",
+    "资源组：头 48 + 组体",
+    "箭头旋转 180° 表示展开"
+   ],
+   "props": [
+    "title",
+    "meta",
+    "open",
+    "items"
+   ],
+   "states": [
+    "collapsed",
+    "expanded",
+    "hover"
+   ],
+   "tokens": [
+    "--surface-sub",
+    "--line-weak",
+    "--r-control"
+   ],
+   "evidence": [
+    {
+     "route": "/report/outline",
+     "node": "1135:165504",
+     "box": "MBU-01 卡"
+    },
+    {
+     "route": "/report",
+     "node": "1043:227950",
+     "box": "资源组"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "两处折叠行为不同（MBU 可多开、资源组单开），未抽成统一开关策略"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 无折叠卡；产品层自建，两处用法差异见 gaps",
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-collapse / jura-collapse__kv（2026-11-30）"
+   ],
+   "neutral": true,
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/"
+  },
+  {
+   "id": "JURA-15",
+   "key": "ListItem",
+   "name": "清单项卡",
+   "layer": "jura",
+   "size": "auto",
+   "html": "../../components/ListItem.html",
+   "anatomy": [
+    "状态角标（待确认 / 超期 / 已确认，绝对定位右上）",
+    "徽标行（级别 严重/中等 + 类型）",
+    "井名标题",
+    "一句依据",
+    "元信息（第 N 日 · 置信度）",
+    "勾选框（右侧）"
+   ],
+   "props": [
+    "well",
+    "state",
+    "stateLabel",
+    "level",
+    "levelLabel",
+    "type",
+    "title",
+    "desc",
+    "meta",
+    "checked",
+    "selClass",
+    "current"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "selected",
+    "picked",
+    "overdue",
+    "done"
+   ],
+   "tokens": [
+    "--line-card",
+    "--radius-card",
+    "--fs-md",
+    "--color-status-error",
+    "--color-status-warning"
+   ],
+   "evidence": [
+    {
+     "route": "/diagnose",
+     "node": "—",
+     "box": "今日清单"
+    },
+    {
+     "route": "/judge",
+     "node": "—",
+     "box": "今日清单"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [],
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 无清单项卡；产品层自建，取自 MG 校核页问题清单",
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "2026-11-30 中性化为 jura-item 系列；勾选框并进组件（jura-item__check）"
+   ],
+   "neutral": true,
+   "sizeHint": "宽吃满清单列，高随内容（约 96）"
+  },
+  {
+   "id": "JURA-05",
+   "key": "Trigger",
+   "name": "选择器触发器（公共）",
+   "layer": "jura",
+   "commonRef": {
+    "id": "Trigger",
+    "size": [
+     90,
+     40
+    ],
+    "props": [
+     "state",
+     "显示标题"
+    ]
+   },
+   "size": [
+    90,
+    40
+   ],
+   "html": "../../components/Dropdown.html variant=context",
+   "anatomy": [
+    "容器：40 高、padding 4 12、1px 描边、r6",
+    "Value / Placeholder 14/22",
+    "右侧 chevron 16"
+   ],
+   "props": [
+    "value",
+    "state",
+    "placeholder"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "focused",
+    "open",
+    "selected",
+    "error",
+    "disabled"
+   ],
+   "tokens": [
+    "--surface-input",
+    "--line",
+    "--radius-component",
+    "--fs-md",
+    "--text-1",
+    "--text-2"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "412:06647",
+     "box": "40px 高"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "只落了 Default 一个状态；Open/Selected/Error 待补"
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true
+  },
+  {
+   "id": "JURA-06",
+   "key": "FieldLabel",
+   "name": "字段标签（公共）",
+   "layer": "jura",
+   "size": [
+    218,
+    24
+   ],
+   "html": "../../components/Field.html",
+   "anatomy": [
+    "标题 16/500 + 右侧计数 12/Inter",
+    "高 24，两端对齐"
+   ],
+   "props": [
+    "label",
+    "counter"
+   ],
+   "states": [
+    "default",
+    "error",
+    "disabled"
+   ],
+   "tokens": [
+    "--text-1",
+    "--text-3",
+    "--fs-lg",
+    "--fs-2xs"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "412:11434",
+     "box": "218×24"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "错误态文案层（Error Text）未落"
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true
+  },
+  {
+   "id": "JURA-08",
+   "key": "Switch",
+   "name": "开关（公共）",
+   "layer": "jura",
+   "size": [
+    44,
+    22
+   ],
+   "html": null,
+   "anatomy": [
+    "轨道 44×22 + 18 圆钮",
+    "开/关文案 13/21",
+    "开=品牌色，关=--line-strong"
+   ],
+   "props": [
+    "checked",
+    "disabled",
+    "label"
+   ],
+   "states": [
+    "on",
+    "off",
+    "disabled"
+   ],
+   "tokens": [
+    "--brand",
+    "--line-strong",
+    "--r-full",
+    "--surface-input",
+    "--color-text-inverse"
+   ],
+   "evidence": "片段 assets/components/Switch.html；样式 .jura-switch 已在 assets/styles/jura.components.css；行为在 assets/scripts/ui.js 的 initSwitch()（点击切 aria-checked 与 --off）。待验收后改 accepted。",
+   "status": "pending-review",
+   "gaps": [
+    "尺寸只落了 44×22；文案「开/关」在真实产品里未使用"
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true,
+   "impl": {
+    "by": [
+     "assets/components/styles/jura.components.css"
+    ]
+   },
+   "devApi": {
+    "hooks": [
+     ".jura-switch",
+     ".jura-switch--off",
+     "aria-checked"
+    ],
+    "behavior": "initSwitch()"
+   },
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/Switch.html"
+  },
+  {
+   "id": "JURA-09",
+   "key": "Atoms",
+   "name": "原子控件（Checkbox/Radio/Badge/Tab/Option）",
+   "layer": "jura",
+   "size": [
+    16,
+    16
+   ],
+   "html": null,
+   "anatomy": [
+    "Checkbox 16 选中=品牌色",
+    "Radio Dot 8",
+    "Badge Dot 6",
+    "Tab Text 56×22",
+    "Option 104×32 选中 #EAF3FF"
+   ],
+   "props": [
+    "checked",
+    "active",
+    "selected"
+   ],
+   "states": [
+    "default",
+    "checked",
+    "selected",
+    "active"
+   ],
+   "tokens": [
+    "--brand",
+    "--line-strong",
+    "--r-xs",
+    "--brand-weak",
+    "--color-status-success-foreground"
+   ],
+   "evidence": "原子控件分散在 Field.html（radio/checkbox）、Tag.html（badge）、Tabs.html（tab）三个片段里，暂无单一 atoms 片段。",
+   "status": "design-reference",
+   "gaps": [
+    "五个原子合成一条契约；若后续各自扩展需拆分"
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true,
+   "impl": {
+    "by": [
+     "assets/components/Field.html",
+     "assets/components/Tag.html",
+     "assets/components/Tabs.html"
+    ]
+   }
+  },
+  {
+   "id": "JURA-10",
+   "key": "Modal",
+   "name": "对话框（模态）",
+   "layer": "jura",
+   "size": [
+    600,
+    null
+   ],
+   "html": "../../components/Dialog.html",
+   "anatomy": [
+    "遮罩 .jura-modal__scrim：z-index 0，点击关闭（可关）",
+    "容器 .jura-modal__box：宽 480 / 600 / 800（--sm/--md/--lg），最大高 min(80vh,720px)，圆角 --radius-modal（16），阴影 --shadow-modal",
+    "头 .jura-modal__head 88 高：标题 18/700 + 说明 12 + 关闭键 32",
+    "内容 <!-- @slot body -->：默认 24 内边距，可滚",
+    "脚 .jura-modal__foot 72 高：左说明 + 右操作（取消 Ghost / 确定 Primary）"
+   ],
+   "props": [
+    "title",
+    "description",
+    "size"
+   ],
+   "states": [
+    {
+     "name": "关闭",
+     "note": "hidden + 无 .is-open；DOM 常驻以便动画"
+    },
+    {
+     "name": "打开",
+     "note": ".is-open + hidden=false；html.jura-dialog-open 锁背景滚动；__box 获得焦点（无焦点环）"
+    },
+    {
+     "name": "按 Esc / 点遮罩 / 点关闭键",
+     "note": "关闭并把焦点还给触发元素"
+    },
+    {
+     "name": "Tab",
+     "note": "焦点在框内循环，Shift+Tab 反向"
+    }
+   ],
+   "tokens": [
+    "--scrim",
+    "--shadow-modal",
+    "--radius-modal",
+    "--color-surface-card",
+    "--color-text-primary",
+    "--color-text-tertiary",
+    "--color-border-subtle",
+    "--spacing-padding-section",
+    "--radius-component"
+   ],
+   "evidence": "三处同构弹窗抽壳，行为统一由 scripts/ui.js 的 initDialogs 提供",
+   "status": "adopted-in-page",
+   "gaps": [
+    "只落 Small 一档；Large/全屏版未落"
+   ],
+   "placement": "ds",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "released": true,
+   "releasedIn": "Jura Design System V2.0",
+   "tier": "base",
+   "neutral": true,
+   "layerEvidence": "从 05-report 手写的 .rp-modal（MG Overlay 1135:165509）抽出；同一结构另有删除确认、上传模板两处，此前每页各写一份",
+   "slots": [
+    "body",
+    "foot"
+   ],
+   "zIndex": 100,
+   "usage": "<!-- @include ../../components/Dialog.html id=xxx size=lg title=\"…\" desc=\"…\" --> + @fill body / @fill foot；打开用 data-dialog-open=\"xxx\" 或 JURA_DIALOG.open('xxx')，关闭用 data-dialog-close / Esc / 点遮罩",
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "open",
+     "size(sm|md|lg)",
+     "title",
+     "desc"
+    ],
+    "events": [
+     "open",
+     "close",
+     "confirm",
+     "cancel"
+    ],
+    "slots": [
+     "body",
+     "foot"
+    ],
+    "hooks": [
+     "jura-modal__scrim",
+     "jura-modal__head",
+     "jura-modal__foot",
+     "data-dialog-close"
+    ]
+   },
+   "tierReady": true
+  },
+  {
+   "id": "JURA-16",
+   "key": "SearchBox",
+   "name": "检索框",
+   "layer": "jura",
+   "size": [
+    276,
+    32
+   ],
+   "html": [
+    "../../components/SearchBox.html",
+    "../../components/SearchBox.html variant=toolbar"
+   ],
+   "anatomy": [
+    "variant=panel：32 高、面板内检索",
+    "variant=toolbar：46 高、页面工具条检索",
+    "两者都是 图标 + 输入，无按钮"
+   ],
+   "props": [
+    "placeholder",
+    "value"
+   ],
+   "states": [
+    "default",
+    "focused",
+    "filled",
+    "disabled"
+   ],
+   "tokens": [
+    "--line",
+    "--surface-input",
+    "--text-3",
+    "--text-1",
+    "--fs-cap"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "1043:227950",
+     "box": "232×32"
+    },
+    {
+     "route": "/diagnose",
+     "node": "1043:227950",
+     "box": "244×32"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonRef": "JURA-01 Input（形状）",
+   "commonReviewed": "uses",
+   "commonNote": "DS 有 Input，但没有「前置图标 + 圆角 6 的检索框」组合，先按产品件登记",
+   "gaps": [
+    "清空按钮未落"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "sizeHint": "panel 32 高 / toolbar 360×46；宽由容器决定",
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-*（2026-11-30）；旧 rp-/ws- 类已删除"
+   ],
+   "neutral": true
+  },
+  {
+   "id": "JURA-17",
+   "key": "DataTable",
+   "name": "结果表",
+   "layer": "jura",
+   "size": [
+    900,
+    148
+   ],
+   "html": null,
+   "anatomy": [
+    "表头 36 浅底 --surface-sub",
+    "行高 36、行间 1px --line-weak",
+    "末行无下边线"
+   ],
+   "props": [
+    "columns",
+    "rows",
+    "highlight"
+   ],
+   "states": [
+    "default",
+    "empty"
+   ],
+   "tokens": [
+    "--surface-sub",
+    "--line-weak",
+    "--fs-cap",
+    "--color-status-success-foreground"
+   ],
+   "evidence": [
+    {
+     "route": "/diagnose",
+     "node": "ai-generated",
+     "box": "900×148"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 无表格组件",
+   "gaps": [
+    "排序/列宽拖拽未做"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-table（2026-11-30）"
+   ],
+   "neutral": true,
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/DataTable.html"
+  },
+  {
+   "id": "JURA-18",
+   "key": "ModeCard",
+   "name": "单选能力卡",
+   "layer": "jura",
+   "size": [
+    273,
+    76
+   ],
+   "html": "../../components/ModeCard.html",
+   "anatomy": [
+    "卡片 padding 16、r10、1px 描边",
+    "图标框 36×36 r8",
+    "标题 14/600 + 说明 13/18",
+    "右上 20 圆形对勾"
+   ],
+   "props": [
+    "checked",
+    "title",
+    "desc",
+    "icon"
+   ],
+   "states": [
+    "default",
+    "selected",
+    "disabled"
+   ],
+   "tokens": [
+    "--line",
+    "--radius-card",
+    "--brand",
+    "--brand-weak",
+    "--fs-sub",
+    "--fs-cap"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "1135:165509",
+     "box": "273×76"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "gaps": [
+    "禁选态未落"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-modecard（2026-11-30）"
+   ],
+   "neutral": true
+  },
+  {
+   "id": "JURA-19",
+   "key": "Notice",
+   "name": "行内提示条",
+   "layer": "jura",
+   "size": "auto",
+   "html": "../../components/Notice.html",
+   "anatomy": [
+    "容器 .jura-notice：flex + gap12 + padding 12/16 + r10",
+    "左：18×18 图标位（--success 时 28×28 圆角块 + 绿底）",
+    "中：标题 14/600 + 说明 13，gap 4",
+    "右：操作位（--warning 用描边小按钮；--success 用 jura-btn--dark--32）",
+    "--warning：橙底 + 左侧 3px 橙条；--success：白卡 + 1px 弱描边 + 右上关闭 ×"
+   ],
+   "props": [
+    "id",
+    "title",
+    "desc",
+    "action",
+    "variant(success|warning)"
+   ],
+   "states": [
+    "warning（缺数/风险）",
+    "success（任务完成）",
+    "dismissed"
+   ],
+   "tokens": [
+    "--color-status-warning-background",
+    "--color-status-warning",
+    "--color-status-warning-foreground",
+    "--color-status-success-background",
+    "--color-status-success-foreground",
+    "--color-surface-container",
+    "--line-weak",
+    "--radius-card",
+    "--radius-input",
+    "--text-1",
+    "--text-2",
+    "--text-3",
+    "--fs-sub",
+    "--fs-2xs",
+    "--fs-3xs"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "mg-flow-7",
+     "box": "1204×77"
+    },
+    {
+     "route": "/diagnose",
+     "node": "inline",
+     "box": "960×68"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "gaps": [
+    "缺 error 变体（等真实失败态设计）"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "sizeHint": "宽度随正文栏自适应；高度由内容决定（padding 16 + 28 图标块）",
+   "origin": "jura",
+   "tier": "business",
+   "tierReady": true,
+   "tierGaps": [
+    "容器外观（底色/描边/左边条）属于业务提示语义，保留在 jura-notice 而非拆到基件"
+   ],
+   "neutral": false,
+   "composedOf": [
+    "JURA-01 Button（操作按钮/关闭按钮）",
+    "Icon（jura-ico 掩膜图标）"
+   ],
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "id",
+     "variant",
+     "title",
+     "desc",
+     "action"
+    ],
+    "events": [
+     "action",
+     "close"
+    ],
+    "slots": [
+     "title（可带 <strong> 高亮）",
+     "desc",
+     "action 文案"
+    ],
+    "hooks": [
+     "data-rp=\"done-close\"",
+     "data-rp=\"exit-space\""
+    ]
+   }
+  },
+  {
+   "id": "JURA-20",
+   "key": "WsDetail",
+   "name": "工作空间详情面板",
+   "layer": "jura",
+   "size": "auto",
+   "html": "../../components/WsDetail.html",
+   "anatomy": [
+    "悬浮层（position:absolute; top:--zone-head; left:--zone-rail） + Floating 投影",
+    "四列字段栅格：空间成员（头像组）/ 负责人 / 我的权限（chips）/ 关联对象",
+    "第二行：创建时间 / 最近更新 / 标签（chips）",
+    "空间描述（上边 1px 分隔线）",
+    "底行：状态记忆提示 + 「收起详情」chevron-up"
+   ],
+   "props": [
+    "members",
+    "owner",
+    "permissions",
+    "object",
+    "created",
+    "updated",
+    "tags",
+    "desc",
+    "memoryHint"
+   ],
+   "states": [
+    "overlay-open",
+    "closed"
+   ],
+   "tokens": [
+    "--color-surface-container",
+    "--line-weak",
+    "--shadow-pop",
+    "--fs-cap",
+    "--fs-sub",
+    "--brand-weak",
+    "--chip-neutral",
+    "--spacing-gap-component",
+    "--spacing-gap-compact"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "mg-flow-9",
+     "box": "1848×236（悬浮，不占流）"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "gaps": [
+    "字段按产品定义，未做通用 schema",
+    "成员头像为占位字，不接真实头像"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "sizeHint": "宽度随视口自适应（全宽减两侧）；高度由字段行数与描述行数决定",
+   "origin": "jura",
+   "tier": "business",
+   "tierReady": true,
+   "tierGaps": [
+    "四列栅格与悬浮投影是业务布局，保留 jura-wsdetail__* 布局类"
+   ],
+   "neutral": false,
+   "composedOf": [
+    "JURA-02 Tag（标签）",
+    "JURA-12 Chip（我的权限）",
+    "JURA-23 Avatar（成员 / 负责人头像）",
+    "JURA-06 Icon（关联对象图标）"
+   ],
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "id",
+     "fields",
+     "tags",
+     "members",
+     "perms"
+    ],
+    "events": [
+     "close",
+     "toggle"
+    ],
+    "slots": [
+     "成员组（头像）",
+     "权限 chips（JURA-18）",
+     "标签（JURA-12）",
+     "描述"
+    ],
+    "hooks": [
+     "data-rp=\"wsdetail-close\""
+    ]
+   }
+  },
+  {
+   "id": "JURA-21",
+   "key": "Pagination",
+   "name": "分页",
+   "layer": "jura",
+   "size": [
+    220,
+    40
+   ],
+   "html": "../../components/Pagination.html",
+   "anatomy": [
+    "容器 padding 16 0，居中",
+    "按钮 40×40、r8、1px 透明描边",
+    "当前页 --brand 描边 + 文字"
+   ],
+   "props": [
+    "page",
+    "pageCount",
+    "totalHint"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled",
+    "hidden"
+   ],
+   "tokens": [
+    "--surface",
+    "--r-pager",
+    "--line-control",
+    "--brand",
+    "--navy-strong",
+    "--navy-caret",
+    "--fs-sub"
+   ],
+   "evidence": [
+    {
+     "route": "/work",
+     "node": "1043:220120",
+     "box": "220×72"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 无分页组件；参考 Ant Design 5 的三件套语义，尺寸按 40 档",
+   "reference": {
+    "source": "Ant Design 5 Pagination",
+    "kept": [
+     "上一页/页码/下一页",
+     "当前页高亮"
+    ],
+    "changed": [
+     "去掉每页条数与跳页",
+     "圆角 6→8"
+    ],
+    "notCopied": [
+     "分页器 CSS"
+    ]
+   },
+   "gaps": [
+    "总条数文案未落"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-*（2026-11-30）；旧 rp-/ws- 类已删除"
+   ],
+   "neutral": true
+  },
+  {
+   "id": "JURA-22",
+   "key": "Tabs",
+   "name": "页签",
+   "layer": "jura",
+   "size": [
+    240,
+    56
+   ],
+   "html": "../../components/Tabs.html",
+   "anatomy": [
+    "行 56 高，项间距 24",
+    "无底边框，选中项下划线 3",
+    "文字 16/22"
+   ],
+   "props": [
+    "items",
+    "active",
+    "onChange"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible"
+   ],
+   "tokens": [
+    "--fs-lg",
+    "--text-2",
+    "--text-1",
+    "--brand"
+   ],
+   "evidence": [
+    {
+     "route": "/work",
+     "node": "1043:220120",
+     "box": "237×56"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "uses",
+   "commonNote": "JURA-09 Atoms 有 Tab Text 56×22，但无 tablist 容器与下划线规则",
+   "reference": {
+    "source": "Ant Design 5 Tabs（line）",
+    "kept": [
+     "role=tablist + aria-selected",
+     "下划线指示器"
+    ],
+    "changed": [
+     "去掉可关闭/可滚动",
+     "下划线 2→3"
+    ],
+    "notCopied": [
+     "Tabs CSS"
+    ]
+   },
+   "gaps": [
+    "键盘左右方向键未接"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-*（2026-11-30）；旧 rp-/ws- 类已删除"
+   ],
+   "neutral": true
+  },
+  {
+   "id": "JURA-23",
+   "key": "Avatar",
+   "name": "头像与头像组",
+   "layer": "jura",
+   "size": [
+    22,
+    22
+   ],
+   "html": null,
+   "anatomy": [
+    "圆 22，字 13",
+    "头像组 gap 4，最多 3 + +N",
+    "品牌头像 --brand 底白字"
+   ],
+   "props": [
+    "letter",
+    "src",
+    "size",
+    "group"
+   ],
+   "states": [
+    "default",
+    "brand",
+    "more"
+   ],
+   "tokens": [
+    "--r-full",
+    "--color-surface-selected",
+    "--brand",
+    "--color-surface-hover",
+    "--color-text-inverse",
+    "--fs-cap"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "03-01-09",
+     "box": "22×22"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 无 Avatar；参考 Material 3 的字母头像与叠加组，仅保留两态",
+   "reference": {
+    "source": "Material Design 3 Avatar",
+    "kept": [
+     "字母头像",
+     "叠加组 +N"
+    ],
+    "changed": [
+     "尺寸 40→22",
+     "无状态点"
+    ],
+    "notCopied": [
+     "阴影/描边"
+    ]
+   },
+   "gaps": [
+    "图片头像与裁切未做"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-avatar（2026-11-30）"
+   ],
+   "neutral": true,
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/Avatar.html"
+  },
+  {
+   "id": "JURA-24",
+   "key": "EmptyState",
+   "name": "空状态",
+   "layer": "jura",
+   "size": "auto",
+   "sizeHint": "插画 430×540 + 信息区，随容器自适应",
+   "html": null,
+   "anatomy": [
+    "左插画、右信息区",
+    "徽标 + 标题 32/600 + 说明 14/22",
+    "信息区 top 70"
+   ],
+   "props": [
+    "art",
+    "badge",
+    "title",
+    "desc",
+    "actions"
+   ],
+   "states": [
+    "default",
+    "compact"
+   ],
+   "tokens": [
+    "--fs-page-xl",
+    "--text-1",
+    "--text-3",
+    "--fs-body",
+    "--r-xs"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "1043:227950",
+     "box": "1080×540"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "commonNote": "DS 无空状态；参考 Ant Design 5 Empty 的「插画+标题+说明+行动」语义",
+   "reference": {
+    "source": "Ant Design 5 Empty",
+    "kept": [
+     "插画 + 标题 + 说明 + 主行动四段"
+    ],
+    "changed": [
+     "横向双栏布局",
+     "无边框卡片"
+    ],
+    "notCopied": [
+     "Empty CSS"
+    ]
+   },
+   "gaps": [
+    "compact 态未实现"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-empty（2026-11-30）"
+   ],
+   "neutral": true,
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/EmptyState.html"
+  },
+  {
+   "id": "JURA-25",
+   "key": "SelectButton",
+   "name": "工具条下拉按钮",
+   "layer": "jura",
+   "size": "auto",
+   "sizeHint": "宽随内容，32 高（画板 32；实现用 height:32 固定，宽自适应）",
+   "html": "../../components/Dropdown.html",
+   "anatomy": [
+    "按钮外壳（1px 描边 + 6 圆角）",
+    "label 13/500",
+    "chevron-down 12"
+   ],
+   "props": [
+    "id",
+    "label",
+    "aria"
+   ],
+   "states": [
+    "default",
+    "hover",
+    "open",
+    "disabled"
+   ],
+   "tokens": [
+    "--line",
+    "--radius-component",
+    "--fs-2xs",
+    "--text-2",
+    "--surface-input"
+   ],
+   "evidence": [
+    {
+     "route": "/work",
+     "node": "1043:220120",
+     "box": "104×32"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonRef": "uses Trigger",
+   "commonNote": "JURA-05 Trigger 的按钮化外壳；菜单由 WS.ui.menu 复用 DS Dropdown Panel",
+   "gaps": [
+    "open 态按钮描边未与菜单联动"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "base",
+   "tierGaps": [
+    "HTML 与 CSS 已中性化为 jura-selectbtn（2026-11-30）"
+   ],
+   "neutral": true
+  },
+  {
+   "id": "JURA-26",
+   "key": "Tooltip",
+   "name": "悬停提示",
+   "layer": "jura",
+   "tier": "base",
+   "neutral": true,
+   "size": "auto",
+   "html": null,
+   "anatomy": [
+    "浮层 .jura-tip：fixed + max-width 240 + padding 4/12 + r6 + 深色底白字 + shadow-pop",
+    "触发方式：任意元素加 data-tip=\"文案\"，无需包一层容器",
+    "定位：scripts/ui.js 计算 rect，默认在触发元素上方 8px，空间不足翻到下方，左右夹取 8px 边距"
+   ],
+   "props": [
+    "data-tip（文案）",
+    "aria-label（无可见文本时必填）"
+   ],
+   "states": [
+    "hidden",
+    "top",
+    "bottom"
+   ],
+   "tokens": [
+    "--text-1",
+    "--color-text-inverse",
+    "--radius-component",
+    "--fs-3xs",
+    "--spacing-gap-field",
+    "--spacing-padding-compact",
+    "--shadow-pop"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "inline",
+     "box": "示例：左侧 rail / 头部图标按钮"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "gaps": [
+    "多行超长文案的换行策略未定（当前 word-break: break-word）",
+    "无箭头指示器"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "sizeHint": "宽度由文案决定（上限 240），高度单行 24 / 最多 3 行",
+   "origin": "jura",
+   "tierReady": true,
+   "composedOf": [
+    "无（纯浮层 + 全局行为，不依赖其它组件）"
+   ],
+   "reference": {
+    "source": "Ant Design 5 Tooltip",
+    "kept": "hover 延迟、Esc 关闭、aria-describedby 关联",
+    "changed": "无箭头、单行深色底、320ms 延迟",
+    "notCopied": "placement 12 向、arrow 组件、maxWidth 配置项"
+   },
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/Tooltip.html"
+  },
+  {
+   "id": "JURA-27",
+   "key": "ConclusionCard",
+   "name": "单井结论卡",
+   "layer": "jura",
+   "size": "auto",
+   "html": "../../components/ConclusionCard.html",
+   "anatomy": [
+    "卡容器 .jura-card：白底 + 1px --line + r10 + --shadow-card",
+    "头部：井名（18/600）+ 类型标签（jura-type + 图标）+ 等级 chip（jura-lvlchip）",
+    "头部右侧：置信度徽标（高/中/低三档配色）+ 快照号",
+    "八字段栅格：类型 / 结论（宽） / 置信度 / 支持证据 / 反证 / 影响面 / 建议下一步（宽） / 版本与人工状态（整行）",
+    "每个字段 = dt 标签（13 --text-3）+ dd 值（14 --text-1），支持行内强调与「查看」文字链",
+    "页面在卡内追加各自的「凭什么」表格段（内容不同不纳入组件）"
+   ],
+   "props": [
+    "well",
+    "typeName",
+    "typeIcon",
+    "level",
+    "conf",
+    "confTone",
+    "snap",
+    "fType",
+    "fConclusion",
+    "fConf",
+    "fEvidence",
+    "fCounter",
+    "fImpact",
+    "fNext",
+    "fVersion"
+   ],
+   "states": [
+    "default",
+    "conf-high",
+    "conf-mid",
+    "conf-low",
+    "state-pending",
+    "state-closed"
+   ],
+   "tokens": [
+    "--surface",
+    "--line",
+    "--radius-card",
+    "--shadow-card",
+    "--text-1",
+    "--text-2",
+    "--text-3",
+    "--fs-sub",
+    "--fs-cap",
+    "--fs-3xs",
+    "--line-weak",
+    "--spacing-padding-section",
+    "--spacing-padding-container",
+    "--spacing-gap-component"
+   ],
+   "evidence": [
+    {
+     "route": "/diagnose",
+     "node": "inline",
+     "box": "960×793"
+    },
+    {
+     "route": "/judge",
+     "node": "inline",
+     "box": "960×1097（含注水侧表）"
+    }
+   ],
+   "status": "adopted-in-page",
+   "commonReviewed": "no-common-match",
+   "gaps": [
+    "置信度只有三档配色，未做任意百分比",
+    "快照号只读文本，未接快照跳转"
+   ],
+   "placement": "common",
+   "placementConfirmed": true,
+   "sizeHint": "宽度随内容栏（960）自适应；高度由字段换行与页面追加的依据表决定",
+   "origin": "jura",
+   "tier": "business",
+   "tierReady": true,
+   "tierGaps": [
+    "八字段 schema 是钻井业务语义（单井八类判定），换行业需重定义字段"
+   ],
+   "neutral": false,
+   "composedOf": [
+    "JURA-02 Tag（类型标签）",
+    "JURA-12 Chip/徽标（jura-lvlchip 等级）",
+    "JURA-06 Icon（类型图标）"
+   ],
+   "reference": {
+    "source": "Ant Design 5 Descriptions",
+    "kept": "标签/值两列栅格、可跨列跨行",
+    "changed": "字段固定为单井判定八项；右侧追加置信度徽标与快照号",
+    "notCopied": "未使用 bordered 描述列表，改用无边框栅格 + 卡片容器"
+   },
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "conclusion",
+     "fields",
+     "conf",
+     "snap"
+    ],
+    "events": [
+     "open-evidence",
+     "open-why"
+    ],
+    "slots": [
+     "header 前（井名/类型/等级）",
+     "八字段内容",
+     "尾部（各页自己的依据表）"
+    ],
+    "hooks": []
+   }
+  },
+  {
+   "id": "JURA-28",
+   "key": "ResourceGroup",
+   "name": "资源面板分组",
+   "layer": "jura",
+   "size": "auto",
+   "html": "../../components/ResGroup.html",
+   "anatomy": [
+    "分组外壳 .jura-res__group：纵向 flex，分组之间 1px --line 分隔",
+    "头部 48 高：图标（20，--brand）+ 标题（14/500）+ 数量（jura-count）+ 右侧动作按钮组（rp-mini 24×24）",
+    "内容体 .jura-res__body：纵向 flex，gap 8；行由页面通过 slot 注入",
+    "变体 scope / data / local / output：data 组自动 flex-grow 撑满剩余高度",
+    "动作按钮组、标题、数量、内容体属性（hidden / id）都由调用方传参覆盖"
+   ],
+   "props": [
+    "variant",
+    "title",
+    "icon",
+    "count",
+    "acts",
+    "bodyAttrs"
+   ],
+   "states": [
+    "expanded",
+    "collapsed"
+   ],
+   "tokens": [
+    "--line",
+    "--brand",
+    "--fs-body",
+    "--spacing-gap-field",
+    "--spacing-gap-component",
+    "--radius-input"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "inline",
+     "box": "对象范围 / 数据资源 / 本地资源 / 输出成果"
+    },
+    {
+     "route": "/diagnose",
+     "node": "inline",
+     "box": "四组"
+    },
+    {
+     "route": "/judge",
+     "node": "inline",
+     "box": "四组"
+    },
+    {
+     "route": "/report/outline",
+     "node": "inline",
+     "box": "四组"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "只提供外壳与分组头；行（rp-row / rp-tree）仍由页面维护"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "设计系统无资源面板分组；四页同构、差异只在数据与动作按钮，按 R24 抽为 Jura 业务组件",
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "business",
+   "tierReady": true,
+   "composedOf": [
+    "图标 jura-ico--mask",
+    "jura-count（数量）",
+    "rp-mini（动作按钮，产品层紧凑按钮）"
+   ],
+   "tierGaps": [
+    "动作按钮组传入的是页面已有的 rp-mini 按钮，待抽为基按钮尺寸档 --24 后替换"
+   ],
+   "neutral": true,
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "variant",
+     "title",
+     "count",
+     "acts",
+     "expanded"
+    ],
+    "events": [
+     "toggle",
+     "collapse",
+     "check"
+    ],
+    "slots": [
+     "default（组内行/树，可再嵌 JURA-16）"
+    ],
+    "hooks": [
+     "data-group=\"scope\"",
+     "data-group=\"data\"",
+     "data-group=\"local\"",
+     "data-group=\"output\""
+    ]
+   }
+  },
+  {
+   "id": "JURA-29",
+   "key": "EvidencePanel",
+   "name": "证据链面板",
+   "layer": "jura",
+   "size": "auto",
+   "html": "../../components/EvidencePanel.html",
+   "anatomy": [
+    "面板 .jura-evi__panel：贴在证据条上方（定位留在产品层），上边框 + 向上投影",
+    "页签条 36 高：三视图（数据来源 / 输出文件 / 运行日志）+ 右侧计数说明",
+    "选中页签 --brand 文字 + 2px 下划线",
+    "内容体 .jura-evi__body：由 renderEvidence() 填表格；表格样式属组件（.jura-evi__table）"
+   ],
+   "props": [
+    "id",
+    "bodyId",
+    "noteId",
+    "note",
+    "label1",
+    "label2",
+    "label3",
+    "aria"
+   ],
+   "states": [
+    "hidden",
+    "open",
+    "tab-sources",
+    "tab-outputs",
+    "tab-logs"
+   ],
+   "tokens": [
+    "--line-weak",
+    "--surface-input",
+    "--brand",
+    "--fs-sub",
+    "--fs-cap",
+    "--fs-3xs",
+    "--spacing-padding-section",
+    "--spacing-padding-component",
+    "--radius-component"
+   ],
+   "evidence": [
+    {
+     "route": "/report",
+     "node": "inline",
+     "box": "1848×215"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "页签只有三视图，暂无「图表来源」视图"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "设计系统无证据链面板；报告页自建，按 R24 抽为 Jura 业务组件，id 默认沿用 rp-evi-* 以免动 JS",
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "tier": "business",
+   "tierReady": true,
+   "composedOf": [
+    "jura-evi__tab（页签，同 JURA-22 Tabs 的视觉语言）",
+    "jura-evi__table（表格）"
+   ],
+   "tierGaps": [
+    "页签与 JURA-22 Tabs 尚未合并为一套实现"
+   ],
+   "neutral": true,
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "tabs",
+     "activeTab",
+     "note",
+     "columns",
+     "rows"
+    ],
+    "events": [
+     "tab-change",
+     "open-source"
+    ],
+    "slots": [
+     "default（由 renderEvidence 注入表格）"
+    ],
+    "hooks": [
+     "data-evi-tab=\"sources\"",
+     "data-evi-tab=\"outputs\"",
+     "data-evi-tab=\"logs\""
+    ]
+   }
+  },
+  {
+   "id": "JURA-30",
+   "key": "Worklist",
+   "name": "今日清单面板",
+   "layer": "jura",
+   "tier": "business",
+   "tierReady": true,
+   "neutral": true,
+   "size": "auto",
+   "sizeHint": "宽度 = --zone-list(400)，高吃满列表区；清单区滚动",
+   "html": "../../components/Worklist.html",
+   "anatomy": [
+    "头（标题 + 计数 + 已处理 + 全屏/收起）",
+    "检索框（复用 JURA-16 SearchBox）",
+    "两个筛选下拉（全部类型 / 按严重度）",
+    "批量操作行（已勾选 N 项 + 批量确认/忽略）",
+    "清单区（插槽，JURA-15 ListItem × N）",
+    "脚注（各状态计数）"
+   ],
+   "props": [
+    "id",
+    "title",
+    "count",
+    "done",
+    "placeholder",
+    "foot"
+   ],
+   "slots": [
+    "清单区（jura-items）"
+   ],
+   "states": [
+    "default",
+    "collapsed",
+    "filtered",
+    "empty"
+   ],
+   "tokens": [
+    "--zone-list",
+    "--line",
+    "--line-card",
+    "--surface-outline",
+    "--radius-input",
+    "--radius-component"
+   ],
+   "composedOf": [
+    "JURA-16 SearchBox",
+    "JURA-15 ListItem"
+   ],
+   "evidence": [
+    {
+     "route": "/diagnose",
+     "node": "—",
+     "box": "400×1016 今日清单（37 条）"
+    },
+    {
+     "route": "/judge",
+     "node": "—",
+     "box": "400×1016 今日清单（29 条）"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "全屏按钮只切页面全屏态，清单自身不放大"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "设计系统无「工作台清单面板」；结构（检索 + 筛选 + 批量 + 列表 + 脚注）对齐 Ant Design ProTable 工具栏习惯",
+   "reference": {
+    "source": "Ant Design 5",
+    "kept": [
+     "工具栏三段式：检索 / 筛选 / 批量",
+     "选中态与批量动作同区"
+    ],
+    "changed": [
+     "去掉表头排序图标与列设置",
+     "筛选收敛为两个下拉"
+    ],
+    "notCopied": [
+     "虚拟滚动",
+     "右侧抽屉详情"
+    ]
+   },
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "id",
+     "title",
+     "count",
+     "done",
+     "placeholder",
+     "foot",
+     "items",
+     "filters",
+     "selectedIds",
+     "loading"
+    ],
+    "events": [
+     "search",
+     "filter-change",
+     "select",
+     "select-all",
+     "confirm",
+     "ignore",
+     "collapse",
+     "fullscreen"
+    ],
+    "slots": [
+     "default（清单项，JURA-15 × N）",
+     "empty"
+    ],
+    "hooks": [
+     "data-zone=\"side\""
+    ]
+   }
+  },
+  {
+   "id": "JURA-31",
+   "key": "AppSidebar",
+   "name": "应用侧栏",
+   "layer": "jura",
+   "tier": "business",
+   "tierReady": true,
+   "neutral": true,
+   "size": [
+    264,
+    1080
+   ],
+   "sizeHint": "宽由 --jura-side-w 决定（默认 264，产品可覆写）；高固定一屏并吸附顶部",
+   "html": "../../components/AppSidebar.html",
+   "anatomy": [
+    "品牌区（图标 48 + 名称 16/700 + 收起键 32）",
+    "主导航（项 48 高 / 图标 16 + 左右 4 / 指示条 3×32）",
+    "二级区（可选，收起隐藏）",
+    "分隔线",
+    "底部账号（头像 32 + 姓名岗位 + 箭头）",
+    "设置菜单（200 宽，向上弹出，项 36）"
+   ],
+   "props": [
+    "id",
+    "name",
+    "logoInner",
+    "logoClass",
+    "collapseIcon",
+    "collapseTip",
+    "userTip",
+    "userInitial",
+    "userName",
+    "userRole",
+    "userAttrs",
+    "asideAttrs"
+   ],
+   "slots": [
+    "nav",
+    "secondary"
+   ],
+   "states": [
+    "展开 264",
+    "收起 72",
+    "选中项",
+    "菜单展开",
+    "账号菜单打开",
+    "聚焦"
+   ],
+   "tokens": [
+    "--jura-side-w",
+    "--color-surface-container",
+    "--color-surface-page",
+    "--color-surface-selected",
+    "--color-border-selected",
+    "--color-action-primary",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-text-tertiary",
+    "--radius-card",
+    "--radius-input",
+    "--spacing-padding-card"
+   ],
+   "composedOf": [
+    "JURA-32 NavItem",
+    "JURA-23 Avatar",
+    "JURA-02 Tag",
+    "JURA-04 Count",
+    "JURA-03 Icon"
+   ],
+   "evidence": [
+    {
+     "route": "/home（JuraWorkSpace）",
+     "node": "1329:024829",
+     "box": "0,0,264,880 产品侧栏原型的收敛源"
+    },
+    {
+     "route": "/board（daily-report）",
+     "node": "—",
+     "box": "0,0,232,900 第二产品复用"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [
+    "收起态（仅图标）尚未实现缩放动画：由产品在 --jura-side-w 与 label 隐藏上覆写",
+    "二级历史会话区留在 JuraWorkSpace 产品层（WS-01），未进入公共组件"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "设计系统发布过 Product Sidebar 264×1080（props: State），但不含导航项与用户块；本组件按我们的实际侧栏结构补齐",
+   "reference": {
+    "source": "Ant Design 5 Layout.Sider",
+    "kept": [
+     "品牌区 + 导航区 + 底部用户区的三段结构",
+     "选中项左侧指示条",
+     "分组分隔线"
+    ],
+    "changed": [
+     "导航项高度统一 48（Ant 为 40）",
+     "选中态用浅蓝底 + 描边双层，而非纯底色"
+    ],
+    "notCopied": [
+     "折叠宽度 80 的图标态排版",
+     "多级菜单展开"
+    ]
+   },
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "collapsed",
+     "currentRoute",
+     "user"
+    ],
+    "events": [
+     "toggle",
+     "navigate",
+     "userMenuAction"
+    ],
+    "slots": [
+     "nav",
+     "secondary"
+    ],
+    "hooks": [
+     "jura-nav",
+     "jura-side__secondary",
+     "jura-side__user",
+     "jura-side__menu",
+     "data-user-act"
+    ]
+   },
+   "docs": "assets/design-system/S4-RULES.md#R32"
+  },
+  {
+   "id": "JURA-32",
+   "key": "NavItem",
+   "name": "侧栏导航项",
+   "layer": "jura",
+   "tier": "base",
+   "neutral": true,
+   "size": [
+    232,
+    48
+   ],
+   "sizeHint": "高固定 48，宽吃满侧栏内容列",
+   "html": "../../components/NavItem.html",
+   "anatomy": [
+    "3×32 选中指示条",
+    "16 图标（mask）",
+    "选中态实心图标（iconFill）",
+    "标签",
+    "可选徽标/计数"
+   ],
+   "props": [
+    "href",
+    "icon",
+    "label",
+    "badge",
+    "active",
+    "nav",
+    "current",
+    "tip",
+    "route",
+    "iconFill"
+   ],
+   "states": [
+    "默认",
+    "悬停",
+    "选中（浅蓝底 + 描边 + 实心图标）",
+    "聚焦（2px 描边）",
+    "收起态（仅图标）"
+   ],
+   "tokens": [
+    "--color-surface-hover",
+    "--color-surface-selected",
+    "--color-border-selected",
+    "--color-action-primary"
+   ],
+   "evidence": [
+    {
+     "route": "/board（daily-report）",
+     "node": "—",
+     "box": "200×48"
+    }
+   ],
+   "status": "adopted-in-page",
+   "gaps": [],
+   "commonReviewed": "no-common-match",
+   "commonNote": "设计系统无独立导航项；与 JURA-31 同批抽取",
+   "reference": {
+    "source": "Ant Design 5 Menu.Item",
+    "kept": [
+     "选中态指示条",
+     "图标 + 文本 + 徽标三段"
+    ],
+    "changed": [
+     "高度 48",
+     "指示条圆角 4"
+    ],
+    "notCopied": [
+     "子菜单"
+    ]
+   },
+   "placement": "common",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "href",
+     "icon",
+     "label",
+     "badge",
+     "active"
+    ],
+    "events": [
+     "navigate"
+    ],
+    "slots": [
+     "badge"
+    ],
+    "hooks": [
+     "jura-nav__item",
+     "jura-nav__indicator"
+    ]
+   }
+  },
+  {
+   "id": "WS-39",
+   "key": "AiAssistant",
+   "name": "智能助手面板（AI Assistant）",
+   "layer": "product",
+   "layerEvidence": "MasterGo 组件集「AI Assistant」179:23327 六个变体：default 179:23029 / FullScreen 1135:122038 / other 179:31797（报告上下文）/ 文档问答a 564:250410（引用收起）/ 文档问答b 564:253467（引用展开）/ 对话 179:23213 / 智能搜索 771:61821",
+   "size": [
+    390,
+    980
+   ],
+   "html": "AiAssistant.html",
+   "anatomy": [
+    "头部 56 高：标题「智能助手」20/28 + 右侧四个 16px 图标（新建 / 刷新 / 全屏 / 关闭）",
+    "场景区：welcome 欢迎态（208×120 主图 + 32px 渐变标题 + 说明 + 你可能想问三条）",
+    "场景区：context 报告上下文（JURA AI · REPORT COPILOT 眉标 + 当前上下文四行 + 推荐问题三条）",
+    "场景区：qa 问答收起（用户问题 + 回答卡 +「引用来源（3）」折叠行）",
+    "场景区：qaopen 问答展开（来源 tab 三个 + 来源卡 4.1 付款方式 + 查看全文 / 定位原文）",
+    "场景区：chat 多轮对话（简报文件卡 1.4 MB + 方案优化卡三条 + 底部动作）",
+    "场景区：search 智能搜索（分析与推理过程三段 + 3 处引用 + 生成本周简报条）",
+    "底部：免责声明「AI 生成内容仅供参考」12px + 输入区（textarea + 左「+」 + 右麦克风 / 发送圆钮）"
+   ],
+   "slots": [
+    "场景内容（按 data-scene 切换）",
+    "composer（输入区）"
+   ],
+   "states": [
+    "关闭",
+    "侧栏 390",
+    "全屏 1848",
+    "全屏带遮罩",
+    "引用收起",
+    "引用展开"
+   ],
+   "tokens": [
+    "--ai-accent",
+    "--ai-grad-1",
+    "--ai-grad-2",
+    "--ai-panel-1",
+    "--ai-panel-2",
+    "--ai-glow",
+    "--ai-glow-2",
+    "--color-border-default",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-text-tertiary",
+    "--radius-card",
+    "--radius-input",
+    "--color-action-primary",
+    "--shadow-modal"
+   ],
+   "evidence": [
+    {
+     "route": "/diagnose",
+     "node": "179:23029 default",
+     "box": "1500,0,390,980"
+    },
+    {
+     "route": "/diagnose",
+     "node": "1135:122038 FullScreen",
+     "box": "72,0,1848,980"
+    },
+    {
+     "route": "/report",
+     "node": "179:31797 other",
+     "box": "1500,0,390,980"
+    },
+    {
+     "route": "/report",
+     "node": "564:250410 文档问答a",
+     "box": "1500,0,390,980"
+    },
+    {
+     "route": "/report",
+     "node": "564:253467 文档问答b",
+     "box": "1500,0,390,980"
+    },
+    {
+     "route": "/diagnose",
+     "node": "179:23213 对话",
+     "box": "1500,0,390,980"
+    },
+    {
+     "route": "/diagnose",
+     "node": "771:61821 智能搜索",
+     "box": "1500,0,390,980"
+    }
+   ],
+   "status": "extracted",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "jura",
+   "reason": "AI 助手是产品级能力（依赖报告上下文与引用数据），暂留产品层；若其他产品复用同一形态再上收公共层",
+   "tier": "product",
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "contextLabel",
+     "scene",
+     "full"
+    ],
+    "events": [
+     "open",
+     "close",
+     "expand",
+     "new",
+     "refresh",
+     "ask",
+     "submit"
+    ],
+    "slots": [
+     "scenes",
+     "composer"
+    ],
+    "hooks": [
+     "data-scene",
+     "jura-ai__scene",
+     "jura-ai__hero"
+    ],
+    "pageHooks": [
+     "ai-fab"
+    ]
+   },
+   "commonReviewed": "no-common-match",
+   "commonRefNote": "DS 库无 AI 面板；形态按 MG 组件集落地，配色/圆角/间距全部走 JuraToken。若第二款产品复用同一形态，按 R24/R35 上收为 JURA-33 AiPanel",
+   "scenes": [
+    "welcome",
+    "context",
+    "qa",
+    "qaopen",
+    "chat",
+    "search"
+   ],
+   "sceneRoutes": {
+    "/report": "context",
+    "其它路由": "welcome"
+   },
+   "previewParams": "?ai=welcome|context|qa|qaopen|chat|search"
+  },
+  {
+   "id": "JURA-33",
+   "key": "AiPanel",
+   "name": "智能助手面板（外壳）",
+   "layer": "common",
+   "layerEvidence": "MG 组件集 AI Assistant 179:23327 的外壳部分（头 / 输入区 / 收起页签）；六变体的业务内容由调用方填充",
+   "tier": "business",
+   "tierReady": true,
+   "neutral": true,
+   "size": [
+    390,
+    980
+   ],
+   "html": "../../components/AiPanel.html",
+   "anatomy": [
+    "左边缘收起页签 20×64（同对象范围折叠键），点击收起到悬浮球",
+    "头部 56 高：标题 + 新建 / 刷新 / 全屏 / 关闭四个 24px 图标",
+    "场景容器 <!-- @slot scenes -->：由调用方填充业务场景",
+    "免责声明 30 高 12px",
+    "输入区：textarea + 左「+」+ 右麦克风 / 发送圆钮"
+   ],
+   "slots": [
+    "scenes"
+   ],
+   "states": [
+    {
+     "name": "收起",
+     "note": "只剩右下角悬浮助手 IP；.ai-fab 可见"
+    },
+    {
+     "name": "一列 390",
+     "note": "初始打开态：挤压内容区（html.jura-ai-open .ws-app padding-right:390），无遮罩"
+    },
+    {
+     "name": "全屏",
+     "note": ".is-full：宽 calc(100vw-72px)，铺满内容区，遮罩 z-index:89 压暗"
+    }
+   ],
+   "tokens": [
+    "--ai-panel-1",
+    "--ai-panel-2",
+    "--ai-glow",
+    "--ai-glow-2",
+    "--color-border-default",
+    "--color-text-primary",
+    "--color-text-tertiary",
+    "--color-action-primary",
+    "--radius-input",
+    "--radius-component"
+   ],
+   "composedOf": [
+    "JURA-01 Button",
+    "JURA-26 Tooltip",
+    "Icon"
+   ],
+   "tierGaps": [],
+   "sizes": {
+    "column": [
+     390,
+     979
+    ],
+    "full": [
+     1848,
+     979
+    ]
+   },
+   "zIndex": 90,
+   "evidence": [
+    {
+     "route": "/diagnose",
+     "node": "1135:122038 FullScreen",
+     "box": "72,0,1848,980"
+    },
+    {
+     "route": "/diagnose",
+     "node": "179:23029 default",
+     "box": "1500,0,390,980"
+    }
+   ],
+   "devApi": {
+    "owner": "frontend",
+    "mutableByUI": false,
+    "props": [
+     "open",
+     "mode(full|narrow)",
+     "title"
+    ],
+    "events": [
+     "open",
+     "close",
+     "expand",
+     "new",
+     "refresh",
+     "submit"
+    ],
+    "slots": [
+     "scenes"
+    ],
+    "hooks": [
+     "jura-ai__tab",
+     "data-ai",
+     "jura-ai__composer",
+     "jura-ai__disclaimer"
+    ]
+   },
+   "origin": "jira",
+   "placement": "ds",
+   "reference": "Ant Design 5 Drawer / Modal",
+   "role": "全站唯一的智能助手外壳；默认全屏铺满、层级最高，收起后只剩悬浮球",
+   "behavior": "点悬浮球 → 一列 390；头部全屏键在 全屏/一列 间切换（tooltip 跟随）；左边缘中部页签收起；Esc 关闭并还焦",
+   "heightModel": "跟随内容区域：JS 量取 [data-zone] 主体分区的父级（.rp-body/.dg-body）边界，写入 --jura-ai-top/bottom；不顶满整屏",
+   "heroArt": "assets/mascot/home-mascot.gif（与新建对话页同一 IP）"
+  },
+  {
+   "id": "JURA-34",
+   "key": "CurveTrack",
+   "name": "曲线道（轨迹剖面 + 多道曲线）",
+   "layer": "jura",
+   "layerEvidence": "设计系统无此件；R002 随钻 PRD §9.1 P-01 需要「轨迹剖面 + 工程 4 道 + 气测 4 道」",
+   "tier": "business",
+   "tierReady": true,
+   "neutral": true,
+   "size": [
+    null,
+    null
+   ],
+   "html": null,
+   "anatomy": [
+    "轨道组：上层一行「深度轴 64 + 若干道」，下层读数条 32",
+    "一道 = 头 40（名称 + 单位）+ 图体（SVG，viewBox 0 0 100 100）",
+    "深度轴：左侧一列，刻度按百分比定位"
+   ],
+   "props": [
+    "tracks",
+    "depthRange",
+    "readout"
+   ],
+   "states": [
+    "normal",
+    "stale",
+    "empty"
+   ],
+   "tokens": [
+    "--brand",
+    "--line-card",
+    "--color-surface-table-header",
+    "--color-surface-disabled",
+    "--fs-cap",
+    "--radius-card"
+   ],
+   "evidence": "片段 assets/components/CurveTrack.html；样式 .jura-log / .jura-track* 在 assets/styles/jura.components.css；读数交互在 assets/scripts/ui.js 的曲线道读数 IIFE（initLogHover）。示意曲线由页面内联 SVG 提供，不做真实计算。",
+   "status": "pending-review",
+   "gaps": [
+    "只有刻度与读数的静态/悬浮行为，没有缩放、拖拽、多道联动"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无测井/轨迹类图表件，属产品层专有结构",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "R002 随钻 PRD §9.1",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/CurveTrack.html"
+  },
+  {
+   "id": "JURA-35",
+   "key": "Drawer",
+   "name": "抽屉（右侧滑出）",
+   "layer": "jura",
+   "layerEvidence": "产品层原有 .ws-drawer 样式（assets/styles/product/ui.css）无契约；上收为公共件",
+   "tier": "base",
+   "tierReady": true,
+   "neutral": true,
+   "size": [
+    480,
+    600
+   ],
+   "html": null,
+   "anatomy": [
+    "遮罩 + 右侧面板",
+    "头：标题 + 元信息 + 关闭",
+    "体：可滚",
+    "脚：动作右对齐"
+   ],
+   "props": [
+    "id",
+    "title",
+    "meta",
+    "size",
+    "open"
+   ],
+   "states": [
+    "closed",
+    "open"
+   ],
+   "tokens": [
+    "--color-overlay",
+    "--shadow-panel",
+    "--z-scrim",
+    "--z-drawer",
+    "--radius-card"
+   ],
+   "evidence": "片段 assets/components/Drawer.html；样式 .jura-drawer* 在 assets/styles/jura.components.css；行为在 assets/scripts/ui.js 的声明式抽屉 IIFE（data-drawer-open / data-drawer-close / Esc / 点遮罩）。动态插入版仍是 WS.ui.drawer()。",
+   "status": "pending-review",
+   "gaps": [
+    "未做拖拽调宽与嵌套抽屉"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无抽屉件",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "R002 随钻 PRD §9.1 P-03",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/Drawer.html"
+  },
+  {
+   "id": "JURA-36",
+   "key": "Timeline",
+   "name": "时间线（留痕）",
+   "layer": "jura",
+   "layerEvidence": "设计系统无此件；PRD §6.4 SM-01/02/03 要求每次流转与复核留痕",
+   "tier": "business",
+   "tierReady": true,
+   "neutral": true,
+   "size": [
+    null,
+    null
+   ],
+   "html": null,
+   "anatomy": [
+    "竖排条目：圆点 + 竖线",
+    "一行：时间 / 人 / 动作",
+    "可选：前后值 diff（等宽）",
+    "可选：说明文字"
+   ],
+   "props": [
+    "items"
+   ],
+   "states": [
+    "human",
+    "system"
+   ],
+   "tokens": [
+    "--brand",
+    "--line-card",
+    "--color-surface-inactive",
+    "--fs-cap"
+   ],
+   "evidence": "片段 assets/components/Timeline.html；样式 .jura-timeline* 在 assets/styles/jura.components.css。系统自动动作加 .jura-timeline__dot--muted。",
+   "status": "pending-review",
+   "gaps": [
+    "未做按天分组与折叠"
+   ],
+   "commonReviewed": "no-common-match",
+   "commonNote": "公共组件库无时间线件",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "R002 随钻 PRD §6.4",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/Timeline.html"
+  },
+  {
+   "id": "JURA-37",
+   "key": "FilterBar",
+   "name": "筛选条（多条件）",
+   "layer": "jura",
+   "layerEvidence": "页面层 pm-filter 只服务市场页；PRD P-03/P-04 需要「井/类型/等级/状态/时间范围」组合",
+   "tier": "base",
+   "tierReady": true,
+   "neutral": true,
+   "size": [
+    null,
+    32
+   ],
+   "html": null,
+   "anatomy": [
+    "左：搜索 + 下拉 + 可按下 chips",
+    "中间：flex 占位",
+    "右：重置等次级动作"
+   ],
+   "props": [
+    "placeholder",
+    "actionLabel"
+   ],
+   "states": [
+    "default",
+    "with-value"
+   ],
+   "tokens": [
+    "--spacing-gap-component",
+    "--radius-component",
+    "--fs-md",
+    "--color-border-selected"
+   ],
+   "evidence": "片段 assets/components/FilterBar.html；样式 .jura-filterbar* 与 .jura-chip--filter 在 assets/styles/jura.components.css；chips 用 aria-pressed 表达选中。",
+   "status": "pending-review",
+   "gaps": [
+    "时间范围为固定 chips，未做日期选择器"
+   ],
+   "commonReviewed": "partial-match",
+   "commonNote": "公共库有单个下拉与搜索件，没有组合起来的筛选条",
+   "placement": "product",
+   "placementConfirmed": true,
+   "origin": "R002 随钻 PRD §9.1 P-03/P-04",
+   "archived": true,
+   "archivedTo": "design-workbench/archive/components-unused/FilterBar.html"
+  }
+ ]
+}

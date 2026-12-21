@@ -1,0 +1,49 @@
+<!-- @defaults {"side":"outline","docbarLabel":"文档工具条","modules":"res canvas","resLabel":"资源面板","outlineLabel":"大纲","listLabel":"今日清单"} -->
+<!-- 布局模板 L-WA · 工作区型（对象 · 结构 · 内容 · 证据）
+     对应契约：L-B1 / L-B2 / L-C1（impl 见 assets/layouts/index.json）
+     用法：页面 @include 本文件，传 modules='res canvas evi'，
+           再用 @fill head / res / outline / canvas / worklist / evi 填六个槽。
+     模块（data-modules 空格分隔，只写有的）：
+       res       对象资源面板 276，固定左侧
+       outline   大纲栏 300，画布左侧（报告、大纲确认页）
+       canvas    内容区，自适应，必填
+       worklist  今日清单右栏，宽度由组件 Worklist 自带
+       docbar    文档工具条 40（生成后才有），横跨「大纲 + 内容」两列，位于它们上方
+       evi       证据链底条，默认收起
+-->
+<div class="pw" data-modules="{{modules}}">
+  <div class="pw__main">
+<!-- @slot head -->
+    <div class="pw__body">
+      <aside data-zone="res" class="pw__res" aria-label="{{resLabel}}">
+<!-- @slot res -->
+      </aside>
+<!-- @slot tools -->
+      <div class="pw__stage">
+        <div class="pw__docbar" aria-label="{{docbarLabel}}">
+<!-- @slot docbar -->
+        </div>
+        <div class="pw__stage-row">
+          <section data-side="{{side}}" class="pw__outline" aria-label="{{outlineLabel}}">
+<!-- @slot outline -->
+          </section>
+          <div data-zone="content" class="pw__canvas">
+            <div class="pw__canvas-inner">
+<!-- @slot canvas -->
+            </div>
+          </div>
+          <!-- 悬浮层：不占位，只放"面板收起后的恢复按钮"这类贴边控件 -->
+          <div class="pw__overlay">
+<!-- @slot overlay -->
+          </div>
+        </div>
+      </div>
+      <aside class="pw__worklist" aria-label="{{listLabel}}">
+<!-- @slot worklist -->
+      </aside>
+    </div>
+    <footer data-zone="evi" class="pw__evi">
+<!-- @slot evi -->
+    </footer>
+  </div>
+</div>

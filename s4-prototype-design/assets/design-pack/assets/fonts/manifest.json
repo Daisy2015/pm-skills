@@ -1,0 +1,73 @@
+{
+ "generatedAt": "2026-12-03T20:36:10",
+ "faces": [
+  {
+   "family": "Alibaba PuHuiTi 3.0",
+   "weight": 400,
+   "file": "puHuiTi3/AlibabaPuHuiTi-3-55-Regular.woff2",
+   "bytes": 5256740,
+   "sha256": "1cb8418d80b01ec08cb6f2d64b6244aaaf1bb80dc35491b66ddba16c5e24f444"
+  },
+  {
+   "family": "Alibaba PuHuiTi 3.0",
+   "weight": 500,
+   "file": "puHuiTi3/AlibabaPuHuiTi-3-65-Medium.woff2",
+   "bytes": 5469328,
+   "sha256": "628a0d5be684bae0e7a8e3ad15b7c4f623fd15b3375082624f778326e343467a"
+  },
+  {
+   "family": "Alibaba PuHuiTi 3.0",
+   "weight": 600,
+   "file": "puHuiTi3/AlibabaPuHuiTi-3-75-SemiBold.woff2",
+   "bytes": 5481108,
+   "sha256": "75e2ba042e1c8ad8cf3dd5bf26f25984ffeca6c4ebb86977c8f8e1abeeb2652f"
+  },
+  {
+   "family": "Alibaba PuHuiTi 3.0",
+   "weight": 700,
+   "file": "puHuiTi3/AlibabaPuHuiTi-3-85-Bold.woff2",
+   "bytes": 5560840,
+   "sha256": "5947ecd5447c34865d036740f38afbf4364b3cf7bb3d399aba0f169b59c6ec35"
+  },
+  {
+   "family": "Inter",
+   "weight": "100 900",
+   "file": "inter/inter-var.woff2",
+   "bytes": 48432,
+   "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "weight": 400,
+   "file": "plexMono/plexMono-400.woff2",
+   "bytes": 10016,
+   "sha256": "52de70091213c9eab340e2a7ac59e7b6b2b94e089bf69ef38479b22cfde4274c"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "weight": 500,
+   "file": "plexMono/plexMono-500.woff2",
+   "bytes": 10056,
+   "sha256": "f17f51948d10b67d907393ccbac551912f2c2bd2c5af19be3aabe2f456f8fe54"
+  }
+ ],
+ "substitutions": [
+  {
+   "token": "Chinese/Product = Alibaba PuHuiTi 3.0",
+   "provided": "Alibaba PuHuiTi 3.0（45/55/65/75/85 = 300/400/500/600/700，woff2）",
+   "impact": "已对齐：token 的 55/65/75 可直接命中 400/500/600，不再有合成加粗",
+   "fix": "已完成（2026-11-27 用户提供 AlibabaPuHuiTi-3.zip）"
+  },
+  {
+   "token": "Color/AI/Primary Gradient 等三条渐变",
+   "provided": "无",
+   "impact": "AI 渐变（标题、光晕）只能从设计稿实测回填"
+  }
+ ],
+ "license": {
+  "Alibaba PuHuiTi": "阿里巴巴免费商用",
+  "OPPO Sans": "免费商用",
+  "Inter": "OFL 1.1",
+  "IBM Plex Mono": "OFL 1.1"
+ }
+}

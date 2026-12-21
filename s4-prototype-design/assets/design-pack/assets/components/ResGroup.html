@@ -1,0 +1,48 @@
+<!-- @defaults {"icon":"jura-ico--pub-scan-outline","title":"对象范围","count":"0","acts":"","bodyAttrs":""} -->
+<!-- JURA-28 ResourceGroup · 资源面板分组：外壳由组件提供，行由页面通过 slot 注入。
+     变体决定默认图标与分组语义：scope（对象范围）/ data（数据资源，可撑满）
+     / local（本地资源）/ output（输出成果）。
+     title / count / acts / bodyAttrs 均可由调用方覆盖。 -->
+<!-- @frag scope -->
+<section class="jura-res__group" data-group="scope">
+  <div class="jura-res__head">
+    <span class="jura-res__title"><span class="jura-ico jura-ico--mask {{icon}} jura-res__ico" aria-hidden="true"></span>{{title}}<span class="jura-count">{{count}}</span></span>
+    <span class="jura-res__acts">{{acts}}</span>
+  </div>
+  <div class="jura-res__body"{{bodyAttrs}}>
+<!-- @slot -->
+  </div>
+</section>
+
+<!-- @frag data -->
+<section class="jura-res__group jura-res__group--grow" data-group="data">
+  <div class="jura-res__head">
+    <span class="jura-res__title"><span class="jura-ico jura-ico--mask {{icon}} jura-res__ico" aria-hidden="true"></span>{{title}}<span class="jura-count">{{count}}</span></span>
+    <span class="jura-res__acts">{{acts}}</span>
+  </div>
+  <div class="jura-res__body"{{bodyAttrs}}>
+<!-- @slot -->
+  </div>
+</section>
+
+<!-- @frag local -->
+<section class="jura-res__group" data-group="local">
+  <div class="jura-res__head">
+    <span class="jura-res__title"><span class="jura-ico jura-ico--mask {{icon}} jura-res__ico" aria-hidden="true"></span>{{title}}<span class="jura-count">{{count}}</span></span>
+    <span class="jura-res__acts">{{acts}}</span>
+  </div>
+  <div class="jura-res__body"{{bodyAttrs}}>
+<!-- @slot -->
+  </div>
+</section>
+
+<!-- @frag output -->
+<section class="jura-res__group" data-group="output">
+  <div class="jura-res__head">
+    <span class="jura-res__title"><span class="jura-ico jura-ico--mask {{icon}} jura-res__ico" aria-hidden="true"></span>{{title}}<span class="jura-count">{{count}}</span></span>
+    <span class="jura-res__acts">{{acts}}</span>
+  </div>
+  <div class="jura-res__body"{{bodyAttrs}}>
+<!-- @slot -->
+  </div>
+</section>

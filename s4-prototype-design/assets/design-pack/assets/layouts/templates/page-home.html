@@ -1,0 +1,26 @@
+<!-- @defaults {"modules":"hero composer cards"} -->
+<!-- 布局模板 L-HOME · 首页型（欢迎语 · 输入 · 能力卡）
+     对应契约：L-A1（impl 见 assets/layouts/index.json）
+     用法：页面 @include 本文件，传 modules='hero composer cards'，
+           再用 @fill hero / composer / cards 填三个槽（块之间不留空行）。
+     模块（data-modules 空格分隔，只写有的）：
+       hero      吉祥物 + 标题 + 副标题
+       composer  输入区（含三个选择器）
+       cards     能力卡网格（列数随宽度，整块不超 --layout-grid-max）
+     宽度：内容列受 --layout-content-max（960）约束并居中，宽屏只增加两侧留白（R40）
+-->
+<div class="ph" data-modules="{{modules}}">
+  <div class="ph__scroll">
+    <div class="ph__inner">
+      <div class="ph__hero">
+<!-- @slot hero -->
+      </div>
+      <div class="ph__composer">
+<!-- @slot composer -->
+      </div>
+      <div class="ph__cards">
+<!-- @slot cards -->
+      </div>
+    </div>
+  </div>
+</div>
